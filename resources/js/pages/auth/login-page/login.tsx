@@ -28,7 +28,7 @@ export default function Login({
             <Head title="Log in" />
 
             {status && (
-                <div className="rounded-lg border border-emerald-600/30 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <div className="rounded-xl border border-pine-600/30 bg-pine-50 px-4 py-3 text-sm font-medium text-pine-800">
                     {status}
                 </div>
             )}
@@ -38,15 +38,15 @@ export default function Login({
             <Form
                 {...store.form()}
                 resetOnSuccess={['password']}
-                className="flex flex-col gap-6"
+                className="flex flex-col gap-8"
             >
                 {({ processing, errors }) => (
                     <>
-                        <div className="grid gap-5">
-                            <div className="grid gap-2">
+                        <div className="grid gap-6">
+                            <div className="grid gap-2.5">
                                 <Label htmlFor="email">Email address</Label>
                                 <Input
-                                    className="h-11 px-3.5 md:text-base"
+                                    className="h-12 rounded-xl bg-white px-4 md:text-base"
                                     id="email"
                                     type="email"
                                     name="email"
@@ -59,13 +59,13 @@ export default function Login({
                                 <InputError message={errors.email} />
                             </div>
 
-                            <div className="grid gap-2">
+                            <div className="grid gap-2.5">
                                 <div className="flex items-center">
                                     <Label htmlFor="password">Password</Label>
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
-                                            className="ml-auto text-sm"
+                                            className="ml-auto text-sm decoration-pine-900/30"
                                             tabIndex={5}
                                         >
                                             Forgot password?
@@ -73,7 +73,7 @@ export default function Login({
                                     )}
                                 </div>
                                 <PasswordInput
-                                    className="h-11 pl-3.5 md:text-base"
+                                    className="h-12 rounded-xl bg-white pl-4 md:text-base"
                                     id="password"
                                     name="password"
                                     required
@@ -101,7 +101,7 @@ export default function Login({
                             <Button
                                 type="submit"
                                 size="lg"
-                                className="mt-1 h-11 w-full text-base"
+                                className="mt-2 h-13 w-full rounded-full text-base font-semibold"
                                 tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
@@ -112,9 +112,13 @@ export default function Login({
                         </div>
 
                         {canRegister && (
-                            <p className="text-center text-sm text-muted-foreground">
+                            <p className="text-center text-sm text-pine-800">
                                 No account yet?{' '}
-                                <TextLink href={register()} tabIndex={6}>
+                                <TextLink
+                                    href={register()}
+                                    tabIndex={6}
+                                    className="font-semibold decoration-pine-900/30"
+                                >
                                     Create one
                                 </TextLink>
                             </p>

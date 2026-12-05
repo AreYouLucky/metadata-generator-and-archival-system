@@ -11,15 +11,15 @@ export default function GenreChips({
     genres: CatalogueFacets['genres'];
 }) {
     return (
-        <ul className="flex flex-wrap gap-2" aria-label="Genres">
+        <ul className="flex flex-wrap gap-2.5" aria-label="Genres">
             {genres.map((genre) => (
                 <li key={genre.slug}>
                     <Link
                         href={browse({ query: { genre: genre.slug } })}
-                        className="inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-3 py-1 text-sm transition hover:border-sky-300 hover:bg-sky-50"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 py-1.5 pr-1.5 pl-4 text-sm text-pine-50 transition hover:border-white/35 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
                         {genre.name}
-                        <span className="rounded-full bg-muted px-1.5 text-xs text-muted-foreground tabular-nums">
+                        <span className="rounded-full bg-butter-200/15 px-2 py-0.5 text-xs font-medium text-butter-200 tabular-nums">
                             {genre.count}
                         </span>
                     </Link>

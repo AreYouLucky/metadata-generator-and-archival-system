@@ -18,8 +18,8 @@ use Inertia\Response;
 
 /**
  * The public catalogue pages (PROJECT_SPEC §8, public catalogue): home,
- * browse, project and series pages, and the watch page. Open to guests
- * unless PUBLIC_CATALOGUE_REQUIRES_LOGIN; read-only, rate-limited, cached.
+ * browse, project and series pages, and the watch page. Signed-in,
+ * verified accounts only (routes/user.php); read-only, rate-limited, cached.
  */
 class CatalogueController extends Controller
 {

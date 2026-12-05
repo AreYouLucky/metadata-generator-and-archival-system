@@ -33,18 +33,18 @@ export default function WatchChapters({
                         onClick={() => onSeek(chapter.start)}
                         aria-current={index === active ? 'true' : undefined}
                         className={cn(
-                            'flex w-full gap-3 rounded-lg px-3 py-2 text-left text-sm transition',
+                            'flex w-full gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                             index === active
-                                ? 'bg-sky-600 font-medium text-white'
-                                : 'hover:bg-muted',
+                                ? 'bg-butter-200 font-semibold text-pine-950'
+                                : 'text-pine-50 hover:bg-white/8',
                         )}
                     >
                         <span
                             className={cn(
                                 'w-12 shrink-0 tabular-nums',
                                 index === active
-                                    ? 'text-white/80'
-                                    : 'text-muted-foreground',
+                                    ? 'text-pine-700'
+                                    : 'text-butter-200/80',
                             )}
                         >
                             {formatTimestamp(chapter.start)}

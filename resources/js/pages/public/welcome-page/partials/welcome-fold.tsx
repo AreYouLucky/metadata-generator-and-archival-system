@@ -21,12 +21,12 @@ export default function WelcomeFold({ id, className, children }: Props) {
             <div
                 id={id}
                 aria-hidden
-                className="snap-start scroll-mt-20 lg:scroll-mt-24 fold:hidden"
+                className="snap-start scroll-mt-24 lg:scroll-mt-28 fold:hidden"
             />
             <section
                 className={cn(
-                    'relative overflow-hidden rounded-3xl p-6 sm:p-10',
-                    'fold:flex fold:h-full fold:flex-col fold:justify-center fold:rounded-xl fold:border-0 fold:px-14 fold:py-12 fold-short:px-10 fold-short:py-8',
+                    'relative overflow-hidden rounded-3xl px-6 py-10 sm:p-12 lg:p-16',
+                    'fold:flex fold:h-full fold:flex-col fold:justify-center fold:rounded-xl fold:border-0 fold:px-20 fold:py-16 fold-short:px-14 fold-short:py-8',
                     className,
                 )}
             >

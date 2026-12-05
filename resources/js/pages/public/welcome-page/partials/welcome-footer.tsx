@@ -7,38 +7,37 @@ type Props = {
     canRegister: boolean;
 };
 
-const LINK_CLASS =
-    'text-muted-foreground transition-colors hover:text-foreground';
+const LINK_CLASS = 'text-white/65 transition-colors hover:text-butter-200';
 
 /**
- * Page footer. Positioned (`relative`) so it paints above the sticky folds.
+ * Page footer: the links, then the promise set huge in butter across the
+ * bottom. Positioned (`relative`) so it paints above the sticky folds.
  */
 export default function WelcomeFooter({ canRegister }: Props) {
     const { auth, name } = usePage().props;
 
     return (
-        <footer className="relative mt-4 snap-end rounded-3xl border bg-card p-6 sm:p-10 lg:mt-6 lg:scroll-mb-10">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[2fr_1fr_1fr]">
-                <div className="col-span-2 max-w-sm space-y-3 lg:col-span-1">
-                    <Link
-                        href={home()}
-                        className="flex items-center gap-2.5 font-semibold"
-                    >
+        <footer className="relative mt-6 snap-end overflow-hidden rounded-3xl border border-white/10 bg-pine-950 px-6 py-12 text-white sm:p-14 lg:mt-10 lg:scroll-mb-10 lg:p-16">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-[2fr_1fr_1fr]">
+                <div className="col-span-2 max-w-sm space-y-4 lg:col-span-1">
+                    <Link href={home()} className="inline-flex">
                         <BrandLogo
                             variant="horizontal"
+                            tone="white"
                             alt={name}
                             className="h-11"
                         />
                     </Link>
-                    <p className="text-sm text-muted-foreground">
-                        Every moment is meant to be remembered. We help you
-                        describe it, protect it and find it again, years from
-                        now.
+                    <p className="text-sm leading-relaxed text-white/65">
+                        We help you describe each recording, protect it and find
+                        it again, years from now.
                     </p>
                 </div>
 
                 <nav aria-label="Explore" className="space-y-3 text-sm">
-                    <h2 className="font-medium">Explore</h2>
+                    <h2 className="font-display text-lg font-extrabold text-butter-200">
+                        Explore
+                    </h2>
                     <ul className="space-y-2">
                         {WELCOME_SECTIONS.map((section) => (
                             <li key={section.id}>
@@ -54,7 +53,9 @@ export default function WelcomeFooter({ canRegister }: Props) {
                 </nav>
 
                 <nav aria-label="Account" className="space-y-3 text-sm">
-                    <h2 className="font-medium">Account</h2>
+                    <h2 className="font-display text-lg font-extrabold text-butter-200">
+                        Account
+                    </h2>
                     <ul className="space-y-2">
                         {auth.user ? (
                             <li>
@@ -85,7 +86,14 @@ export default function WelcomeFooter({ canRegister }: Props) {
                 </nav>
             </div>
 
-            <div className="mt-10 flex flex-col gap-2 border-t pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p
+                aria-hidden
+                className="mt-20 text-butter-gradient font-display text-[16vw] leading-[0.8] font-black tracking-tight uppercase select-none lg:text-[13vw]"
+            >
+                Remembered.
+            </p>
+
+            <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
                 <p>
                     © {new Date().getFullYear()} {name}
                 </p>

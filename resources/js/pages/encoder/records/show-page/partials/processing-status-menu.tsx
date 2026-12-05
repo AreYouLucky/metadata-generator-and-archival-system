@@ -72,7 +72,7 @@ const STATUS: Record<
     failed: {
         label: 'Failed',
         icon: AlertTriangle,
-        className: 'text-red-600 dark:text-red-400',
+        className: 'text-red-300 dark:text-red-400',
     },
     cancelled: { label: 'Cancelled', icon: XCircle, className: '' },
 };
@@ -225,7 +225,7 @@ export default function ProcessingStatusMenu({
                                             className={cn(
                                                 'mt-0.5 ml-6 text-xs wrap-break-word',
                                                 stage.status === 'failed'
-                                                    ? 'text-red-600 dark:text-red-400'
+                                                    ? 'text-red-300 dark:text-red-400'
                                                     : 'text-muted-foreground',
                                             )}
                                         >

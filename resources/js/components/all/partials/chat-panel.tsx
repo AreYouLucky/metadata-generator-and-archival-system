@@ -1,24 +1,24 @@
-import { History, SquarePen, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
-import EditorPanel from "@/components/encoder/editor-panel";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { History, SquarePen, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import EditorPanel from '@/components/encoder/editor-panel';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import {
     useAskQuestion,
     useChat,
     useChatUpdates,
     useConversations,
-} from "@/hooks/use-chat";
-import { getErrorMessage } from "@/lib/utilities";
-import { cn } from "@/lib/utils";
-import { useAskMeStore } from "@/stores/ask-me-store";
-import AskMeMascot from "../ask-me-mascot";
-import ChatComposer from "./chat-composer";
-import ChatFollowUps from "./chat-follow-ups";
-import ChatHistory from "./chat-history";
-import ChatMessage from "./chat-message";
-import ChatSuggestions from "./chat-suggestions";
+} from '@/hooks/use-chat';
+import { getErrorMessage } from '@/lib/utilities';
+import { cn } from '@/lib/utils';
+import { useAskMeStore } from '@/stores/ask-me-store';
+import AskMeMascot from '../ask-me-mascot';
+import ChatComposer from './chat-composer';
+import ChatFollowUps from './chat-follow-ups';
+import ChatHistory from './chat-history';
+import ChatMessage from './chat-message';
+import ChatSuggestions from './chat-suggestions';
 
 type Props = {
     userId: number;
@@ -39,7 +39,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
     const storedId = useAskMeStore((state) => state.conversationId);
     const setConversationId = useAskMeStore((state) => state.setConversationId);
     const pageRecordId = useAskMeStore((state) => state.page?.recordId ?? null);
-    const [view, setView] = useState<"chat" | "history">("chat");
+    const [view, setView] = useState<'chat' | 'history'>('chat');
     const conversationId = storedId ?? null;
     const history = useConversations(storedId === undefined);
     const chat = useChat(conversationId);
@@ -75,8 +75,8 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
     // Follow the conversation as it grows, and when the window reopens.
     const end = useRef<HTMLDivElement>(null);
     useEffect(() => {
-        if (active && view === "chat") {
-            end.current?.scrollIntoView({ block: "end" });
+        if (active && view === 'chat') {
+            end.current?.scrollIntoView({ block: 'end' });
         }
     }, [last?.id, pending, active, view]);
 
@@ -85,11 +85,11 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
             .mutateAsync({ question, recordId: pageRecordId, conversationId })
             .then(({ conversation }) => {
                 setConversationId(conversation.id);
-                setView("chat");
+                setView('chat');
             })
             .catch((error: unknown) => {
                 toast.error(
-                    getErrorMessage(error, "The question could not be sent."),
+                    getErrorMessage(error, 'The question could not be sent.'),
                 );
                 throw error;
             });
@@ -99,15 +99,15 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
 
     const startNewChat = () => {
         setConversationId(null);
-        setView("chat");
+        setView('chat');
     };
 
     /** The question a failed answer replied to. */
     const questionBefore = (index: number) =>
-        messages.slice(0, index).findLast((message) => message.role === "user")
+        messages.slice(0, index).findLast((message) => message.role === 'user')
             ?.content;
 
-    const iconButton = "size-8 text-muted-foreground hover:text-foreground";
+    const iconButton = 'size-8 text-muted-foreground hover:text-foreground';
 
     return (
         <EditorPanel
@@ -120,7 +120,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                         <span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                             Ask me
                         </span>
-                        {view === "history" ? (
+                        {view === 'history' ? (
                             <span className="truncate text-xs font-medium">
                                 Chat history
                             </span>
@@ -128,7 +128,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                             (title || conversationId === null) && (
                                 <span className="truncate text-xs font-medium">
                                     {conversationId === null
-                                        ? "New chat"
+                                        ? 'New chat'
                                         : title}
                                 </span>
                             )
@@ -143,7 +143,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                         variant="ghost"
                         size="icon"
                         className={iconButton}
-                        disabled={conversationId === null && view === "chat"}
+                        disabled={conversationId === null && view === 'chat'}
                         onClick={startNewChat}
                         aria-label="New chat"
                         title="New chat"
@@ -156,12 +156,12 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                         size="icon"
                         className={cn(
                             iconButton,
-                            view === "history" && "bg-muted text-foreground",
+                            view === 'history' && 'bg-muted text-foreground',
                         )}
                         onClick={() =>
-                            setView(view === "history" ? "chat" : "history")
+                            setView(view === 'history' ? 'chat' : 'history')
                         }
-                        aria-pressed={view === "history"}
+                        aria-pressed={view === 'history'}
                         aria-label="Chat history"
                         title="Chat history"
                     >
@@ -181,13 +181,13 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                 </div>
             }
         >
-            {view === "history" ? (
+            {view === 'history' ? (
                 <ChatHistory
                     activeId={conversationId}
                     busy={busy}
                     onOpen={(id) => {
                         setConversationId(id);
-                        setView("chat");
+                        setView('chat');
                     }}
                     onNewChat={startNewChat}
                     onDeleted={(id) => {
@@ -198,7 +198,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                 />
             ) : (
                 <>
-                    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pl-8 pr-4 py-5">
+                    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto py-5 pr-4 pl-8">
                         {resolving ||
                         (conversationId !== null && chat.isPending) ? (
                             <div className="flex flex-1 items-center justify-center">
@@ -209,7 +209,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                                 <p className="text-destructive">
                                     {getErrorMessage(
                                         chat.error,
-                                        "The chat could not be loaded.",
+                                        'The chat could not be loaded.',
                                     )}
                                 </p>
                                 <Button
@@ -250,7 +250,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                                 >
                                     {messages.map((message, index) => {
                                         const retry =
-                                            message.status === "failed"
+                                            message.status === 'failed'
                                                 ? questionBefore(index)
                                                 : undefined;
 
@@ -275,7 +275,7 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                                         Looking it up in the archive…
                                     </p>
                                 ) : (
-                                    last?.role === "assistant" &&
+                                    last?.role === 'assistant' &&
                                     last.follow_ups.length > 0 && (
                                         <ChatFollowUps
                                             questions={last.follow_ups}
@@ -291,10 +291,10 @@ export default function ChatPanel({ userId, active, onClose }: Props) {
                 </>
             )}
             {/* Stays mounted in the history, so a half-typed question survives. */}
-            <div hidden={view === "history"}>
+            <div hidden={view === 'history'}>
                 <ChatComposer
                     busy={busy}
-                    active={active && view === "chat"}
+                    active={active && view === 'chat'}
                     onAsk={onAsk}
                 />
             </div>

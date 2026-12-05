@@ -18,7 +18,11 @@ type Props = {
 type Hover = { x: number; width: number; seconds: number };
 
 /** The last item starting at or before `seconds` (items sorted by start). */
-function lastBefore<T>(items: T[], start: (item: T) => number, seconds: number) {
+function lastBefore<T>(
+    items: T[],
+    start: (item: T) => number,
+    seconds: number,
+) {
     let found: T | null = null;
 
     for (const item of items) {
@@ -175,7 +179,7 @@ export default function PlayerSeekBar({
             onPointerUp={endScrub}
             onPointerCancel={endScrub}
             onPointerLeave={() => setHover(null)}
-            className="group/seek relative flex h-5 cursor-pointer touch-none items-center rounded-sm focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none"
+            className="group/seek relative flex h-5 cursor-pointer touch-none items-center rounded-sm focus-visible:ring-2 focus-visible:ring-butter-200 focus-visible:outline-none"
         >
             <div
                 className={cn(
@@ -195,7 +199,7 @@ export default function PlayerSeekBar({
                         style={{ width: hover.x }}
                     />
                 )}
-                <div className="absolute inset-y-0 left-0 w-[calc(var(--progress,0)*100%)] bg-sky-500" />
+                <div className="absolute inset-y-0 left-0 w-[calc(var(--progress,0)*100%)] bg-butter-300" />
                 {duration > 0 &&
                     chapters
                         .filter((item) => item.start > 0)
@@ -212,7 +216,7 @@ export default function PlayerSeekBar({
 
             <span
                 className={cn(
-                    'pointer-events-none absolute top-1/2 left-[calc(var(--progress,0)*100%)] size-3.5 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-sky-500 shadow ring-2 ring-white transition-transform group-hover/seek:scale-100 group-focus-visible/seek:scale-100',
+                    'pointer-events-none absolute top-1/2 left-[calc(var(--progress,0)*100%)] size-3.5 -translate-x-1/2 -translate-y-1/2 scale-0 rounded-full bg-butter-200 shadow ring-2 ring-white transition-transform group-hover/seek:scale-100 group-focus-visible/seek:scale-100',
                     scrubbing && 'scale-100',
                 )}
             />

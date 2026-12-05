@@ -25,8 +25,8 @@ type Props = {
 };
 
 const TONES: Partial<Record<ReviewStatus, string>> = {
-    approved: 'border-emerald-500/50 text-emerald-700',
-    changes_requested: 'border-amber-500/60 text-amber-700',
+    approved: 'border-emerald-500/50 text-emerald-300',
+    changes_requested: 'border-amber-500/60 text-amber-300',
     rejected: 'border-rose-500/60 text-rose-700',
     submitted: 'border-yellow-500/70 text-yellow-700',
 };

@@ -44,21 +44,19 @@ const CATEGORIES = [
     },
 ];
 
+/**
+ * How people find a recording, on a white frame: the search bar and the
+ * ways to browse, laid out as a ruled index rather than cards.
+ */
 export default function WelcomeBrowse() {
     return (
-        <WelcomeFold
-            id="browse"
-            className="border bg-linear-to-br from-yellow-100 via-yellow-50 to-sky-100"
-        >
-            <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgb(253_224_71/0.45),transparent_50%)]"
-            />
-            <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16 xl:gap-24">
-                <div className="space-y-8">
+        <WelcomeFold id="browse" className="bg-white text-pine-950">
+            <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20 xl:gap-28">
+                <div className="space-y-10">
                     <FoldHeading
-                        eyebrow="Browse"
                         title="Find any moment, the way you remember it"
+                        emphasis="the way you remember it"
+                        emphasisClassName="bg-[linear-gradient(transparent_58%,var(--color-butter-300)_58%)] box-decoration-clone"
                         description="Search by title, description or keyword, or browse by event, date and place. Every video plays with captions, chapters, a synced transcript and key frames."
                     />
                     <Reveal delay={150}>
@@ -66,18 +64,24 @@ export default function WelcomeBrowse() {
                     </Reveal>
                 </div>
 
-                <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+                <ul className="grid grid-cols-1 border-t-[3px] border-pine-950 sm:grid-cols-2">
                     {CATEGORIES.map((category, index) => (
-                        <li key={category.title}>
-                            <Reveal delay={index * 90} className="h-full">
-                                <div className="group h-full rounded-2xl border bg-white p-4 transition duration-300 sm:p-6 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-brand/10">
-                                    <span className="flex size-9 items-center justify-center rounded-xl bg-brand-muted sm:size-10 text-brand transition-all duration-300 group-hover:scale-110 group-hover:bg-brand group-hover:text-brand-foreground">
-                                        <category.icon className="size-5" />
-                                    </span>
-                                    <h3 className="mt-4 text-sm font-semibold sm:mt-5 sm:text-base">
+                        <li
+                            key={category.title}
+                            className="border-b border-pine-950/15 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6"
+                        >
+                            <Reveal
+                                delay={index * 90}
+                                className="flex items-start gap-4 py-6 fold-short:py-4"
+                            >
+                                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-butter-200 text-pine-900">
+                                    <category.icon className="size-5" />
+                                </span>
+                                <div>
+                                    <h3 className="font-display text-2xl leading-none font-extrabold uppercase">
                                         {category.title}
                                     </h3>
-                                    <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                                    <p className="mt-1.5 text-sm text-pine-800/75">
                                         {category.example}
                                     </p>
                                 </div>

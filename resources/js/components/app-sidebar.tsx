@@ -9,13 +9,13 @@ import {
     FileVideo,
     FolderKanban,
     Gauge,
-    Globe,
     LayoutDashboard,
     ScrollText,
     Tags,
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
+import { NavCatalogue } from '@/components/nav-catalogue';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -39,17 +39,10 @@ import { index as usage } from '@/routes/admin/usage';
 import { index as users } from '@/routes/admin/users';
 import { index as videoTypes } from '@/routes/admin/video-types';
 import { index as agencies } from '@/routes/agencies';
-import { home as catalogue } from '@/routes/catalogue';
 import { index as projects } from '@/routes/projects';
 import { index as records } from '@/routes/records';
 import { index as reviews } from '@/routes/reviews';
 import type { NavGroup, NavItem } from '@/types';
-
-const catalogueItem: NavItem = {
-    title: 'Public catalogue',
-    href: catalogue(),
-    icon: Globe,
-};
 
 /** Encoders and admins land here after login. */
 const homeGroup: NavGroup = {
@@ -114,8 +107,8 @@ const adminGroups: NavGroup[] = [
 ];
 
 /**
- * The staff workspace navigation, in the brand colour (tokens in app.css),
- * with a section per area. Its header is as tall as the page header so the
+ * The staff workspace navigation in deep pine (tokens in app.css), with a
+ * section per area and the catalogue set apart at the bottom. Its header is as tall as the page header so the
  * two bottom borders run in one line. Public viewers mostly use the
  * catalogue; for them the sidebar only shows on their settings pages.
  */
@@ -129,13 +122,13 @@ export function AppSidebar() {
               : [];
 
     return (
-        <Sidebar collapsible="icon" className="border-r-sky-700">
+        <Sidebar collapsible="icon" className="border-r-white/5">
             <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-3 py-0 transition-[height] ease-linear group-data-[collapsible=icon]:h-12 group-data-[collapsible=icon]:px-2">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton
                             size="lg"
-                            className="h-11 hover:bg-sidebar-accent"
+                            className="h-11 rounded-xl hover:bg-sidebar-accent"
                             asChild
                         >
                             <Link href={dashboard()} prefetch>
@@ -146,7 +139,7 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent className="gap-6 py-5">
+            <SidebarContent className="gap-7 py-6">
                 {groups.map((group) => (
                     <NavMain
                         key={group.label}
@@ -156,8 +149,7 @@ export function AppSidebar() {
                 ))}
 
                 {/* Staff: the way out to the public site, kept apart from the work pages. */}
-                <NavMain
-                    items={[catalogueItem]}
+                <NavCatalogue
                     className={groups.length > 0 ? 'mt-auto' : undefined}
                 />
             </SidebarContent>

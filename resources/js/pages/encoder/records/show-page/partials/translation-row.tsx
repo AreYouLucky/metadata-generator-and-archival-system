@@ -177,7 +177,7 @@ export default function TranslationRow({
             )}
 
             {translation.status === 'failed' && translation.error && (
-                <p className="text-xs text-red-700">{translation.error}</p>
+                <p className="text-xs text-red-300">{translation.error}</p>
             )}
         </li>
     );

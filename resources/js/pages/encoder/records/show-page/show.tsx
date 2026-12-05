@@ -350,14 +350,18 @@ export default function ShowRecord(props: Props) {
             {/* data-workspace makes the page exactly the visible height on wide
                 screens (app.css); the timeline takes 30% of it and the
                 breadcrumbs plus the panels share the other 70%. */}
+            {/* The editor sits on pine: transcript, monitor, inspector and
+                timeline are dark green panels, and the waveform draws in
+                butter. */}
             <div
                 data-workspace
-                className="flex flex-1 flex-col bg-background text-foreground xl:min-h-0 xl:overflow-hidden"
+                data-page-theme="pine"
+                className="theme-pine flex flex-1 flex-col gap-2 bg-pine-950 p-2 text-foreground [--brand:#d8c680] xl:min-h-0 xl:overflow-hidden"
             >
                 {/* One explicit row, so all three panels end on the same line
                     and scroll inside it, however long the transcript is. */}
-                <div className="grid gap-px bg-muted xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)_minmax(21rem,28rem)] xl:grid-rows-[minmax(0,1fr)]">
-                    <div className="order-2 h-120 min-h-0 overflow-hidden bg-card xl:order-0 xl:h-auto">
+                <div className="grid gap-2 xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)_minmax(21rem,28rem)] xl:grid-rows-[minmax(0,1fr)]">
+                    <div className="order-2 h-120 min-h-0 overflow-hidden rounded-xl bg-pine-900 ring-1 ring-white/10 xl:order-0 xl:h-auto">
                         <TranscriptPanel
                             recordId={record.id}
                             transcript={transcript}
@@ -370,7 +374,7 @@ export default function ShowRecord(props: Props) {
                             onSpeakerApplied={onSpeakerApplied}
                         />
                     </div>
-                    <div className="order-1 min-h-0 overflow-hidden bg-background xl:order-0">
+                    <div className="order-1 min-h-0 overflow-hidden rounded-xl bg-pine-900 ring-1 ring-white/10 xl:order-0">
                         <PreviewMonitor
                             recordId={record.id}
                             media={media}
@@ -380,7 +384,7 @@ export default function ShowRecord(props: Props) {
                             captionLanguages={captionLanguages}
                         />
                     </div>
-                    <div className="order-3 h-144 min-h-0 overflow-hidden bg-card xl:order-0 xl:h-auto">
+                    <div className="order-3 h-144 min-h-0 overflow-hidden rounded-xl bg-pine-900 ring-1 ring-white/10 xl:order-0 xl:h-auto">
                         <InspectorTabs
                             panels={{
                                 metadata: (

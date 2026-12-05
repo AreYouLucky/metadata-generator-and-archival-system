@@ -197,8 +197,8 @@ export default function TimelineTranscriptClip({
                 editable && 'cursor-grab active:cursor-grabbing',
                 preview && 'z-10 ring-1 ring-white/70',
                 active || preview
-                    ? 'border-brand bg-brand/85'
-                    : 'border-sky-800/20 bg-sky-700/80 hover:bg-sky-600/90',
+                    ? 'border-butter-100 bg-butter-200 text-pine-950'
+                    : 'border-pine-400/30 bg-pine-600/80 hover:bg-pine-500/90',
             )}
             style={{ left: timing.start * pixelsPerSecond, width }}
         >

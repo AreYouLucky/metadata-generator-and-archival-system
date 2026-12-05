@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
+import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -14,8 +14,8 @@ type Props = {
 };
 
 /**
- * One dashboard section: a bordered card with a title row and an optional
- * link to the full page.
+ * One dashboard or overview section: a white card with a display title, optional
+ * context, and an optional link to the full page.
  */
 export default function DashboardCard({
     title,
@@ -27,22 +27,31 @@ export default function DashboardCard({
     return (
         <section
             className={cn(
-                'grid content-start gap-3 rounded-xl border bg-card p-4',
+                'theme-butter grid content-start gap-5 rounded-2xl border border-pine-950/10 bg-white p-6 text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]',
                 className,
             )}
         >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-medium">{title}</h2>
-                <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <h2 className="font-display text-2xl leading-none font-extrabold uppercase">
+                    {title}
+                </h2>
+                <div className="flex items-center gap-4">
                     {meta && (
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                        <span className="text-xs text-pine-600 tabular-nums">
                             {meta}
                         </span>
                     )}
                     {action && (
-                        <Button size="sm" variant="ghost" asChild>
-                            <Link href={action.href}>{action.label}</Link>
-                        </Button>
+                        <Link
+                            href={action.href}
+                            className="group inline-flex items-center gap-1 text-sm font-medium text-pine-700 underline-offset-4 hover:text-pine-950 hover:underline"
+                        >
+                            {action.label}
+                            <ArrowRight
+                                className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                                aria-hidden
+                            />
+                        </Link>
                     )}
                 </div>
             </div>

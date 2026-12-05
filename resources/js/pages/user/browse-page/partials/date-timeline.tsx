@@ -40,15 +40,15 @@ export default function DateTimeline({
 
     const chip = (active: boolean) =>
         cn(
-            'shrink-0 rounded-full border px-3 py-1 text-sm transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+            'shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
             active
-                ? 'border-brand bg-brand text-brand-foreground'
-                : 'hover:border-brand/50 hover:bg-brand-muted',
+                ? 'border-white bg-white text-pine-950'
+                : 'border-white/15 text-pine-50 hover:border-white/35 hover:bg-white/10',
         );
 
     return (
-        <nav aria-label="Date" className="grid gap-2">
-            <ul className="flex gap-2 overflow-x-auto pb-1">
+        <nav aria-label="Date" className="grid gap-3">
+            <ul className="flex gap-2.5 overflow-x-auto pb-1">
                 <li>
                     <button
                         type="button"
@@ -67,7 +67,7 @@ export default function DateTimeline({
                             onClick={() => onChange(item.year, null)}
                         >
                             {item.year}
-                            <span className="ml-1 text-xs opacity-70">
+                            <span className="ml-1.5 text-xs tabular-nums opacity-60">
                                 {item.count}
                             </span>
                         </button>
@@ -76,7 +76,7 @@ export default function DateTimeline({
             </ul>
             {year !== null && months.length > 0 && (
                 <ul
-                    className="flex gap-2 overflow-x-auto pb-1"
+                    className="flex gap-2.5 overflow-x-auto pb-1"
                     aria-label={`Months of ${year}`}
                 >
                     <li>
@@ -97,7 +97,7 @@ export default function DateTimeline({
                                 onClick={() => onChange(year, item.month)}
                             >
                                 {MONTHS[item.month - 1]}
-                                <span className="ml-1 text-xs opacity-70">
+                                <span className="ml-1.5 text-xs tabular-nums opacity-60">
                                     {item.count}
                                 </span>
                             </button>

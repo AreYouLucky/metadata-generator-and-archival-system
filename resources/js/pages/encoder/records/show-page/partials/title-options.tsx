@@ -65,7 +65,7 @@ export default function TitleOptions({
                                 className={cn(
                                     'w-14 shrink-0 text-right text-xs tabular-nums',
                                     tooLong
-                                        ? 'text-red-600 dark:text-red-400'
+                                        ? 'text-red-300 dark:text-red-400'
                                         : 'text-muted-foreground',
                                 )}
                             >

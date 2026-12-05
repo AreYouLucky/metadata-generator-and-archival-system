@@ -1,22 +1,14 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
+import PinePage from '@/components/all/pine-page';
 import SimplePagination from '@/components/all/simple-pagination';
-import ClassificationBadge from '@/components/all/classification-badge';
-import Heading from '@/components/heading';
-import { Badge } from '@/components/ui/badge';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
-import { formatDate, formatEnumLabel } from '@/lib/utilities';
+import { formatNumber } from '@/lib/utilities';
 import { index } from '@/routes/admin/dispositions';
-import { show } from '@/routes/records';
 import type { Option } from '@/types/archive';
 import type { Paginated } from '@/types/pagination';
+import DispositionFilters from './partials/disposition-filters';
+import DispositionRow from './partials/disposition-row';
 
-type DispositionItem = {
+export type DispositionItem = {
     id: string;
     title: string;
     accession_number: string | null;
@@ -33,7 +25,7 @@ type Props = {
     actions: Option[];
 };
 
-const ALL = 'all';
+const HEAD_CELL = 'px-5 py-4 font-medium';
 
 /**
  * Admin-only disposition review (PROJECT_SPEC §11): records whose disposition
@@ -44,144 +36,72 @@ export default function Dispositions({ records, filters, actions }: Props) {
     return (
         <>
             <Head title="Disposition review" />
-            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title="Disposition review"
-                        description="Records whose retention period has ended. Nothing happens to them automatically: review each one and record the decision in its Archival tab."
-                    />
-                    <Select
-                        value={filters.action ?? ALL}
-                        onValueChange={(value) =>
-                            router.get(
-                                index.url(),
-                                value === ALL ? {} : { action: value },
-                                { preserveState: true, replace: true },
-                            )
-                        }
-                    >
-                        <SelectTrigger
-                            className="w-44"
-                            aria-label="Planned action"
-                        >
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value={ALL}>Any action</SelectItem>
-                            {actions.map((action) => (
-                                <SelectItem
-                                    key={action.value}
-                                    value={action.value}
-                                >
-                                    {action.label}
-                                </SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                </div>
+            <PinePage>
+                <header className="grid max-w-3xl gap-4">
+                    <h1 className="font-display text-6xl leading-[0.85] font-black uppercase sm:text-7xl">
+                        Disposition review
+                    </h1>
+                    <p className="text-base leading-relaxed text-pine-100/80">
+                        Records whose retention period has ended, longest
+                        overdue first. Nothing happens to them automatically:
+                        review each one and record the decision in its Archival
+                        tab.{' '}
+                        <span className="font-semibold text-white tabular-nums">
+                            {formatNumber(records.total)}
+                        </span>{' '}
+                        due.
+                    </p>
+                </header>
 
-                <div className="overflow-x-auto rounded-xl border">
-                    <table className="w-full text-sm">
-                        <thead className="border-b bg-muted/40 text-left text-xs text-muted-foreground uppercase">
-                            <tr>
-                                <th
-                                    scope="col"
-                                    className="px-4 py-3 font-medium"
-                                >
-                                    Due
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-4 py-3 font-medium"
-                                >
-                                    Record
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-4 py-3 font-medium"
-                                >
-                                    Retention
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-4 py-3 font-medium"
-                                >
-                                    Planned action
-                                </th>
-                                <th
-                                    scope="col"
-                                    className="px-4 py-3 font-medium"
-                                >
-                                    Encoder
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {records.data.length === 0 ? (
+                <DispositionFilters actions={actions} active={filters.action} />
+
+                {records.data.length === 0 ? (
+                    <div className="rounded-2xl border border-dashed border-white/20 p-14 text-center">
+                        <p className="font-display text-3xl leading-none font-extrabold uppercase">
+                            Nothing is due
+                        </p>
+                        <p className="mt-3 text-sm text-pine-200/80">
+                            {filters.action
+                                ? 'No due records have this planned action.'
+                                : 'Records show up here once their disposition date passes.'}
+                        </p>
+                    </div>
+                ) : (
+                    <div className="theme-butter overflow-x-auto rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                        <table className="w-full text-sm">
+                            <thead className="border-b border-pine-950/10 bg-pine-50 text-left text-xs text-pine-600">
                                 <tr>
-                                    <td
-                                        colSpan={5}
-                                        className="px-4 py-10 text-center text-muted-foreground"
-                                    >
-                                        Nothing is due for review.
-                                    </td>
+                                    <th scope="col" className={HEAD_CELL}>
+                                        Due
+                                    </th>
+                                    <th scope="col" className={HEAD_CELL}>
+                                        Record
+                                    </th>
+                                    <th scope="col" className={HEAD_CELL}>
+                                        Retention
+                                    </th>
+                                    <th scope="col" className={HEAD_CELL}>
+                                        Planned action
+                                    </th>
+                                    <th scope="col" className={HEAD_CELL}>
+                                        Encoder
+                                    </th>
                                 </tr>
-                            ) : (
-                                records.data.map((record) => (
-                                    <tr key={record.id}>
-                                        <td className="px-4 py-3 whitespace-nowrap">
-                                            {formatDate(
-                                                record.disposition_date,
-                                            )}
-                                        </td>
-                                        <td className="max-w-sm px-4 py-3">
-                                            <Link
-                                                href={show(record.id)}
-                                                className="block truncate font-medium hover:underline"
-                                            >
-                                                {record.title}
-                                            </Link>
-                                            <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                                                {record.accession_number && (
-                                                    <span className="font-mono">
-                                                        {
-                                                            record.accession_number
-                                                        }
-                                                    </span>
-                                                )}
-                                                <ClassificationBadge
-                                                    classification={
-                                                        record.classification
-                                                    }
-                                                />
-                                            </span>
-                                        </td>
-                                        <td className="px-4 py-3 text-muted-foreground">
-                                            {record.retention_period ?? '—'}
-                                        </td>
-                                        <td className="px-4 py-3">
-                                            {record.disposition_action ? (
-                                                <Badge variant="secondary">
-                                                    {formatEnumLabel(
-                                                        record.disposition_action,
-                                                    )}
-                                                </Badge>
-                                            ) : (
-                                                '—'
-                                            )}
-                                        </td>
-                                        <td className="px-4 py-3 text-muted-foreground">
-                                            {record.creator ?? '—'}
-                                        </td>
-                                    </tr>
-                                ))
-                            )}
-                        </tbody>
-                    </table>
-                </div>
+                            </thead>
+                            <tbody className="divide-y divide-pine-950/10">
+                                {records.data.map((record) => (
+                                    <DispositionRow
+                                        key={record.id}
+                                        record={record}
+                                    />
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
 
                 <SimplePagination page={records} />
-            </div>
+            </PinePage>
         </>
     );
 }

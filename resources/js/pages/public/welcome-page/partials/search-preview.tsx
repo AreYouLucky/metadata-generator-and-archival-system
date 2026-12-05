@@ -9,7 +9,7 @@ const QUERIES = [
 ];
 
 /**
- * Decorative search bar that cycles through example queries.
+ * Decorative pine search bar that cycles through example queries.
  */
 export default function SearchPreview() {
     const [queryIndex, setQueryIndex] = useState(0);
@@ -30,9 +30,9 @@ export default function SearchPreview() {
     return (
         <div
             aria-hidden
-            className="flex h-14 items-center gap-3 rounded-2xl border bg-white px-4 shadow-lg shadow-brand/5"
+            className="flex h-16 items-center gap-3 rounded-full bg-pine-900 pr-2 pl-5 text-white shadow-[0_18px_40px_-18px_rgb(7_28_20/0.7)]"
         >
-            <Search className="size-5 shrink-0 text-brand" />
+            <Search className="size-5 shrink-0 text-butter-200" />
             <span className="flex min-w-0 flex-1 items-center">
                 <span
                     key={queryIndex}
@@ -40,11 +40,11 @@ export default function SearchPreview() {
                 >
                     {QUERIES[queryIndex]}
                 </span>
-                <span className="ml-0.5 h-5 w-px shrink-0 animate-pulse bg-foreground" />
+                <span className="ml-0.5 h-5 w-px shrink-0 animate-pulse bg-butter-200" />
             </span>
-            <kbd className="hidden rounded-md border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground sm:block">
-                Enter
-            </kbd>
+            <span className="hidden h-12 items-center rounded-full bg-white px-5 text-sm font-semibold text-pine-950 sm:flex">
+                Search
+            </span>
         </div>
     );
 }

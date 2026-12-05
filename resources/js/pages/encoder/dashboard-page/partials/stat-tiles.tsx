@@ -1,23 +1,15 @@
-import { Link } from '@inertiajs/react';
-import type { InertiaLinkProps } from '@inertiajs/react';
 import { CheckCircle2, Clock3, FileVideo, Hourglass } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import FilmStripStats from '@/components/all/film-strip-stats';
+import type { FilmStripTile } from '@/components/all/film-strip-stats';
 import { formatNumber, formatRunningTime } from '@/lib/utilities';
 import { index as approvals } from '@/routes/admin/approvals';
 import { index as records } from '@/routes/records';
 import { index as reviews } from '@/routes/reviews';
 import type { DashboardStats } from '@/types/dashboard';
 
-type Tile = {
-    label: string;
-    value: string;
-    hint: string;
-    icon: LucideIcon;
-    href: InertiaLinkProps['href'];
-};
-
 /**
- * The four headline numbers. Each tile opens the list behind it.
+ * The four headline numbers as frames on a strip of film, sprockets above
+ * and below. Each frame opens the list behind it.
  */
 export default function StatTiles({
     stats,
@@ -26,7 +18,7 @@ export default function StatTiles({
     stats: DashboardStats;
     isAdmin: boolean;
 }) {
-    const tiles: Tile[] = [
+    const tiles: FilmStripTile[] = [
         {
             label: isAdmin ? 'Records in the archive' : 'Your records',
             value: formatNumber(stats.total),
@@ -60,28 +52,5 @@ export default function StatTiles({
         },
     ];
 
-    return (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {tiles.map((tile) => (
-                <Link
-                    key={tile.label}
-                    href={tile.href}
-                    className="group rounded-xl border bg-card p-4 transition-colors hover:border-brand/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                >
-                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <span className="grid size-7 place-items-center rounded-md bg-secondary/15 text-brand">
-                            <tile.icon className="size-4" aria-hidden />
-                        </span>
-                        {tile.label}
-                    </p>
-                    <p className="mt-2 text-2xl font-semibold tabular-nums">
-                        {tile.value}
-                    </p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                        {tile.hint}
-                    </p>
-                </Link>
-            ))}
-        </div>
-    );
+    return <FilmStripStats tiles={tiles} label="At a glance" />;
 }

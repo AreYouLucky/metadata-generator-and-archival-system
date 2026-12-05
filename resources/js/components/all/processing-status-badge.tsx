@@ -27,12 +27,13 @@ const STYLES: Record<
         label: 'Ready',
         icon: CheckCircle2,
         className:
-            'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+            'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 pine:bg-emerald-400/15 pine:text-emerald-200',
     },
     failed: {
         label: 'Failed',
         icon: AlertTriangle,
-        className: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300',
+        className:
+            'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300 pine:bg-red-400/15 pine:text-red-200',
     },
     cancelled: {
         label: 'Cancelled',

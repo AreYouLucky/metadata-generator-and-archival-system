@@ -1,12 +1,12 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import ListSearch from '@/components/all/list-search';
+import PinePage from '@/components/all/pine-page';
 import SimplePagination from '@/components/all/simple-pagination';
-import Heading from '@/components/heading';
-import { Button } from '@/components/ui/button';
-import { formatDateTime, formatTimestamp } from '@/lib/utilities';
-import { index, show } from '@/routes/admin/approvals';
+import { formatNumber } from '@/lib/utilities';
+import { index } from '@/routes/admin/approvals';
 import type { Paginated } from '@/types/pagination';
 import type { ApprovalQueueItem } from '@/types/reviews';
+import ApprovalRow from './partials/approval-row';
 
 type Props = {
     records: Paginated<ApprovalQueueItem>;
@@ -21,11 +21,21 @@ export default function ApprovalsIndex({ records, filters }: Props) {
     return (
         <>
             <Head title="Approvals" />
-            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                <Heading
-                    title="Approvals"
-                    description="Records submitted for approval, oldest first. Approved records go to the public catalogue when their classification and rights allow."
-                />
+            <PinePage>
+                <header className="grid max-w-3xl gap-4">
+                    <h1 className="font-display text-6xl leading-[0.85] font-black uppercase sm:text-7xl">
+                        Approvals
+                    </h1>
+                    <p className="text-base leading-relaxed text-pine-100/80">
+                        Records submitted for approval, oldest first. Approved
+                        records go to the public catalogue when their
+                        classification and rights allow.{' '}
+                        <span className="font-semibold text-white tabular-nums">
+                            {formatNumber(records.total)}
+                        </span>{' '}
+                        waiting.
+                    </p>
+                </header>
 
                 <ListSearch
                     url={index.url()}
@@ -34,63 +44,28 @@ export default function ApprovalsIndex({ records, filters }: Props) {
                 />
 
                 {records.data.length === 0 ? (
-                    <div className="rounded-xl border border-dashed p-10 text-center">
-                        <p className="font-medium">
+                    <div className="rounded-2xl border border-dashed border-white/20 p-14 text-center">
+                        <p className="font-display text-3xl leading-none font-extrabold uppercase">
                             {filters.q
-                                ? 'No submitted records match.'
-                                : 'Nothing is waiting for review.'}
+                                ? 'No submitted records match'
+                                : 'Nothing is waiting'}
                         </p>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            Records appear here when an encoder submits them.
+                        <p className="mt-3 text-sm text-pine-200/80">
+                            {filters.q
+                                ? 'Try another title or accession number, or clear the search.'
+                                : 'Records appear here when an encoder submits them.'}
                         </p>
                     </div>
                 ) : (
-                    <ul className="divide-y rounded-xl border">
+                    <ul className="theme-butter divide-y divide-pine-950/10 overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
                         {records.data.map((record) => (
-                            <li
-                                key={record.id}
-                                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-                            >
-                                <div className="min-w-0">
-                                    <Link
-                                        href={show(record.id)}
-                                        className="font-medium hover:underline"
-                                    >
-                                        {record.title}
-                                    </Link>
-                                    <p className="text-xs text-muted-foreground">
-                                        {[
-                                            record.accession_number,
-                                            record.project,
-                                            record.series,
-                                            record.creator,
-                                            record.duration !== null &&
-                                                formatTimestamp(
-                                                    record.duration,
-                                                ),
-                                        ]
-                                            .filter(Boolean)
-                                            .join(' · ')}
-                                    </p>
-                                </div>
-                                <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                                    <span>
-                                        Submitted{' '}
-                                        {formatDateTime(record.submitted_at)}
-                                    </span>
-                                    <Button size="sm" asChild>
-                                        <Link href={show(record.id)}>
-                                            Review
-                                        </Link>
-                                    </Button>
-                                </div>
-                            </li>
+                            <ApprovalRow key={record.id} record={record} />
                         ))}
                     </ul>
                 )}
 
                 <SimplePagination page={records} />
-            </div>
+            </PinePage>
         </>
     );
 }

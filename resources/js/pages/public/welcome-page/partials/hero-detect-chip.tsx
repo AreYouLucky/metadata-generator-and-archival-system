@@ -24,12 +24,12 @@ export default function HeroDetectChip() {
     }, []);
 
     return (
-        <div className="flex items-center gap-2.5 rounded-xl border bg-white px-3 py-2 text-xs">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-brand text-brand-foreground">
+        <div className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2 text-xs text-pine-950 shadow-xl shadow-black/30">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-pine-800 text-butter-200">
                 <ScanEye className="size-3.5" />
             </span>
             <span>
-                <span className="block text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+                <span className="block text-[10px] font-medium text-pine-600">
                     Object detected
                 </span>
                 <span

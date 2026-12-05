@@ -118,7 +118,7 @@ export default function ProjectFormDialog({
     return (
         <Dialog open={open} onOpenChange={changeOpen}>
             <DialogTrigger asChild>{trigger}</DialogTrigger>
-            <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl">
+            <DialogContent className="theme-butter max-h-[90svh] overflow-y-auto bg-white sm:max-w-xl">
                 <form onSubmit={submit} className="grid gap-4">
                     <DialogHeader>
                         <DialogTitle>{heading}</DialogTitle>

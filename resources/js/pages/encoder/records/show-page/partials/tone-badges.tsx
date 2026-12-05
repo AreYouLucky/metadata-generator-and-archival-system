@@ -33,7 +33,7 @@ export default function ToneBadges({ tone, flags }: Props) {
                     <Badge
                         key={warning}
                         variant="outline"
-                        className="gap-1 border-amber-400/40 text-amber-700"
+                        className="gap-1 border-amber-400/40 text-amber-300"
                     >
                         <AlertTriangle className="size-3" aria-hidden />
                         {warning}

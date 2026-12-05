@@ -39,7 +39,7 @@ export default function TimelineWaveformTrack({
         context.clearRect(0, 0, viewport.width, height);
         context.fillStyle =
             getComputedStyle(element).getPropertyValue('--brand').trim() ||
-            '#0284c7';
+            '#d8c680';
 
         const perSecond = data.peaks_per_second;
         const middle = height / 2;

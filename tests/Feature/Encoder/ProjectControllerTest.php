@@ -271,6 +271,27 @@ class ProjectControllerTest extends TestCase
                 ->where('records.data.0.id', $own->id));
     }
 
+    public function test_a_project_page_links_each_record_to_its_thumbnail_when_it_has_one(): void
+    {
+        $encoder = User::factory()->encoder()->create();
+        $project = Project::factory()->create();
+        $withThumbnail = Record::factory()->for($encoder, 'creator')->for($project)->create([
+            'thumbnail_path' => 'thumbnails/sample.jpg',
+            'created_at' => now(),
+        ]);
+        Record::factory()->for($encoder, 'creator')->for($project)->create(['created_at' => now()->subDay()]);
+
+        $this->actingAs($encoder)
+            ->get(route('projects.show', $project))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('records.data.0.id', $withThumbnail->id)
+                ->where('records.data.0.thumbnail', fn (string $url): bool => str_starts_with(
+                    $url,
+                    route('records.thumbnail', $withThumbnail),
+                ))
+                ->where('records.data.1.thumbnail', null));
+    }
+
     public function test_the_project_list_is_searchable_and_counts_series(): void
     {
         $fair = Project::factory()->create(['title' => 'Science Fair']);

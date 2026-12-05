@@ -16,7 +16,7 @@ type Props = {
 export default function RecordGrid({ records, empty }: Props) {
     if (records.length === 0) {
         return (
-            <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-2xl border border-dashed border-white/20 p-14 text-center text-sm text-pine-200/80">
                 {empty}
             </div>
         );
@@ -24,7 +24,7 @@ export default function RecordGrid({ records, empty }: Props) {
 
     return (
         <div className="@container">
-            <ul className="grid gap-x-4 gap-y-8 @xl:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 @[100rem]:grid-cols-6 @[100rem]:gap-x-5">
+            <ul className="grid gap-x-6 gap-y-12 @xl:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-4 @[100rem]:grid-cols-6">
                 {records.map((record) => (
                     <li key={record.id}>
                         <RecordCard record={record} />

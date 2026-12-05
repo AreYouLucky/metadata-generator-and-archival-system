@@ -19,7 +19,7 @@ export default function ReviewFaces({ faces, onSeek }: Props) {
 
     if (faces.frames_with_faces === 0) {
         return (
-            <section className="flex gap-2 rounded-xl border p-4 text-sm text-muted-foreground">
+            <section className="theme-butter flex gap-2 rounded-2xl border border-pine-950/10 bg-white p-5 text-sm text-pine-700 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
                 <ScanFace className="mt-0.5 size-4 shrink-0" aria-hidden />
                 No faces were counted in its {faces.counted_frames} key frames.
             </section>
@@ -30,15 +30,14 @@ export default function ReviewFaces({ faces, onSeek }: Props) {
         <section
             aria-labelledby="review-faces"
             className={cn(
-                'grid gap-3 rounded-xl border p-4',
-                !consentOnFile &&
-                    'border-amber-500/40 bg-amber-500/5 dark:border-amber-400/30',
+                'theme-butter grid gap-3 rounded-2xl border border-pine-950/10 bg-white p-5 text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]',
+                !consentOnFile && 'border-amber-400 bg-amber-50',
             )}
         >
             <h2
                 id="review-faces"
                 className={cn(
-                    'flex items-center gap-2 text-sm font-medium',
+                    'flex items-center gap-2 font-display text-xl leading-none font-extrabold uppercase',
                     !consentOnFile && 'text-amber-700 dark:text-amber-300',
                 )}
             >

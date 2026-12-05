@@ -27,7 +27,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
             <Link
                 key="project"
                 href={showProject(record.project.id)}
-                className="text-brand hover:underline"
+                className="font-medium text-butter-200 underline-offset-4 hover:underline"
             >
                 {record.project.title}
             </Link>,
@@ -40,7 +40,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
             <Link
                 key="series"
                 href={showSeries(record.series.id)}
-                className="text-brand hover:underline"
+                className="font-medium text-butter-200 underline-offset-4 hover:underline"
             >
                 {record.series.title}
             </Link>,
@@ -53,7 +53,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
             <Link
                 key="genre"
                 href={browse({ query: { genre: record.genre.slug } })}
-                className="text-brand hover:underline"
+                className="font-medium text-butter-200 underline-offset-4 hover:underline"
             >
                 {record.genre.name}
             </Link>,
@@ -66,7 +66,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
             <Link
                 key="type"
                 href={browse({ query: { type: record.video_type.slug } })}
-                className="text-brand hover:underline"
+                className="font-medium text-butter-200 underline-offset-4 hover:underline"
             >
                 {record.video_type.name}
             </Link>,
@@ -89,11 +89,11 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
     }
 
     return (
-        <div className="grid gap-8">
-            <dl className="grid gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
+        <div className="grid gap-10">
+            <dl className="grid gap-x-10 gap-y-6 text-sm sm:grid-cols-2">
                 {rows.map(([label, value]) => (
                     <div key={label}>
-                        <dt className="mb-1 text-xs text-muted-foreground">
+                        <dt className="mb-1.5 text-xs font-medium text-pine-200/75">
                             {label}
                         </dt>
                         <dd>{value}</dd>
@@ -103,11 +103,13 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
 
             {record.credits.length > 0 && (
                 <section className="grid gap-3">
-                    <h2 className="text-sm font-medium">Credits</h2>
+                    <h2 className="font-display text-xl leading-none font-extrabold uppercase">
+                        Credits
+                    </h2>
                     <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
                         {record.credits.map((credit, index) => (
                             <li key={index}>
-                                <span className="text-muted-foreground">
+                                <span className="text-pine-200/75">
                                     {credit.role}:
                                 </span>{' '}
                                 {credit.name}
@@ -119,17 +121,17 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
 
             {record.subjects.length + record.keywords.length > 0 && (
                 <section className="grid gap-3">
-                    <h2 className="text-sm font-medium">
+                    <h2 className="font-display text-xl leading-none font-extrabold uppercase">
                         Subjects and keywords
                     </h2>
-                    <ul className="flex flex-wrap gap-1.5">
+                    <ul className="flex flex-wrap gap-2">
                         {record.subjects.map((subject) => (
                             <li key={`s-${subject.subject}`}>
                                 <Link
                                     href={browse({
                                         query: { q: subject.subject },
                                     })}
-                                    className="inline-block rounded-full border px-2.5 py-0.5 text-xs hover:border-brand/50"
+                                    className="inline-block rounded-full bg-butter-200/15 px-3 py-1 text-xs font-medium text-butter-100 transition hover:bg-butter-200 hover:text-pine-950"
                                 >
                                     {subject.subject}
                                 </Link>
@@ -139,7 +141,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
                             <li key={`k-${keyword}`}>
                                 <Link
                                     href={browse({ query: { q: keyword } })}
-                                    className="inline-block rounded-full border px-2.5 py-0.5 text-xs text-muted-foreground hover:border-brand/50"
+                                    className="inline-block rounded-full border border-white/15 px-3 py-1 text-xs text-pine-100 transition hover:border-white/40 hover:text-white"
                                 >
                                     {keyword}
                                 </Link>
@@ -150,8 +152,8 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
             )}
 
             {(record.license || record.usage_restrictions) && (
-                <section className="grid gap-1.5 rounded-xl border bg-muted/30 p-5 text-sm">
-                    <h2 className="font-medium">Licence and use</h2>
+                <section className="grid gap-2 rounded-xl border border-white/10 bg-pine-950/50 p-6 text-sm">
+                    <h2 className="font-semibold">Licence and use</h2>
                     {record.license && (
                         <p>
                             {record.license_url ? (
@@ -159,7 +161,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
                                     href={record.license_url}
                                     target="_blank"
                                     rel="noreferrer noopener"
-                                    className="text-brand hover:underline"
+                                    className="font-medium text-butter-200 underline-offset-4 hover:underline"
                                 >
                                     {record.license}
                                 </a>
@@ -169,7 +171,7 @@ export default function WatchDetails({ record }: { record: WatchRecord }) {
                         </p>
                     )}
                     {record.usage_restrictions && (
-                        <p className="text-muted-foreground">
+                        <p className="text-pine-200/80">
                             {record.usage_restrictions}
                         </p>
                     )}

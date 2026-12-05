@@ -35,29 +35,29 @@ export default function BatchRecordRow({ record }: Props) {
         record.processing_status === 'processing';
 
     return (
-        <li className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <li className="grid gap-3 px-6 py-5 transition-colors hover:bg-pine-50/60 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="min-w-0">
                 <Link
                     href={show(record.id)}
-                    className="flex items-center gap-1.5 font-medium hover:underline focus-visible:underline focus-visible:outline-none"
+                    className="flex items-center gap-1.5 font-semibold text-pine-950 decoration-pine-700/50 underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
                 >
                     {record.source_host && (
                         <Globe
-                            className="size-3.5 shrink-0 text-muted-foreground"
+                            className="size-3.5 shrink-0 text-pine-500"
                             aria-label={'Imported from ' + record.source_host}
                         />
                     )}
                     <span className="truncate">{record.title}</span>
                 </Link>
-                <p className="text-xs text-muted-foreground">
+                <p className="mt-0.5 font-mono text-xs text-pine-600">
                     {[record.accession_number, record.source_host]
                         .filter(Boolean)
                         .join(' · ')}
                 </p>
                 {working && (
-                    <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="mt-3 flex items-center gap-3 text-xs text-pine-600">
                         <span
-                            className="h-1.5 w-40 overflow-hidden rounded-full bg-muted"
+                            className="h-2 w-48 overflow-hidden rounded-full bg-pine-950/10"
                             role="progressbar"
                             aria-valuemin={0}
                             aria-valuemax={100}
@@ -65,7 +65,7 @@ export default function BatchRecordRow({ record }: Props) {
                             aria-label={'Processing ' + record.title}
                         >
                             <span
-                                className="block h-full bg-brand transition-[width]"
+                                className="block h-full rounded-full bg-pine-700 transition-[width]"
                                 style={{ width: overall + '%' }}
                             />
                         </span>
@@ -74,12 +74,12 @@ export default function BatchRecordRow({ record }: Props) {
                     </div>
                 )}
                 {record.processing_error && (
-                    <p className="mt-1 text-xs wrap-break-word text-red-600 dark:text-red-400">
+                    <p className="mt-1 text-xs wrap-break-word text-red-700">
                         {record.processing_error}
                     </p>
                 )}
                 {!working && record.zip_exclusions.length > 0 && (
-                    <p className="mt-1 flex items-start gap-1 text-xs text-amber-700 dark:text-amber-400">
+                    <p className="mt-1 flex items-start gap-1 text-xs text-amber-700">
                         <PackageX
                             className="mt-px size-3.5 shrink-0"
                             aria-hidden

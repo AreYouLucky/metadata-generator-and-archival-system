@@ -71,7 +71,7 @@ export default function PlayerMenu<T extends string | number | null>({
                 aria-controls={menuId}
                 onClick={() => toggle(!open)}
                 className={cn(
-                    'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-full px-2 text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none',
+                    'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-full px-2 text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-butter-200 focus-visible:outline-none',
                     open && 'bg-white/15',
                 )}
             >
@@ -101,7 +101,7 @@ export default function PlayerMenu<T extends string | number | null>({
                             className={cn(
                                 'flex items-center gap-2 rounded-lg px-3 py-2 text-left transition hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none',
                                 option.value === value &&
-                                    'bg-sky-600 font-medium hover:bg-sky-600 focus-visible:bg-sky-600',
+                                    'bg-butter-200 font-semibold text-pine-950 hover:bg-butter-200 focus-visible:bg-butter-200',
                             )}
                         >
                             <Check

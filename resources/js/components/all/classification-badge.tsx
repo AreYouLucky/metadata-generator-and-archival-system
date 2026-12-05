@@ -18,7 +18,7 @@ export default function ClassificationBadge({
     return (
         <Badge
             variant="outline"
-            className="gap-1 border-red-500/50 text-red-700 dark:text-red-200"
+            className="gap-1 border-red-500/50 text-red-700 dark:text-red-200 pine:border-red-300/40 pine:text-red-200"
             title="Classified: never distributed"
         >
             <ShieldAlert className="size-3" aria-hidden />

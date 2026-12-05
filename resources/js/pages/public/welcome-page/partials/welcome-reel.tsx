@@ -1,15 +1,15 @@
-import { Children, useEffect, useRef } from "react";
-import type { CSSProperties, ReactNode } from "react";
-import { useWelcomeReelStore } from "@/stores/welcome-reel-store";
-import FilmSprockets from "@/components/all/film-sprockets";
-import { WELCOME_SECTIONS } from "./welcome-sections";
+import { Children, useEffect, useRef } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useWelcomeReelStore } from '@/stores/welcome-reel-store';
+import FilmSprockets from '@/components/all/film-sprockets';
+import { WELCOME_SECTIONS } from './welcome-sections';
 
 type Props = {
     children: ReactNode;
 };
 
 /** Matches the `fold` variant in app.css: wide and tall enough for the reel. */
-const REEL_QUERY = "(min-width: 64rem) and (min-height: 45rem)";
+const REEL_QUERY = '(min-width: 64rem) and (min-height: 45rem)';
 
 /**
  * The section id of each frame, in order. The hero (frame 0) has none; the
@@ -50,7 +50,7 @@ export default function WelcomeReel({ children }: Props) {
         const root = document.documentElement;
         const { setActiveFrame } = useWelcomeReelStore.getState();
         const frameElements = Array.from(
-            track.querySelectorAll<HTMLElement>(":scope > [data-reel-frame]"),
+            track.querySelectorAll<HTMLElement>(':scope > [data-reel-frame]'),
         );
         const lastFrame = frames.length - 1;
         let pending = 0;
@@ -88,10 +88,10 @@ export default function WelcomeReel({ children }: Props) {
             const progress =
                 range > 0 ? Math.min(1, Math.max(0, scrolled / range)) : 0;
 
-            root.style.setProperty("--reel-progress", progress.toFixed(4));
+            root.style.setProperty('--reel-progress', progress.toFixed(4));
 
             if (!media.matches) {
-                track.style.transform = "";
+                track.style.transform = '';
                 showFrame(stackedFrame());
 
                 return;
@@ -116,7 +116,7 @@ export default function WelcomeReel({ children }: Props) {
 
             const link = event.target.closest('a[href^="#"]');
             const index = FRAME_IDS.indexOf(
-                link?.getAttribute("href")?.slice(1) ?? "",
+                link?.getAttribute('href')?.slice(1) ?? '',
             );
 
             if (index < 1) {
@@ -133,18 +133,18 @@ export default function WelcomeReel({ children }: Props) {
         };
 
         update();
-        window.addEventListener("scroll", schedule, { passive: true });
-        window.addEventListener("resize", schedule);
-        media.addEventListener("change", schedule);
-        document.addEventListener("click", jumpToFrame);
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        media.addEventListener('change', schedule);
+        document.addEventListener('click', jumpToFrame);
 
         return () => {
             window.cancelAnimationFrame(pending);
-            window.removeEventListener("scroll", schedule);
-            window.removeEventListener("resize", schedule);
-            media.removeEventListener("change", schedule);
-            document.removeEventListener("click", jumpToFrame);
-            root.style.removeProperty("--reel-progress");
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+            media.removeEventListener('change', schedule);
+            document.removeEventListener('click', jumpToFrame);
+            root.style.removeProperty('--reel-progress');
             setActiveFrame(-1);
         };
     }, [frames.length]);
@@ -155,7 +155,7 @@ export default function WelcomeReel({ children }: Props) {
             className="relative fold:h-(--reel-height)"
             style={
                 {
-                    "--reel-height": `${frames.length * 100}svh`,
+                    '--reel-height': `${frames.length * 100}svh`,
                 } as CSSProperties
             }
         >
@@ -170,14 +170,25 @@ export default function WelcomeReel({ children }: Props) {
 
             <div
                 ref={viewportRef}
-                className="fold:sticky fold:top-0 fold:-mx-10 fold:flex fold:h-svh fold:flex-col fold:overflow-hidden fold:pt-17"
+                className="fold:sticky fold:top-0 fold:-mx-10 fold:flex fold:h-svh fold:flex-col fold:overflow-hidden fold:pt-22"
             >
                 <div
                     ref={trackRef}
-                    className="flex flex-col gap-4 will-change-transform lg:gap-6 fold:relative fold:h-full fold:w-max fold:flex-row fold:gap-10 fold:bg-foreground fold:px-10 fold:py-12"
+                    className="flex flex-col gap-6 will-change-transform lg:gap-10 fold:relative fold:h-full fold:w-max fold:flex-row fold:gap-10 fold:bg-pine-950 fold:px-10 fold:py-14 fold-short:py-10"
                 >
-                    <FilmSprockets className="absolute inset-x-0 top-2.5 hidden text-white fold:block" />
-                    <FilmSprockets className="absolute inset-x-0 bottom-2.5 hidden text-white fold:block" />
+                    {/* Each row sits centred in the band above or below the frames (the track padding). */}
+                    <div
+                        aria-hidden
+                        className="absolute inset-x-0 top-0 hidden h-14 items-center fold:flex fold-short:h-10"
+                    >
+                        <FilmSprockets className="text-butter-200/80" />
+                    </div>
+                    <div
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 hidden h-14 items-center fold:flex fold-short:h-10"
+                    >
+                        <FilmSprockets className="text-butter-200/80" />
+                    </div>
 
                     {frames.map((frame, index) => (
                         <div
@@ -185,13 +196,6 @@ export default function WelcomeReel({ children }: Props) {
                             data-reel-frame
                             className="relative fold:h-full fold:w-[calc(100vw-10rem)] fold:shrink-0"
                         >
-                            <span
-                                aria-hidden
-                                className="absolute -top-4 left-3 hidden font-mono text-[10px] leading-none tracking-[0.3em] text-tertiary fold:block"
-                            >
-                                ▸ {String(index + 1).padStart(2, "0")}A
-                                KEEPFRAME 400
-                            </span>
                             {frame}
                         </div>
                     ))}

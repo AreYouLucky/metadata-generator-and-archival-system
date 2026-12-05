@@ -4,19 +4,19 @@ import { cn } from '@/lib/utils';
 import { index as records } from '@/routes/records';
 import type { DashboardStats } from '@/types/dashboard';
 import type { ReviewStatus } from '@/types/records';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /** In workflow order: draft → submitted → decision. */
 const STEPS: { status: ReviewStatus; label: string; swatch: string }[] = [
     { status: 'draft', label: 'Draft', swatch: 'bg-slate-300' },
-    { status: 'submitted', label: 'Submitted', swatch: 'bg-sky-500' },
+    { status: 'submitted', label: 'Submitted', swatch: 'bg-butter-400' },
     {
         status: 'changes_requested',
         label: 'Changes requested',
-        swatch: 'bg-yellow-400',
+        swatch: 'bg-orange-400',
     },
     { status: 'approved', label: 'Approved', swatch: 'bg-emerald-500' },
-    { status: 'rejected', label: 'Rejected', swatch: 'bg-red-400' },
+    { status: 'rejected', label: 'Rejected', swatch: 'bg-red-500' },
 ];
 
 /**
@@ -32,7 +32,7 @@ export default function ReviewPipeline({ stats }: { stats: DashboardStats }) {
             meta={`${formatNumber(total)} records`}
         >
             <div
-                className="flex h-3 w-full overflow-hidden rounded-full bg-muted"
+                className="flex h-4 w-full gap-0.5 overflow-hidden rounded-full bg-pine-950/10"
                 role="img"
                 aria-label={STEPS.map(
                     (step) => `${step.label}: ${stats.review[step.status]}`,
@@ -52,14 +52,14 @@ export default function ReviewPipeline({ stats }: { stats: DashboardStats }) {
                     )}
             </div>
 
-            <ul className="grid gap-1 sm:grid-cols-2">
+            <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
                 {STEPS.map((step) => (
                     <li key={step.status}>
                         <Link
                             href={records({
                                 query: { review_status: step.status },
                             })}
-                            className="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm hover:bg-muted"
+                            className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition hover:bg-pine-950/5"
                         >
                             <span className="flex items-center gap-2">
                                 <span
@@ -71,7 +71,7 @@ export default function ReviewPipeline({ stats }: { stats: DashboardStats }) {
                                 />
                                 {step.label}
                             </span>
-                            <span className="text-muted-foreground tabular-nums">
+                            <span className="font-semibold text-pine-950 tabular-nums">
                                 {formatNumber(stats.review[step.status])}
                             </span>
                         </Link>

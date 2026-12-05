@@ -6,12 +6,21 @@ use App\Models\Barangay;
 use App\Models\City;
 use App\Models\Province;
 use App\Models\Region;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LocationControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    /** The catalogue is for signed-in accounts only, so each test browses as a viewer. */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_each_level_lists_only_the_children_of_the_chosen_parent(): void
     {

@@ -141,6 +141,21 @@ export function formatDate(value: string | null): string {
 }
 
 /**
+ * Whole days from a calendar date ("2026-11-21") to today, in local time:
+ * 0 today, positive once it has passed.
+ */
+export function daysSince(date: string): number {
+    const [year, month, day] = date.slice(0, 10).split('-').map(Number);
+    const now = new Date();
+
+    return Math.round(
+        (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) -
+            Date.UTC(year, month - 1, day)) /
+            86_400_000,
+    );
+}
+
+/**
  * A one- or multi-day event, e.g. "10–12 Jul 2026", "30 Jun – 2 Jul 2026".
  */
 export function formatDateRange(
@@ -246,16 +261,16 @@ export function formatDateTime(value: string | null): string {
         : '—';
 }
 
-/** Chip colours for speakers, by position in the record's speaker list. */
+/** Chip colours for speakers, by position in the record's speaker list (with `pine:` variants for the dark green workspace). */
 const SPEAKER_COLORS = [
-    'bg-yellow-400/25 text-yellow-800 ring-yellow-500/50',
-    'bg-amber-500/15 text-amber-700 ring-amber-500/40 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/40',
-    'bg-emerald-500/15 text-emerald-700 ring-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200 dark:ring-emerald-400/40',
-    'bg-fuchsia-500/15 text-fuchsia-700 ring-fuchsia-500/40 dark:bg-fuchsia-500/20 dark:text-fuchsia-200 dark:ring-fuchsia-400/40',
-    'bg-rose-500/15 text-rose-700 ring-rose-500/40 dark:bg-rose-500/20 dark:text-rose-200 dark:ring-rose-400/40',
-    'bg-lime-500/15 text-lime-700 ring-lime-500/40 dark:bg-lime-500/20 dark:text-lime-200 dark:ring-lime-400/40',
-    'bg-violet-500/15 text-violet-700 ring-violet-500/40 dark:bg-violet-500/20 dark:text-violet-200 dark:ring-violet-400/40',
-    'bg-orange-500/15 text-orange-700 ring-orange-500/40 dark:bg-orange-500/20 dark:text-orange-200 dark:ring-orange-400/40',
+    'bg-yellow-400/25 text-yellow-800 ring-yellow-500/50 pine:bg-butter-200/20 pine:text-butter-100 pine:ring-butter-200/40',
+    'bg-amber-500/15 text-amber-700 ring-amber-500/40 dark:bg-amber-500/20 dark:text-amber-200 dark:ring-amber-400/40 pine:bg-amber-500/20 pine:text-amber-200 pine:ring-amber-400/40',
+    'bg-emerald-500/15 text-emerald-700 ring-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200 dark:ring-emerald-400/40 pine:bg-emerald-500/20 pine:text-emerald-200 pine:ring-emerald-400/40',
+    'bg-fuchsia-500/15 text-fuchsia-700 ring-fuchsia-500/40 dark:bg-fuchsia-500/20 dark:text-fuchsia-200 dark:ring-fuchsia-400/40 pine:bg-fuchsia-500/20 pine:text-fuchsia-200 pine:ring-fuchsia-400/40',
+    'bg-rose-500/15 text-rose-700 ring-rose-500/40 dark:bg-rose-500/20 dark:text-rose-200 dark:ring-rose-400/40 pine:bg-rose-500/20 pine:text-rose-200 pine:ring-rose-400/40',
+    'bg-lime-500/15 text-lime-700 ring-lime-500/40 dark:bg-lime-500/20 dark:text-lime-200 dark:ring-lime-400/40 pine:bg-lime-500/20 pine:text-lime-200 pine:ring-lime-400/40',
+    'bg-violet-500/15 text-violet-700 ring-violet-500/40 dark:bg-violet-500/20 dark:text-violet-200 dark:ring-violet-400/40 pine:bg-violet-500/20 pine:text-violet-200 pine:ring-violet-400/40',
+    'bg-orange-500/15 text-orange-700 ring-orange-500/40 dark:bg-orange-500/20 dark:text-orange-200 dark:ring-orange-400/40 pine:bg-orange-500/20 pine:text-orange-200 pine:ring-orange-400/40',
 ];
 
 export function speakerColor(position: number): string {

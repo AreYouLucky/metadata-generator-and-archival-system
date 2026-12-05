@@ -105,12 +105,15 @@ export default function MediaBin({
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
                 className={cn(
-                    'flex flex-1 flex-col gap-3 overflow-y-auto p-3 transition-colors',
+                    'flex flex-1 flex-col gap-5 overflow-y-auto p-5 transition-colors',
                     dragging && 'bg-brand/10 ring-2 ring-brand ring-inset',
                 )}
             >
                 {items.length > 0 ? (
-                    <ul className="grid gap-1.5" aria-label="Clips to import">
+                    <ul
+                        className="grid gap-3 sm:grid-cols-2"
+                        aria-label="Clips to import"
+                    >
                         {items.map((item) => (
                             <BinItemCard
                                 key={item.id}
@@ -131,7 +134,7 @@ export default function MediaBin({
                         type="button"
                         disabled={locked}
                         onClick={() => input.current?.click()}
-                        className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-border p-6 text-center text-muted-foreground hover:border-brand/60 hover:text-foreground focus-visible:border-brand focus-visible:outline-none"
+                        className="flex min-h-56 flex-1 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border p-6 text-center text-muted-foreground hover:border-brand/60 hover:text-foreground focus-visible:border-brand focus-visible:outline-none"
                     >
                         <Import className="size-8" aria-hidden />
                         <span className="text-sm font-medium">

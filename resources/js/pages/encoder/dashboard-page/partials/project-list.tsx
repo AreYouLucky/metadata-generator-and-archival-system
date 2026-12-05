@@ -3,7 +3,7 @@ import { FolderKanban } from 'lucide-react';
 import { formatNumber, formatTimeAgo } from '@/lib/utilities';
 import { index as projects, show } from '@/routes/projects';
 import type { DashboardProjectItem } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /**
  * Projects with records in scope, the most recently added to first.
@@ -25,21 +25,21 @@ export default function ProjectList({
                     No videos filed under a project yet.
                 </p>
             ) : (
-                <ul className="divide-y">
+                <ul className="divide-y divide-pine-950/10">
                     {items.map((item) => (
                         <li key={item.id}>
                             <Link
                                 href={show(item.id)}
-                                className="flex items-center gap-3 py-2 hover:underline"
+                                className="group flex items-center gap-3 py-3"
                             >
-                                <span className="grid size-7 shrink-0 place-items-center rounded-md bg-tertiary/25 text-yellow-800">
+                                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-butter-200 text-pine-900">
                                     <FolderKanban
                                         className="size-4"
                                         aria-hidden
                                     />
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="line-clamp-1 text-sm font-medium">
+                                    <span className="line-clamp-1 text-sm font-semibold decoration-pine-700/50 underline-offset-4 group-hover:underline">
                                         {item.title}
                                     </span>
                                     <span className="block text-xs text-muted-foreground">

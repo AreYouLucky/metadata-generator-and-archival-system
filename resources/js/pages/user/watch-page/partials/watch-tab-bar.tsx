@@ -17,7 +17,7 @@ export default function WatchTabBar({ active, tabs, onChange }: Props) {
         <div
             role="tablist"
             aria-label="Record"
-            className="flex gap-1 overflow-hidden border-y bg-muted/30 px-4 sm:px-6"
+            className="flex gap-2 overflow-hidden border-y border-white/10 bg-pine-950/40 px-4 sm:px-8"
         >
             {tabs.map((tab) => (
                 <button
@@ -29,15 +29,15 @@ export default function WatchTabBar({ active, tabs, onChange }: Props) {
                     aria-controls={`watch-panel-${tab.value}`}
                     onClick={() => onChange(tab.value)}
                     className={cn(
-                        'shrink-0 border-b-2 px-4 py-3 text-sm transition',
+                        'shrink-0 border-b-2 px-4 py-4 text-sm transition',
                         active === tab.value
-                            ? 'border-brand font-medium text-foreground'
-                            : 'border-transparent text-muted-foreground hover:text-foreground',
+                            ? 'border-butter-200 font-semibold text-white'
+                            : 'border-transparent text-pine-200/80 hover:text-white',
                     )}
                 >
                     {tab.label}
                     {tab.count !== undefined && (
-                        <span className="ml-1.5 text-xs text-muted-foreground">
+                        <span className="ml-1.5 text-xs text-butter-200/80 tabular-nums">
                             {tab.count}
                         </span>
                     )}

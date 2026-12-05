@@ -6,12 +6,12 @@ import { useMetadataDraftStore } from '@/stores/metadata-draft-store';
 import { useWorkspaceStore } from '@/stores/workspace-store';
 import type { Chapter } from '@/types/records';
 
-/** Sky and yellow from the owner's palette, dark enough for white titles. */
+/** Alternating pine greens, dark enough for white titles on the dark timeline. */
 const COLOURS = [
-    'bg-sky-700/90 hover:bg-sky-600/90',
-    'bg-yellow-700/90 hover:bg-yellow-600/90',
-    'bg-sky-800/90 hover:bg-sky-700/90',
-    'bg-amber-700/90 hover:bg-amber-600/90',
+    'bg-pine-500/90 hover:bg-pine-400/90',
+    'bg-pine-700 hover:bg-pine-600',
+    'bg-pine-600/90 hover:bg-pine-500/90',
+    'bg-pine-800 hover:bg-pine-700',
 ];
 
 /** Pointer travel before a press counts as a drag rather than a click. */
@@ -137,7 +137,7 @@ export default function TimelineChaptersTrack({
                         onPointerUp={onPointerUp}
                         onPointerCancel={onPointerUp}
                         className={cn(
-                            'absolute top-1 bottom-1 touch-none overflow-hidden rounded-sm border-l-2 border-white/70 px-1.5 text-left text-[11px] leading-7 whitespace-nowrap text-white select-none',
+                            'absolute top-1 bottom-1 touch-none overflow-hidden rounded-sm border-l-2 border-butter-200/80 px-1.5 text-left text-[11px] leading-7 whitespace-nowrap text-white select-none',
                             COLOURS[index % COLOURS.length],
                             editable && 'cursor-grab',
                             isDragging &&

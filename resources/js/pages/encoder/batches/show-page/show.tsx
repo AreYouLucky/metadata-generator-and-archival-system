@@ -1,8 +1,11 @@
 import { Head } from '@inertiajs/react';
 import { useCallback, useState } from 'react';
-import Heading from '@/components/heading';
+import { AlertTriangle, CheckCircle2, Film, Loader } from 'lucide-react';
+import FilmStripStats from '@/components/all/film-strip-stats';
+import type { FilmStripTile } from '@/components/all/film-strip-stats';
+import PinePage from '@/components/all/pine-page';
 import { useBatchChannel } from '@/hooks/use-batch';
-import { formatDateTime } from '@/lib/utilities';
+import { formatDateTime, formatNumber } from '@/lib/utilities';
 import { show } from '@/routes/batches';
 import { index as recordsIndex } from '@/routes/records';
 import type { Batch, BatchRecord } from '@/types/batches';
@@ -16,8 +19,9 @@ type Props = {
 };
 
 /**
- * A batch (PROJECT_SPEC §9, pages/encoder/batches/show.tsx): every record's
- * progress, live over Reverb, and the ZIP of their exports.
+ * A batch (PROJECT_SPEC §9, pages/encoder/batches/show.tsx) on a pine page:
+ * the counts on the green film strip, every record's progress (live over
+ * Reverb) on a white list, and the ZIP of their exports beside it.
  */
 export default function BatchShow({ batch, records: initialRecords }: Props) {
     const [records, setRecords] = useState(initialRecords);
@@ -56,34 +60,71 @@ export default function BatchShow({ batch, records: initialRecords }: Props) {
             record.processing_status !== 'processing',
     ).length;
     const finished = batch.completed + batch.failed;
+    const tiles: FilmStripTile[] = [
+        {
+            label: 'Videos in the batch',
+            value: formatNumber(batch.total),
+            hint: 'Each one becomes its own record',
+            icon: Film,
+        },
+        {
+            label: 'Processed',
+            value: formatNumber(batch.completed),
+            hint:
+                batch.total > 0
+                    ? Math.round((batch.completed / batch.total) * 100) +
+                      '% of the batch'
+                    : 'Nothing yet',
+            icon: CheckCircle2,
+        },
+        {
+            label: 'Still working',
+            value: formatNumber(Math.max(0, batch.total - finished)),
+            hint: 'Queued or processing',
+            icon: Loader,
+        },
+        {
+            label: 'Failed',
+            value: formatNumber(batch.failed),
+            hint:
+                batch.failed > 0
+                    ? 'Open one to retry it'
+                    : 'Nothing has failed',
+            icon: AlertTriangle,
+        },
+    ];
 
     return (
         <>
             <Head title={batch.name} />
-            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                <Heading
-                    title={batch.name}
-                    description={
-                        'Uploaded ' +
-                        formatDateTime(batch.created_at) +
-                        ' · ' +
-                        (batch.status === 'done'
-                            ? 'All ' + batch.total + ' processed'
-                            : finished + ' of ' + batch.total + ' processed') +
-                        (batch.failed > 0
-                            ? ' · ' + batch.failed + ' failed'
-                            : '')
-                    }
-                />
+            <PinePage>
+                <header className="grid max-w-5xl gap-4">
+                    <h1 className="font-display text-5xl leading-[0.9] font-black text-balance uppercase sm:text-6xl">
+                        {batch.name}
+                    </h1>
+                    <p className="text-base text-pine-100/80">
+                        Batch uploaded {formatDateTime(batch.created_at)}.{' '}
+                        {batch.status === 'done'
+                            ? 'Every video has been processed.'
+                            : 'Progress updates live as each video moves through processing.'}
+                    </p>
+                </header>
 
-                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+                <FilmStripStats tiles={tiles} label="Batch progress" />
+
+                <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
                     {records.length === 0 ? (
-                        <div className="rounded-xl border border-dashed p-10 text-center text-sm text-muted-foreground">
-                            Every record of this batch has been deleted.
+                        <div className="rounded-2xl border border-dashed border-white/20 p-14 text-center">
+                            <p className="font-display text-3xl leading-none font-extrabold uppercase">
+                                Nothing left
+                            </p>
+                            <p className="mt-3 text-sm text-pine-200/80">
+                                Every record of this batch has been deleted.
+                            </p>
                         </div>
                     ) : (
                         <ul
-                            className="divide-y rounded-xl border"
+                            className="theme-butter divide-y divide-pine-950/10 overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]"
                             aria-label="Records in this batch"
                         >
                             {records.map((record) => (
@@ -94,9 +135,11 @@ export default function BatchShow({ batch, records: initialRecords }: Props) {
                             ))}
                         </ul>
                     )}
-                    <BatchZipPanel batch={batch} includedCount={included} />
+                    <div className="lg:sticky lg:top-20">
+                        <BatchZipPanel batch={batch} includedCount={included} />
+                    </div>
                 </div>
-            </div>
+            </PinePage>
         </>
     );
 }

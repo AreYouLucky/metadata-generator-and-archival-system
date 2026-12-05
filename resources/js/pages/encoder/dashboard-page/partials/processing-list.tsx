@@ -6,7 +6,7 @@ import type {
     DashboardProcessingItem,
     DashboardStats,
 } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /**
  * Videos in the pipeline now, oldest first, with the running stage and an
@@ -29,13 +29,13 @@ export default function ProcessingList({
                     Nothing is processing.
                 </p>
             ) : (
-                <ul className="grid gap-3">
+                <ul className="grid gap-5">
                     {items.map((item) => (
                         <li key={item.id} className="grid gap-1.5">
                             <div className="flex items-center justify-between gap-3">
                                 <Link
                                     href={show(item.id)}
-                                    className="line-clamp-1 min-w-0 text-sm font-medium hover:underline"
+                                    className="line-clamp-1 min-w-0 text-sm font-semibold decoration-pine-700/50 underline-offset-4 hover:underline"
                                 >
                                     {item.title}
                                 </Link>
@@ -45,7 +45,7 @@ export default function ProcessingList({
                                 />
                             </div>
                             <div
-                                className="h-1.5 overflow-hidden rounded-full bg-muted"
+                                className="h-1.5 overflow-hidden rounded-full bg-pine-950/10"
                                 role="progressbar"
                                 aria-valuemin={0}
                                 aria-valuemax={100}
@@ -53,7 +53,7 @@ export default function ProcessingList({
                                 aria-label={`${item.title} progress`}
                             >
                                 <div
-                                    className="h-full rounded-full bg-brand transition-[width] duration-500"
+                                    className="h-full rounded-full bg-pine-700 transition-[width] duration-500"
                                     style={{ width: `${item.progress}%` }}
                                 />
                             </div>

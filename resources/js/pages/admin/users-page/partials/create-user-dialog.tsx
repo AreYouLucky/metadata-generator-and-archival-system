@@ -87,12 +87,15 @@ export default function CreateUserDialog({
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button>
-                    <UserPlus aria-hidden />
+                <button
+                    type="button"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-pine-950 transition hover:bg-pine-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-pine-900 focus-visible:outline-none"
+                >
+                    <UserPlus className="size-4" aria-hidden />
                     New account
-                </Button>
+                </button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="theme-butter bg-white">
                 <form onSubmit={submit} className="grid gap-4">
                     <DialogHeader>
                         <DialogTitle>New staff account</DialogTitle>

@@ -59,7 +59,7 @@ export default function PlayerControls({
             aria-label={label}
             title={label}
             className={cn(
-                'inline-flex size-9 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none',
+                'inline-flex size-9 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-butter-200 focus-visible:outline-none',
                 className,
             )}
         >
@@ -120,8 +120,7 @@ export default function PlayerControls({
 
                 {chapterTitle && (
                     <p className="ml-3 hidden min-w-0 truncate text-sm text-white/85 md:block">
-                        <span className="text-white/45">•</span>{' '}
-                        {chapterTitle}
+                        <span className="text-white/45">•</span> {chapterTitle}
                     </p>
                 )}
 
@@ -131,7 +130,7 @@ export default function PlayerControls({
                             label="Captions (c)"
                             icon={
                                 player.captions ? (
-                                    <Captions className="size-5 text-sky-400" />
+                                    <Captions className="size-5 text-butter-200" />
                                 ) : (
                                     <CaptionsOff className="size-5" />
                                 )

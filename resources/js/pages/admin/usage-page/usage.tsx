@@ -1,5 +1,13 @@
 import { Head } from '@inertiajs/react';
-import Heading from '@/components/heading';
+import {
+    ArrowDownToLine,
+    ArrowUpFromLine,
+    AudioLines,
+    Wallet,
+} from 'lucide-react';
+import FilmStripStats from '@/components/all/film-strip-stats';
+import type { FilmStripTile } from '@/components/all/film-strip-stats';
+import PinePage from '@/components/all/pine-page';
 import { formatCost, formatNumber } from '@/lib/utilities';
 import { index } from '@/routes/admin/usage';
 import type { Paginated } from '@/types/pagination';
@@ -36,36 +44,59 @@ export default function Usage({
     records,
     encoderName,
 }: Props) {
-    const tiles: [string, string][] = [
-        ['Transcription minutes', formatNumber(totals.minutes, 1)],
-        ['Input tokens', formatNumber(totals.input_tokens)],
-        ['Output tokens', formatNumber(totals.output_tokens)],
-        ['Estimated cost', formatCost(totals.cost)],
+    const tiles: FilmStripTile[] = [
+        {
+            label: 'Transcription minutes',
+            value: formatNumber(totals.minutes, 1),
+            hint: 'Speech turned into transcripts',
+            icon: AudioLines,
+        },
+        {
+            label: 'Input tokens',
+            value: formatNumber(totals.input_tokens),
+            hint: 'Sent to the language model',
+            icon: ArrowUpFromLine,
+        },
+        {
+            label: 'Output tokens',
+            value: formatNumber(totals.output_tokens),
+            hint: 'Written by the language model',
+            icon: ArrowDownToLine,
+        },
+        {
+            label: 'Estimated cost',
+            value: formatCost(totals.cost),
+            hint: "From the providers' list prices",
+            icon: Wallet,
+        },
     ];
 
     return (
         <>
             <Head title="Usage" />
-            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-                <Heading
-                    title="Usage"
-                    description="AI usage per encoder and per record. Costs are estimates from the providers' list prices."
-                />
+            <PinePage>
+                <header className="grid max-w-3xl gap-4">
+                    <h1 className="font-display text-6xl leading-[0.85] font-black uppercase sm:text-7xl">
+                        Usage
+                    </h1>
+                    <p className="text-base leading-relaxed text-pine-100/80">
+                        AI usage per encoder and per record
+                        {encoderName ? (
+                            <>
+                                , showing{' '}
+                                <span className="font-semibold text-white">
+                                    {encoderName}
+                                </span>
+                            </>
+                        ) : null}
+                        . Costs are estimates from the providers&apos; list
+                        prices.
+                    </p>
+                </header>
 
                 <UsageFilters filters={filters} encoderName={encoderName} />
 
-                <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {tiles.map(([label, value]) => (
-                        <div key={label} className="rounded-xl border p-4">
-                            <dt className="text-xs text-muted-foreground">
-                                {label}
-                            </dt>
-                            <dd className="mt-1 text-2xl font-semibold tabular-nums">
-                                {value}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
+                <FilmStripStats tiles={tiles} label="Totals for the period" />
 
                 <UsageDailyChart days={daily} />
                 <UsageEncodersTable encoders={encoders} filters={filters} />
@@ -73,7 +104,7 @@ export default function Usage({
                     records={records}
                     encoderName={encoderName}
                 />
-            </div>
+            </PinePage>
         </>
     );
 }

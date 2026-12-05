@@ -56,6 +56,8 @@ export type ProjectSeriesItem = LocationValue & {
 export type ProjectRecordItem = {
     id: string;
     title: string;
+    /** The chosen or default thumbnail, served behind the record policy. */
+    thumbnail: string | null;
     series: string | null;
     processing_status: ProcessingStatus;
     review_status: ReviewStatus;

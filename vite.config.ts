@@ -16,6 +16,9 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Big Shoulders Display', {
+                    weights: [700, 800, 900],
+                }),
             ],
         }),
         inertia(),

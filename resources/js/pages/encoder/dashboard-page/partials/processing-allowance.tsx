@@ -1,7 +1,7 @@
 import { formatNumber } from '@/lib/utilities';
 import { cn } from '@/lib/utils';
 import type { DashboardAllowance } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /**
  * Today's transcription minutes against the encoder's daily limit, so they
@@ -25,14 +25,14 @@ export default function ProcessingAllowance({
             title="Today's processing allowance"
             meta={`${formatNumber(allowance.limit)} min a day`}
         >
-            <p className="text-2xl font-semibold tabular-nums">
+            <p className="font-display text-5xl leading-none font-black tabular-nums">
                 {formatNumber(allowance.remaining, 1)}
-                <span className="ml-1 text-sm font-normal text-muted-foreground">
+                <span className="ml-2 font-sans text-sm font-normal text-pine-600">
                     min left
                 </span>
             </p>
             <div
-                className="h-2 overflow-hidden rounded-full bg-muted"
+                className="h-2 overflow-hidden rounded-full bg-pine-950/10"
                 role="meter"
                 aria-valuemin={0}
                 aria-valuemax={allowance.limit}
@@ -42,7 +42,7 @@ export default function ProcessingAllowance({
                 <div
                     className={cn(
                         'h-full rounded-full',
-                        percent >= 90 ? 'bg-red-500' : 'bg-yellow-400',
+                        percent >= 90 ? 'bg-red-500' : 'bg-pine-700',
                     )}
                     style={{ width: `${percent}%` }}
                 />

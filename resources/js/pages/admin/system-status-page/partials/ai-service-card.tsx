@@ -1,21 +1,19 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { BrainCircuit, RefreshCw } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
     aiServiceHealthKey,
     useAiServiceHealth,
 } from '@/hooks/use-ai-service-health';
 import { getErrorMessage } from '@/lib/utilities';
+import StatusCard from './status-card';
+import StatusLamp from './status-lamp';
 
+/**
+ * Health of the Python AI service: reachable or not, its version, the GPU
+ * and the response time, with a button to check again.
+ */
 export default function AiServiceCard() {
     const queryClient = useQueryClient();
     const { data, error, isPending, isFetching } = useAiServiceHealth();
@@ -35,70 +33,73 @@ export default function AiServiceCard() {
         : [];
 
     return (
-        <Card>
-            <CardHeader className="flex flex-row items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                    <CardTitle className="flex items-center gap-2">
-                        <BrainCircuit className="size-4 text-brand" />
-                        AI service
-                    </CardTitle>
-                    <CardDescription>
-                        Signed request from Laravel to the Python service.
-                    </CardDescription>
+        <StatusCard
+            title="AI service"
+            description="Signed request from Laravel to the Python service."
+            icon={BrainCircuit}
+            aside={
+                <>
+                    {isPending ? (
+                        <StatusLamp state="waiting" label="Checking" />
+                    ) : data?.reachable ? (
+                        <StatusLamp state="ok" label="Reachable" />
+                    ) : (
+                        <StatusLamp state="down" label="Unreachable" />
+                    )}
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        className="rounded-full"
+                        aria-label="Check again"
+                        disabled={isFetching}
+                        onClick={() =>
+                            void queryClient.invalidateQueries({
+                                queryKey: aiServiceHealthKey,
+                            })
+                        }
+                    >
+                        <RefreshCw
+                            className={isFetching ? 'animate-spin' : ''}
+                        />
+                    </Button>
+                </>
+            }
+        >
+            {isPending ? (
+                <div className="space-y-2">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-2/3" />
                 </div>
-                <Button
-                    variant="outline"
-                    size="icon"
-                    aria-label="Check again"
-                    disabled={isFetching}
-                    onClick={() =>
-                        void queryClient.invalidateQueries({
-                            queryKey: aiServiceHealthKey,
-                        })
-                    }
-                >
-                    <RefreshCw className={isFetching ? 'animate-spin' : ''} />
-                </Button>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                {isPending ? (
-                    <div className="space-y-2">
-                        <Skeleton className="h-5 w-24" />
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-2/3" />
-                    </div>
-                ) : (
-                    <>
-                        {data?.reachable ? (
-                            <Badge className="bg-emerald-600 text-white">
-                                Reachable
-                            </Badge>
-                        ) : (
-                            <Badge variant="destructive">Unreachable</Badge>
-                        )}
+            ) : (
+                <>
+                    {rows.length > 0 && (
+                        <dl className="grid divide-y divide-pine-950/10 rounded-xl bg-pine-50 text-sm">
+                            {rows.map(([label, value]) => (
+                                <div
+                                    key={label}
+                                    className="grid grid-cols-[10rem_1fr] gap-4 px-4 py-2.5"
+                                >
+                                    <dt className="text-pine-600">{label}</dt>
+                                    <dd className="font-medium text-pine-950">
+                                        {value}
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
 
-                        {rows.length > 0 && (
-                            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-                                {rows.map(([label, value]) => (
-                                    <div key={label} className="contents">
-                                        <dt className="text-muted-foreground">
-                                            {label}
-                                        </dt>
-                                        <dd className="font-medium">{value}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        )}
-
-                        {(data?.error ?? error) && (
-                            <p className="text-sm text-muted-foreground">
-                                {data?.error ?? getErrorMessage(error)} Start it
-                                with <code>docker compose up ai-api</code>.
-                            </p>
-                        )}
-                    </>
-                )}
-            </CardContent>
-        </Card>
+                    {(data?.error ?? error) && (
+                        <p className="rounded-xl bg-red-50 p-4 text-sm text-red-800">
+                            {data?.error ?? getErrorMessage(error)} Start it
+                            with{' '}
+                            <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs">
+                                docker compose up ai-api
+                            </code>
+                            .
+                        </p>
+                    )}
+                </>
+            )}
+        </StatusCard>
     );
 }

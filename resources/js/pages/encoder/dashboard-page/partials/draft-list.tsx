@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { formatTimeAgo } from '@/lib/utilities';
 import { index as records, show } from '@/routes/records';
 import type { DashboardDraftItem } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /**
  * Processed drafts that still need checking and submitting, most recently
@@ -23,12 +23,12 @@ export default function DraftList({ items }: { items: DashboardDraftItem[] }) {
                     metadata is ready.
                 </p>
             ) : (
-                <ul className="divide-y">
+                <ul className="divide-y divide-pine-950/10">
                     {items.map((item) => (
-                        <li key={item.id} className="py-2">
+                        <li key={item.id} className="py-3 first:pt-0 last:pb-0">
                             <Link
                                 href={show(item.id)}
-                                className="line-clamp-1 text-sm font-medium hover:underline"
+                                className="line-clamp-1 text-sm font-semibold decoration-pine-700/50 underline-offset-4 hover:underline"
                             >
                                 {item.title}
                             </Link>

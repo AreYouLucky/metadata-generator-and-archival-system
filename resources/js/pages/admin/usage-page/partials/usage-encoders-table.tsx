@@ -1,70 +1,83 @@
 import { Link } from '@inertiajs/react';
 import { formatCost, formatNumber } from '@/lib/utilities';
+import { cn } from '@/lib/utils';
 import { index } from '@/routes/admin/usage';
 import type { EncoderUsage, UsageFilters } from '@/types/usage';
+import UsageTableCard from './usage-table-card';
 
 type Props = {
     encoders: EncoderUsage[];
     filters: UsageFilters;
 };
 
+const HEAD = 'px-6 py-3 font-medium';
+const NUMBER_HEAD = `${HEAD} text-right`;
+const CELL = 'px-6 py-3';
+const NUMBER_CELL = `${CELL} text-right`;
+
 /**
  * Usage per encoder for the range, highest cost first. A name narrows the
- * per-record table to that encoder.
+ * per-record table to that encoder; the chosen one is highlighted.
  */
 export default function UsageEncodersTable({ encoders, filters }: Props) {
     return (
-        <section className="grid gap-3">
-            <h2 className="text-sm font-medium">By encoder</h2>
-            <div className="overflow-x-auto rounded-xl border">
-                <table className="w-full text-sm">
-                    <thead className="border-b bg-muted/40 text-left text-xs text-muted-foreground uppercase">
+        <UsageTableCard
+            title="By encoder"
+            meta={
+                filters.encoder === null
+                    ? 'Pick a name to see their records'
+                    : undefined
+            }
+        >
+            <table className="w-full text-sm">
+                <thead className="border-y border-pine-950/10 bg-pine-50 text-left text-xs text-pine-600">
+                    <tr>
+                        <th scope="col" className={HEAD}>
+                            Encoder
+                        </th>
+                        <th scope="col" className={NUMBER_HEAD}>
+                            Minutes
+                        </th>
+                        <th scope="col" className={NUMBER_HEAD}>
+                            Input tokens
+                        </th>
+                        <th scope="col" className={NUMBER_HEAD}>
+                            Output tokens
+                        </th>
+                        <th scope="col" className={NUMBER_HEAD}>
+                            Est. cost
+                        </th>
+                    </tr>
+                </thead>
+                <tbody className="divide-y divide-pine-950/10 text-pine-800 tabular-nums">
+                    {encoders.length === 0 ? (
                         <tr>
-                            <th scope="col" className="px-4 py-3 font-medium">
-                                Encoder
-                            </th>
-                            <th
-                                scope="col"
-                                className="px-4 py-3 text-right font-medium"
+                            <td
+                                colSpan={5}
+                                className="px-6 py-10 text-center text-pine-600"
                             >
-                                Minutes
-                            </th>
-                            <th
-                                scope="col"
-                                className="px-4 py-3 text-right font-medium"
-                            >
-                                Input tokens
-                            </th>
-                            <th
-                                scope="col"
-                                className="px-4 py-3 text-right font-medium"
-                            >
-                                Output tokens
-                            </th>
-                            <th
-                                scope="col"
-                                className="px-4 py-3 text-right font-medium"
-                            >
-                                Est. cost
-                            </th>
+                                No usage in this period.
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody className="divide-y tabular-nums">
-                        {encoders.length === 0 ? (
-                            <tr>
-                                <td
-                                    colSpan={5}
-                                    className="px-4 py-8 text-center text-muted-foreground"
+                    ) : (
+                        encoders.map((row) => {
+                            const chosen = filters.encoder === row.user_id;
+
+                            return (
+                                <tr
+                                    key={row.user_id ?? 'deleted'}
+                                    className={cn(
+                                        'transition-colors',
+                                        chosen
+                                            ? 'bg-butter-100'
+                                            : 'hover:bg-pine-50/60',
+                                    )}
                                 >
-                                    No usage in this period.
-                                </td>
-                            </tr>
-                        ) : (
-                            encoders.map((row) => (
-                                <tr key={row.user_id ?? 'deleted'}>
-                                    <td className="px-4 py-2.5">
+                                    <td className={CELL}>
                                         {row.user_id === null ? (
-                                            row.name
+                                            <span className="text-pine-600">
+                                                {row.name}
+                                            </span>
                                         ) : (
                                             <Link
                                                 href={index({
@@ -75,30 +88,35 @@ export default function UsageEncodersTable({ encoders, filters }: Props) {
                                                     },
                                                 })}
                                                 preserveScroll
-                                                className={`hover:underline ${filters.encoder === row.user_id ? 'font-semibold' : ''}`}
+                                                aria-current={
+                                                    chosen ? 'true' : undefined
+                                                }
+                                                className="font-semibold text-pine-950 decoration-pine-700/50 underline-offset-4 hover:underline"
                                             >
                                                 {row.name}
                                             </Link>
                                         )}
                                     </td>
-                                    <td className="px-4 py-2.5 text-right">
+                                    <td className={NUMBER_CELL}>
                                         {formatNumber(row.minutes, 1)}
                                     </td>
-                                    <td className="px-4 py-2.5 text-right">
+                                    <td className={NUMBER_CELL}>
                                         {formatNumber(row.input_tokens)}
                                     </td>
-                                    <td className="px-4 py-2.5 text-right">
+                                    <td className={NUMBER_CELL}>
                                         {formatNumber(row.output_tokens)}
                                     </td>
-                                    <td className="px-4 py-2.5 text-right">
+                                    <td
+                                        className={`${NUMBER_CELL} font-semibold text-pine-950`}
+                                    >
                                         {formatCost(row.cost)}
                                     </td>
                                 </tr>
-                            ))
-                        )}
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                            );
+                        })
+                    )}
+                </tbody>
+            </table>
+        </UsageTableCard>
     );
 }

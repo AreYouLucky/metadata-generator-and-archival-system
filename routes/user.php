@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Public viewer routes: the catalogue and the location lookups. Guests can
- * use them unless PUBLIC_CATALOGUE_REQUIRES_LOGIN is true. The catalogue
- * lives under /catalogue, /browse and /watch: `/` is the landing page and
- * `/projects/{project}` is the encoders' project page.
+ * Viewer routes: the catalogue and the location lookups. Signed-in,
+ * verified accounts only (every role); guests are sent to log in. The
+ * catalogue lives under /catalogue, /browse and /watch: `/` is the landing
+ * page and `/projects/{project}` is the encoders' project page.
  */
 
 use App\Http\Controllers\User\CatalogueController;
@@ -12,9 +12,7 @@ use App\Http\Controllers\User\CatalogueMediaController;
 use App\Http\Controllers\User\LocationController;
 use Illuminate\Support\Facades\Route;
 
-$requiresLogin = config('archive.public_catalogue_requires_login');
-
-Route::middleware($requiresLogin ? ['auth', 'throttle:120,1'] : ['throttle:120,1'])
+Route::middleware(['auth', 'verified', 'throttle:120,1'])
     ->prefix('locations')
     ->name('locations.')
     ->group(function () {
@@ -24,7 +22,7 @@ Route::middleware($requiresLogin ? ['auth', 'throttle:120,1'] : ['throttle:120,1
         Route::get('barangays', [LocationController::class, 'barangays'])->name('barangays');
     });
 
-Route::middleware($requiresLogin ? ['auth', 'throttle:catalogue'] : ['throttle:catalogue'])
+Route::middleware(['auth', 'verified', 'throttle:catalogue'])
     ->name('catalogue.')
     ->group(function () {
         Route::get('catalogue', [CatalogueController::class, 'home'])->name('home');
@@ -36,7 +34,7 @@ Route::middleware($requiresLogin ? ['auth', 'throttle:catalogue'] : ['throttle:c
     });
 
 // Media: its own, higher limit, as seeking sends many Range requests.
-Route::middleware($requiresLogin ? ['auth', 'throttle:catalogue-media'] : ['throttle:catalogue-media'])
+Route::middleware(['auth', 'verified', 'throttle:catalogue-media'])
     ->name('catalogue.')
     ->group(function () {
         Route::get('watch/{record}/media', [CatalogueMediaController::class, 'stream'])->name('media');

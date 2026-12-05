@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Services\Catalogue\Distribution;
 use App\Services\Records\ArchivePresenter;
 use App\Services\Records\RecordContent;
+use App\Services\Records\RecordThumbnails;
 use App\Services\Records\ReviewHistory;
 use App\Services\Records\ReviewWorkflow;
 use App\Services\Records\VisualsPresenter;
@@ -35,12 +36,12 @@ class ApprovalController extends Controller
 {
     private const int PER_PAGE = 20;
 
-    public function index(IndexApprovalsRequest $request): Response
+    public function index(IndexApprovalsRequest $request, RecordThumbnails $thumbnails): Response
     {
         $search = $request->validated('q');
 
         $records = Record::query()
-            ->select(['id', 'created_by', 'project_id', 'project_series_id', 'title', 'accession_number', 'submitted_at'])
+            ->select(['id', 'created_by', 'project_id', 'project_series_id', 'title', 'accession_number', 'thumbnail_path', 'submitted_at'])
             ->where('review_status', ReviewStatus::Submitted)
             ->when($search, function (Builder $query, string $q): void {
                 $pattern = '%'.addcslashes($q, '%_\\').'%';
@@ -54,6 +55,7 @@ class ApprovalController extends Controller
             ->through(fn (Record $record): array => [
                 'id' => $record->id,
                 'title' => $record->title,
+                'thumbnail' => $thumbnails->present($record)['url'] ?? null,
                 'accession_number' => $record->accession_number,
                 'project' => $record->project?->title,
                 'series' => $record->projectSeries?->title,

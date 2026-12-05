@@ -126,7 +126,7 @@ export default function TranscriptPanel({
     const virtualizer = useVirtualizer({
         count: segments.length,
         getScrollElement: () => scroller.current,
-        estimateSize: () => 56,
+        estimateSize: () => 52,
         overscan: 8,
         // Room under the last line, so it scrolls clear of the floating
         // "Back to current" button and the panel's bottom edge.
@@ -193,7 +193,7 @@ export default function TranscriptPanel({
                 )
             }
         >
-            <div className="border-b border-border p-2">
+            <div className="border-b border-border p-4">
                 <TranscriptSearch
                     query={query}
                     onQueryChange={(value) => {

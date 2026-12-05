@@ -138,8 +138,6 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'public_catalogue_requires_login' => (bool) env('PUBLIC_CATALOGUE_REQUIRES_LOGIN', false),
-
     'allow_public_registration' => (bool) env('ALLOW_PUBLIC_REGISTRATION', true),
 
     /*

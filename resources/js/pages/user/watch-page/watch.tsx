@@ -1,30 +1,30 @@
-import { Head } from "@inertiajs/react";
+import { Head } from '@inertiajs/react';
 import {
     CalendarDays,
     Captions,
     Languages,
     ListVideo,
     ScrollText,
-} from "lucide-react";
-import { useCallback, useRef, useState } from "react";
-import RecordGrid from "@/components/user/record-grid";
-import { useAskMePage } from "@/hooks/use-ask-me-page";
-import { useStartTime } from "@/hooks/use-start-time";
-import { formatDate, languageName } from "@/lib/utilities";
+} from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import RecordGrid from '@/components/user/record-grid';
+import { useAskMePage } from '@/hooks/use-ask-me-page';
+import { useStartTime } from '@/hooks/use-start-time';
+import { formatDate, languageName } from '@/lib/utilities';
 import type {
     CatalogueCard,
     WatchCaption,
     WatchFrame,
     WatchRecord,
     WatchTranscriptLine,
-} from "@/types/catalogue";
-import WatchChapters from "./partials/watch-chapters";
-import WatchDetails from "./partials/watch-details";
-import WatchFrames from "./partials/watch-frames";
-import WatchPlayer from "./partials/watch-player";
-import WatchTabBar from "./partials/watch-tab-bar";
-import type { WatchTab } from "./partials/watch-tab-bar";
-import WatchTranscript from "./partials/watch-transcript";
+} from '@/types/catalogue';
+import WatchChapters from './partials/watch-chapters';
+import WatchDetails from './partials/watch-details';
+import WatchFrames from './partials/watch-frames';
+import WatchPlayer from './partials/watch-player';
+import WatchTabBar from './partials/watch-tab-bar';
+import type { WatchTab } from './partials/watch-tab-bar';
+import WatchTranscript from './partials/watch-transcript';
 
 type Props = {
     record: WatchRecord;
@@ -52,16 +52,16 @@ export default function Watch({
     const video = useRef<HTMLVideoElement>(null);
     const [player, setPlayer] = useState<HTMLVideoElement | null>(null);
     const [currentTime, setCurrentTime] = useState(0);
-    const [tab, setTab] = useState<WatchTab>("about");
+    const [tab, setTab] = useState<WatchTab>('about');
 
     const tabs: { value: WatchTab; label: string; count?: number }[] = [
-        { value: "about", label: "About" },
+        { value: 'about', label: 'About' },
     ];
 
     if (frames.length > 0) {
         tabs.push({
-            value: "scenes",
-            label: "Scenes",
+            value: 'scenes',
+            label: 'Scenes',
             count: frames.length,
         });
     }
@@ -70,7 +70,7 @@ export default function Watch({
         .reverse()
         .find((chapter) => chapter.start <= currentTime);
 
-    const activeTab: WatchTab = frames.length > 0 ? tab : "about";
+    const activeTab: WatchTab = frames.length > 0 ? tab : 'about';
 
     const seek = useCallback((seconds: number) => {
         if (!video.current) {
@@ -90,17 +90,17 @@ export default function Watch({
     // A moment picked in the chat also brings the player into view.
     useAskMePage(record.id, (seconds) => {
         seek(seconds);
-        video.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        video.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
     useStartTime(player);
 
     return (
         <>
             <Head title={record.title} />
-            <div className="grid gap-12">
-                <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
-                    <div className="grid content-start gap-6">
-                        <div className="grid gap-3 rounded-2xl border bg-card shadow-sm sm:gap-4">
+            <div className="grid gap-20">
+                <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] xl:gap-12 2xl:grid-cols-[minmax(0,1fr)_28rem]">
+                    <div className="grid content-start gap-8">
+                        <div className="grid rounded-2xl bg-pine-950 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)] ring-1 ring-white/10">
                             <WatchPlayer
                                 recordId={record.id}
                                 title={record.title}
@@ -115,37 +115,37 @@ export default function Watch({
                             />
                         </div>
 
-                        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-                            <header className="grid gap-3 px-6 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6">
-                                <h1 className="text-2xl font-semibold tracking-tight text-balance">
+                        <section className="overflow-hidden rounded-2xl border border-white/10 bg-pine-800/50 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                            <header className="grid gap-4 px-6 pt-8 pb-7 sm:px-10 sm:pt-10 sm:pb-8">
+                                <h1 className="font-display text-4xl leading-[0.95] font-extrabold text-balance uppercase sm:text-5xl">
                                     {record.title}
                                 </h1>
                                 {record.alternative_title && (
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-sm text-pine-100/80">
                                         Also known as {record.alternative_title}
                                     </p>
                                 )}
-                                <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+                                <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-pine-100/80">
                                     {record.published_at && (
                                         <span className="inline-flex items-center gap-1.5">
-                                            <CalendarDays className="size-3.5" />
-                                            Published{" "}
+                                            <CalendarDays className="size-4 text-butter-200" />
+                                            Published{' '}
                                             {formatDate(record.published_at)}
                                         </span>
                                     )}
                                     {record.language && (
                                         <span className="inline-flex items-center gap-1.5">
-                                            <Languages className="size-3.5" />
+                                            <Languages className="size-4 text-butter-200" />
                                             {languageName(record.language)}
                                         </span>
                                     )}
                                     {captions.length > 0 && (
                                         <span className="inline-flex items-center gap-1.5">
-                                            <Captions className="size-3.5" />
-                                            Captions in {captions.length}{" "}
+                                            <Captions className="size-4 text-butter-200" />
+                                            Captions in {captions.length}{' '}
                                             {captions.length === 1
-                                                ? "language"
-                                                : "languages"}
+                                                ? 'language'
+                                                : 'languages'}
                                         </span>
                                     )}
                                 </div>
@@ -161,10 +161,10 @@ export default function Watch({
                                 id={`watch-panel-${activeTab}`}
                                 aria-labelledby={`watch-tab-${activeTab}`}
                             >
-                                {activeTab === "about" ? (
-                                    <div className="grid gap-8 p-6 sm:p-8">
+                                {activeTab === 'about' ? (
+                                    <div className="grid gap-10 p-6 sm:p-10">
                                         {record.description && (
-                                            <p className="max-w-3xl text-justify text-sm leading-relaxed hyphens-auto whitespace-pre-line">
+                                            <p className="max-w-3xl text-justify leading-relaxed hyphens-auto whitespace-pre-line text-pine-50/90">
                                                 {record.description}
                                             </p>
                                         )}
@@ -180,13 +180,13 @@ export default function Watch({
                         </section>
                     </div>
 
-                    <aside className="grid content-start gap-6">
+                    <aside className="grid content-start gap-8 lg:sticky lg:top-28 lg:self-start">
                         {record.chapters.length > 0 && (
-                            <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-                                <h2 className="flex items-center gap-2 border-b px-5 py-4 text-sm font-semibold">
-                                    <ListVideo className="size-4 text-muted-foreground" />
+                            <section className="overflow-hidden rounded-2xl border border-white/10 bg-pine-800/50 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                                <h2 className="flex items-center gap-2.5 border-b border-white/10 px-6 py-5 font-display text-xl leading-none font-extrabold uppercase">
+                                    <ListVideo className="size-4 text-butter-200" />
                                     Chapters
-                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
+                                    <span className="ml-auto font-sans text-xs font-medium text-pine-200/80 normal-case">
                                         {record.chapters.length}
                                     </span>
                                 </h2>
@@ -197,12 +197,12 @@ export default function Watch({
                                 />
                             </section>
                         )}
-                        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-                            <h2 className="flex items-center gap-2 border-b px-5 py-4 text-sm font-semibold">
-                                <ScrollText className="size-4 text-muted-foreground" />
+                        <section className="overflow-hidden rounded-2xl border border-white/10 bg-pine-800/50 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                            <h2 className="flex items-center gap-2.5 border-b border-white/10 px-6 py-5 font-display text-xl leading-none font-extrabold uppercase">
+                                <ScrollText className="size-4 text-butter-200" />
                                 Transcript
                                 {transcript.language && (
-                                    <span className="ml-auto text-xs font-normal text-muted-foreground">
+                                    <span className="ml-auto font-sans text-xs font-medium text-pine-200/80 normal-case">
                                         {languageName(transcript.language)}
                                     </span>
                                 )}
@@ -217,9 +217,9 @@ export default function Watch({
                 </div>
 
                 {related.length > 0 && (
-                    <section className="grid gap-6 border-t pt-10">
-                        <h2 className="text-lg font-semibold tracking-tight">
-                            More from {record.project?.title ?? "this event"}
+                    <section className="grid gap-10">
+                        <h2 className="border-b border-white/15 pb-5 font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl">
+                            More from {record.project?.title ?? 'this event'}
                         </h2>
                         <RecordGrid records={related} empty="" />
                     </section>

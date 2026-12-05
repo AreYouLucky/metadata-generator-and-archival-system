@@ -30,7 +30,7 @@ export default function WatchTranscript({ lines, currentTime, onSeek }: Props) {
 
     if (lines.length === 0) {
         return (
-            <p className="p-5 text-sm text-muted-foreground">
+            <p className="p-6 text-sm text-pine-200/80">
                 No transcript for this video.
             </p>
         );
@@ -60,18 +60,18 @@ export default function WatchTranscript({ lines, currentTime, onSeek }: Props) {
                                     item.index === active ? 'true' : undefined
                                 }
                                 className={cn(
-                                    'flex w-full gap-4 px-5 py-3 text-left leading-relaxed text-sm transition focus-visible:outline-none',
+                                    'flex w-full gap-4 px-6 py-3 text-left text-sm leading-relaxed transition focus-visible:outline-none',
                                     item.index === active
-                                        ? 'bg-sky-600 text-white'
-                                        : 'hover:bg-muted focus-visible:bg-muted',
+                                        ? 'bg-butter-200 text-pine-950'
+                                        : 'text-pine-50 hover:bg-white/8 focus-visible:bg-white/8',
                                 )}
                             >
                                 <span
                                     className={cn(
                                         'w-12 shrink-0 pt-0.5 text-xs tabular-nums',
                                         item.index === active
-                                            ? 'text-white/80'
-                                            : 'text-muted-foreground',
+                                            ? 'font-semibold text-pine-700'
+                                            : 'text-butter-200/80',
                                     )}
                                 >
                                     {formatTimestamp(line.start)}

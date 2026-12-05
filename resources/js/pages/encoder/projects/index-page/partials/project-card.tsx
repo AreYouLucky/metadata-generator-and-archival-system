@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
-import { Building2, CalendarDays, ImageIcon, MapPin } from 'lucide-react';
-import { formatDateRange, formatPlace } from '@/lib/utilities';
+import { Building2, CalendarDays, FolderKanban, MapPin } from 'lucide-react';
+import { formatDateRange, formatNumber, formatPlace } from '@/lib/utilities';
 import { show } from '@/routes/projects';
 import type { ProjectListItem } from '@/types/projects';
 
@@ -9,7 +9,8 @@ type Props = {
 };
 
 /**
- * One project in the grid: cover, name, dates, agency, place and counts.
+ * One project in the grid: cover with its counts, then the name, dates,
+ * agency and place. The card lifts on hover.
  */
 export default function ProjectCard({ project }: Props) {
     const place = formatPlace(project.location, project.place);
@@ -17,50 +18,68 @@ export default function ProjectCard({ project }: Props) {
     return (
         <Link
             href={show(project.id)}
-            className="block h-full overflow-hidden rounded-xl border transition-colors hover:border-brand/60 hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)] transition duration-300 hover:-translate-y-1 hover:border-pine-700/30 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
         >
-            <div className="flex aspect-video items-center justify-center bg-muted">
+            <div className="relative aspect-video overflow-hidden bg-pine-950">
                 {project.thumbnail_url ? (
                     <img
                         src={project.thumbnail_url}
                         alt=""
                         loading="lazy"
-                        className="size-full object-cover"
+                        className="size-full object-cover transition duration-500 group-hover:scale-105"
                     />
                 ) : (
-                    <ImageIcon
-                        className="size-8 text-muted-foreground/50"
-                        aria-hidden
-                    />
+                    <div className="flex size-full items-center justify-center bg-linear-to-br from-pine-700 to-pine-950">
+                        <FolderKanban
+                            className="size-10 text-butter-200/60"
+                            aria-hidden
+                        />
+                    </div>
                 )}
+                <span className="absolute top-3 right-3 rounded-full bg-pine-950/85 px-3 py-1 text-xs font-medium text-white tabular-nums backdrop-blur">
+                    {formatNumber(project.series_count)} series ·{' '}
+                    <span className="text-butter-200">
+                        {formatNumber(project.records_count)}{' '}
+                        {project.records_count === 1 ? 'video' : 'videos'}
+                    </span>
+                </span>
             </div>
-            <div className="p-4">
-                <p className="font-medium">{project.title}</p>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1">
-                        <CalendarDays className="size-3.5" aria-hidden />
+            <div className="grid flex-1 content-start gap-3 p-5">
+                <h2 className="line-clamp-2 font-display text-2xl leading-[0.95] font-extrabold uppercase">
+                    {project.title}
+                </h2>
+                <div className="grid gap-1.5 text-sm text-pine-700">
+                    <span className="flex items-center gap-2">
+                        <CalendarDays
+                            className="size-4 shrink-0 text-pine-500"
+                            aria-hidden
+                        />
                         {formatDateRange(project.date, project.end_date)}
                     </span>
                     {project.agency && (
                         <span
-                            className="flex items-center gap-1"
+                            className="flex items-center gap-2"
                             title={project.agency.name}
                         >
-                            <Building2 className="size-3.5" aria-hidden />
-                            {project.agency.acronym ?? project.agency.name}
+                            <Building2
+                                className="size-4 shrink-0 text-pine-500"
+                                aria-hidden
+                            />
+                            <span className="truncate">
+                                {project.agency.acronym ?? project.agency.name}
+                            </span>
                         </span>
                     )}
                     {place && (
-                        <span className="flex items-center gap-1">
-                            <MapPin className="size-3.5" aria-hidden />
-                            {place}
+                        <span className="flex items-center gap-2">
+                            <MapPin
+                                className="size-4 shrink-0 text-pine-500"
+                                aria-hidden
+                            />
+                            <span className="truncate">{place}</span>
                         </span>
                     )}
                 </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                    {project.series_count} series · {project.records_count}{' '}
-                    videos
-                </p>
             </div>
         </Link>
     );

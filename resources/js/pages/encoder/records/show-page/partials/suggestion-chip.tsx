@@ -49,7 +49,7 @@ export default function SuggestionChip({
                 <button
                     type="button"
                     onClick={onConfirm}
-                    className="rounded-full p-0.5 text-emerald-700 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="rounded-full p-0.5 text-emerald-300 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     aria-label="Confirm"
                 >
                     <Check className="size-3.5" aria-hidden />
@@ -59,7 +59,7 @@ export default function SuggestionChip({
                 <button
                     type="button"
                     onClick={onRemove}
-                    className="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-red-800 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-red-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     aria-label={confirmed ? 'Remove' : 'Reject'}
                 >
                     <X className="size-3.5" aria-hidden />

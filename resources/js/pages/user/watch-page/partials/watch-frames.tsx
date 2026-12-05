@@ -15,7 +15,7 @@ export default function WatchFrames({ frames, onSeek }: Props) {
     return (
         <div className="max-h-128 overflow-auto">
             <table className="w-full text-sm">
-                <thead className="sticky top-0 z-10 bg-muted text-left text-xs text-muted-foreground shadow-[inset_0_-1px_0_var(--border)]">
+                <thead className="sticky top-0 z-10 bg-pine-950 text-left text-xs text-pine-200 shadow-[inset_0_-1px_0_var(--border)]">
                     <tr>
                         <th scope="col" className="w-20 px-5 py-3 font-medium">
                             Time
@@ -34,14 +34,14 @@ export default function WatchFrames({ frames, onSeek }: Props) {
                         </th>
                     </tr>
                 </thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-white/10">
                     {frames.map((frame) => (
                         <tr key={frame.id} className="align-top">
                             <td className="px-5 py-4">
                                 <button
                                     type="button"
                                     onClick={() => onSeek(frame.time_sec)}
-                                    className="rounded-sm font-mono text-xs text-brand tabular-nums hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                    className="rounded-sm font-mono text-xs text-butter-200 tabular-nums hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                                 >
                                     {formatTimestamp(frame.time_sec)}
                                 </button>
@@ -58,7 +58,7 @@ export default function WatchFrames({ frames, onSeek }: Props) {
                                         alt={frame.description ?? ''}
                                         loading="lazy"
                                         decoding="async"
-                                        className="aspect-video w-36 rounded-sm bg-black object-cover"
+                                        className="aspect-video w-36 rounded-md bg-pine-950 object-cover ring-1 ring-white/10"
                                     />
                                 </button>
                             </td>
@@ -68,7 +68,7 @@ export default function WatchFrames({ frames, onSeek }: Props) {
                             <td className="px-5 py-4 whitespace-pre-line">
                                 {frame.ocr_text ?? '—'}
                             </td>
-                            <td className="px-5 py-4 text-muted-foreground">
+                            <td className="px-5 py-4 text-pine-200/80">
                                 {frame.objects.length > 0
                                     ? frame.objects.join(', ')
                                     : '—'}

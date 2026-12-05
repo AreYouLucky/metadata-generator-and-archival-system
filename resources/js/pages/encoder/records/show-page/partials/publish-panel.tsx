@@ -55,7 +55,7 @@ export default function PublishPanel({
                 </Button>
             }
         >
-            <div className="@container flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
+            <div className="@container flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6">
                 {publishing === null ? null : !publishing.configured ? (
                     <p className="text-sm text-muted-foreground">
                         YouTube publishing is not set up on this server. Ask an

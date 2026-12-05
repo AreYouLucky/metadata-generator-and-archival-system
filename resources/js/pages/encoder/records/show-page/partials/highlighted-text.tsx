@@ -24,7 +24,7 @@ export default function HighlightedText({
                 index % 2 === 1 ? (
                     <mark
                         key={index}
-                        className="rounded bg-amber-200 px-0.5 text-inherit dark:bg-amber-500/40"
+                        className="rounded bg-amber-200 px-0.5 text-inherit dark:bg-amber-500/40 pine:bg-butter-300/35"
                     >
                         {part}
                     </mark>

@@ -11,6 +11,7 @@ use App\Models\ProjectSeries;
 use App\Models\Record;
 use App\Models\User;
 use App\Services\Projects\ProjectThumbnailStore;
+use App\Services\Records\RecordThumbnails;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -128,7 +129,7 @@ class ProjectController extends Controller
      * A project, its series, and the records filed under it (an encoder sees
      * only their own records, as everywhere else).
      */
-    public function show(Request $request, Project $project): Response
+    public function show(Request $request, Project $project, RecordThumbnails $thumbnails): Response
     {
         Gate::authorize('view', $project);
 
@@ -136,7 +137,7 @@ class ProjectController extends Controller
         $user = $request->user();
 
         $records = $project->records()
-            ->select(['id', 'title', 'project_series_id', 'processing_status', 'review_status', 'created_at'])
+            ->select(['id', 'title', 'project_series_id', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
             ->when(! $user->isAdmin(), fn (Builder $query) => $query->where('created_by', $user->id))
             ->with('projectSeries:id,title')
             ->latest()
@@ -144,6 +145,7 @@ class ProjectController extends Controller
             ->through(fn (Record $record): array => [
                 'id' => $record->id,
                 'title' => $record->title,
+                'thumbnail' => $thumbnails->present($record)['url'] ?? null,
                 'series' => $record->projectSeries?->title,
                 'processing_status' => $record->processing_status->value,
                 'review_status' => $record->review_status->value,

@@ -1,33 +1,26 @@
-import { Cake, GraduationCap, Landmark, Mic } from "lucide-react";
+import { Cake, GraduationCap, Landmark } from 'lucide-react';
 
 const MEMORIES = [
     {
         icon: Cake,
-        caption: "Lola’s 80th",
-        tile: "bg-yellow-200 text-yellow-900",
-        position: "-left-28 top-0 w-32 -rotate-[9deg]",
-        delay: "0s",
+        caption: 'Lola’s 80th',
+        tile: 'bg-butter-200 text-pine-900',
+        position: '-left-20 -top-4 w-24 -rotate-[9deg]',
+        delay: '0s',
     },
     {
         icon: GraduationCap,
-        caption: "Class of ’26",
-        tile: "bg-sky-200 text-sky-900",
-        position: "-left-23 top-[46%] w-28 rotate-[6deg]",
-        delay: "-2s",
-    },
-    {
-        icon: Mic,
-        caption: "Founders’ day",
-        tile: "bg-ink text-white",
-        position: "-left-15 -bottom-15 w-24 -rotate-[4deg]",
-        delay: "-4s",
+        caption: 'Class of ’26',
+        tile: 'bg-pine-200 text-pine-900',
+        position: '-left-18 top-[44%] w-22 rotate-[6deg]',
+        delay: '-2s',
     },
     {
         icon: Landmark,
-        caption: "Town hall",
-        tile: "bg-emerald-200 text-emerald-900",
-        position: "-right-24 -top-14 w-28 rotate-[8deg]",
-        delay: "-1s",
+        caption: 'Town hall',
+        tile: 'bg-butter-300 text-pine-950',
+        position: '-right-22 -top-12 w-22 rotate-[8deg]',
+        delay: '-1s',
     },
 ];
 
@@ -44,7 +37,7 @@ export default function HeroMemories() {
                     className={`absolute ${memory.position}`}
                 >
                     <div
-                        className="animate-float rounded-md border bg-white p-1.5 pb-0"
+                        className="animate-float rounded-md bg-white p-1.5 pb-0 shadow-lg shadow-black/30"
                         style={{ animationDelay: memory.delay }}
                     >
                         <div
@@ -52,7 +45,7 @@ export default function HeroMemories() {
                         >
                             <memory.icon className="size-1/3" />
                         </div>
-                        <p className="truncate px-0.5 py-1.5 text-center font-mono text-[10px] text-muted-foreground">
+                        <p className="truncate px-0.5 py-1 text-center font-display text-[11px] font-bold text-pine-800">
                             {memory.caption}
                         </p>
                     </div>

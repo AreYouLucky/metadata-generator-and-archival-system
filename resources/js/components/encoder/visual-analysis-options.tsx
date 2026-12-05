@@ -19,6 +19,8 @@ type Props = {
     values: VisualAnalysisValues;
     onChange: (values: VisualAnalysisValues) => void;
     disabled?: boolean;
+    /** Show the explanation under the main choice (default on). */
+    hint?: boolean;
 };
 
 /**
@@ -31,6 +33,7 @@ export default function VisualAnalysisOptions({
     values,
     onChange,
     disabled = false,
+    hint = true,
 }: Props) {
     const set = (changes: Partial<VisualAnalysisValues>) =>
         onChange({ ...values, ...changes });
@@ -57,10 +60,13 @@ export default function VisualAnalysisOptions({
                     className="grid gap-0.5 font-normal"
                 >
                     Find shots, key frames and thumbnails
-                    <span className="text-xs text-muted-foreground">
-                        Small copies of the key frames are sent to OpenAI to
-                        describe them; what they show also informs the metadata.
-                    </span>
+                    {hint && (
+                        <span className="text-xs text-muted-foreground">
+                            Small copies of the key frames are sent to OpenAI to
+                            describe them; what they show also informs the
+                            metadata.
+                        </span>
+                    )}
                 </Label>
             </div>
             {extras.map(({ key, label }) => (

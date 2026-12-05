@@ -45,7 +45,7 @@ export default function TimelineScenesTrack({
                         tabIndex={-1}
                         title={scene.label ?? undefined}
                         onPointerDown={(event) => jump(event, scene.start)}
-                        className="absolute top-0.5 h-4 overflow-hidden rounded-sm border-l-2 border-white/70 bg-yellow-700/90 px-1 text-left text-[10px] leading-4 whitespace-nowrap text-white select-none hover:bg-yellow-600/90"
+                        className="absolute top-0.5 h-4 overflow-hidden rounded-sm border-l-2 border-pine-950/50 bg-butter-300/90 px-1 text-left text-[10px] leading-4 whitespace-nowrap text-pine-950 select-none hover:bg-butter-200"
                         style={{ left: scene.start * pixelsPerSecond, width }}
                     >
                         {width > 30 && scene.label}
@@ -58,10 +58,10 @@ export default function TimelineScenesTrack({
                         key={shot.id}
                         aria-hidden
                         className={cn(
-                            'absolute bottom-1 h-2.5 border-l border-black/60',
+                            'absolute bottom-1 h-2.5 border-l border-pine-950/70',
                             index % 2 === 0
-                                ? 'bg-neutral-500/70'
-                                : 'bg-neutral-400/50',
+                                ? 'bg-pine-400/70'
+                                : 'bg-pine-300/50',
                         )}
                         style={{
                             left: shot.start * pixelsPerSecond,

@@ -1,9 +1,8 @@
 import { Head, router } from '@inertiajs/react';
-import { Upload } from 'lucide-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import PinePage from '@/components/all/pine-page';
 import { DEFAULT_VISUAL_ANALYSIS } from '@/components/encoder/visual-analysis-options';
-import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useImportMedia } from '@/hooks/use-import-media';
 import type { BinItem } from '@/hooks/use-import-media';
@@ -11,7 +10,7 @@ import { formatNumber, getErrorMessage } from '@/lib/utilities';
 import { index as projectsIndex, show as showProject } from '@/routes/projects';
 import { create } from '@/routes/records';
 import type { ProjectOption } from '@/types/projects';
-import type { AiProviders, PresetName, PresetRules } from '@/types/records';
+import type { PresetName, PresetRules } from '@/types/records';
 import type { DailyLimit } from '@/types/usage';
 import ImportPreview from './partials/import-preview';
 import MediaBin from './partials/media-bin';
@@ -33,15 +32,13 @@ type Props = {
     };
     /** Today's processing allowance (checked again on the server). */
     dailyLimit: DailyLimit | null;
-    /** Deferred: which providers hear the audio, for the privacy notice. */
-    providers?: AiProviders;
 };
 
 /**
- * "Import media", laid out like an editor: media bin on the left (files and
- * web addresses), a preview of the chosen clip in the middle, import
- * settings in the inspector on the right, and the upload progress in the
- * status bar. One clip makes a record; several make a batch.
+ * "Import media" on a pine page: the chosen clip's preview in a butter frame
+ * with the media bin (files and web addresses) below it, the import settings
+ * on a white card beside them, and the upload progress in a status bar pinned
+ * to the bottom. One clip makes a record; several make a batch.
  */
 export default function CreateRecord({
     initialProject,
@@ -49,7 +46,6 @@ export default function CreateRecord({
     presets,
     limits,
     dailyLimit,
-    providers,
 }: Props) {
     const [items, setItems] = useState<BinItem[]>([]);
     const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -215,22 +211,26 @@ export default function CreateRecord({
     return (
         <>
             <Head title="New record" />
-            <div className="flex flex-1 flex-col bg-background text-foreground xl:h-[calc(100svh-4rem)] xl:min-h-[36rem] xl:overflow-hidden">
-                <header className="flex min-h-12 flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-3 py-2">
-                    <div className="flex items-center gap-3">
-                        <span className="flex size-7 items-center justify-center rounded-md bg-brand text-brand-foreground">
-                            <Upload className="size-4" aria-hidden />
-                        </span>
-                        <h1 className="text-sm font-semibold">Import media</h1>
-                    </div>
-                    <div className="flex items-center gap-2">
+            <PinePage>
+                <div className="flex flex-wrap items-end justify-between gap-6">
+                    <header className="grid max-w-3xl gap-4">
+                        <h1 className="font-display text-6xl leading-[0.85] font-black uppercase sm:text-7xl">
+                            Import media
+                        </h1>
+                        <p className="text-base leading-relaxed text-pine-100/80">
+                            Add one video to make a record, or several to make a
+                            batch. File it under a project, choose what the AI
+                            should look for, then upload.
+                        </p>
+                    </header>
+                    <div className="flex flex-wrap items-center gap-3">
                         {dailyLimit?.limit !== null &&
                             dailyLimit?.limit !== undefined && (
                                 <span
                                     className={
                                         limitReached
-                                            ? 'text-xs text-amber-700'
-                                            : 'text-xs text-muted-foreground'
+                                            ? 'rounded-full bg-amber-400/15 px-3 py-1.5 text-xs font-medium text-amber-200'
+                                            : 'rounded-full border border-white/15 px-3 py-1.5 text-xs text-pine-100'
                                     }
                                     title="Transcription minutes you can still process today"
                                 >
@@ -247,9 +247,9 @@ export default function CreateRecord({
                                           ' min left today'}
                                 </span>
                             )}
-                        <Button
-                            size="sm"
-                            variant="ghost"
+                        <button
+                            type="button"
+                            className="inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-pine-950 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
                             onClick={() =>
                                 router.visit(
                                     initialProject
@@ -260,37 +260,46 @@ export default function CreateRecord({
                             disabled={pending}
                         >
                             Cancel
-                        </Button>
-                        <Button size="sm" onClick={start} disabled={!canStart}>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={start}
+                            disabled={!canStart}
+                            className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-pine-950 transition hover:bg-pine-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-pine-950 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+                        >
                             {pending && <Spinner />}
                             {items.length > 1
                                 ? 'Import ' + items.length + ' as a batch'
                                 : 'Upload and process'}
-                        </Button>
+                        </button>
                     </div>
-                </header>
+                </div>
 
-                <div className="grid min-h-0 flex-1 gap-px bg-muted xl:grid-cols-[minmax(16rem,20rem)_minmax(0,1fr)_minmax(19rem,24rem)]">
-                    <div className="min-h-0 bg-card">
-                        <MediaBin
-                            items={items}
-                            selectedId={selectedId}
-                            invalidIds={invalidIds}
-                            onAddFiles={addFiles}
-                            onAddUrl={addUrl}
-                            onSelect={setSelectedId}
-                            onRemove={remove}
-                            onMeasured={measured}
-                            disabled={pending}
-                            maxUploadMb={limits.max_upload_mb}
-                            maxVideoMinutes={limits.max_video_minutes}
-                            maxBatchSize={limits.max_batch_size}
-                        />
+                <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_26rem] 2xl:grid-cols-[minmax(0,1fr)_30rem]">
+                    <div className="grid gap-8">
+                        <div className="rounded-[1.25rem] bg-butter-200 p-2 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+                            <div className="aspect-video overflow-hidden rounded-xl bg-pine-950">
+                                <ImportPreview item={selected} />
+                            </div>
+                        </div>
+                        <div className="theme-butter overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                            <MediaBin
+                                items={items}
+                                selectedId={selectedId}
+                                invalidIds={invalidIds}
+                                onAddFiles={addFiles}
+                                onAddUrl={addUrl}
+                                onSelect={setSelectedId}
+                                onRemove={remove}
+                                onMeasured={measured}
+                                disabled={pending}
+                                maxUploadMb={limits.max_upload_mb}
+                                maxVideoMinutes={limits.max_video_minutes}
+                                maxBatchSize={limits.max_batch_size}
+                            />
+                        </div>
                     </div>
-                    <div className="min-h-72 bg-background">
-                        <ImportPreview item={selected} />
-                    </div>
-                    <div className="min-h-0 bg-card">
+                    <div className="theme-butter overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
                         <UploadOptions
                             presets={presets}
                             values={options}
@@ -302,8 +311,6 @@ export default function CreateRecord({
                             checksumsAvailable={
                                 items.length === 1 && items[0].kind === 'file'
                             }
-                            hasUrls={items.some((item) => item.kind === 'url')}
-                            providers={providers}
                             disabled={pending}
                         >
                             <ProjectPicker
@@ -319,14 +326,17 @@ export default function CreateRecord({
                     </div>
                 </div>
 
-                <UploadStatusBar
-                    itemCount={items.length}
-                    totalBytes={totalBytes}
-                    progress={progress}
-                    pending={pending}
-                    projectChosen={project !== null}
-                />
-            </div>
+                {/* Pinned to the bottom of the screen while scrolling. */}
+                <div className="sticky bottom-4 z-20 shadow-[0_20px_50px_-10px_rgb(0_0_0/0.8)]">
+                    <UploadStatusBar
+                        itemCount={items.length}
+                        totalBytes={totalBytes}
+                        progress={progress}
+                        pending={pending}
+                        projectChosen={project !== null}
+                    />
+                </div>
+            </PinePage>
         </>
     );
 }

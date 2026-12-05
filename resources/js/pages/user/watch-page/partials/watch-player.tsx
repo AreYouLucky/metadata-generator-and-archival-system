@@ -220,7 +220,7 @@ export default function WatchPlayer({
             onPointerMove={showControls}
             onFocus={showControls}
             className={cn(
-                'relative isolate aspect-video max-h-[75svh] w-full overflow-hidden rounded-xl bg-black ring-1 ring-black/5 select-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none',
+                'relative isolate aspect-video max-h-[75svh] w-full overflow-hidden rounded-xl bg-black ring-1 ring-black/5 select-none focus-visible:ring-2 focus-visible:ring-butter-200 focus-visible:outline-none',
                 player.fullscreen && 'max-h-none rounded-none ring-0',
                 !visible && 'cursor-none',
             )}
@@ -274,7 +274,9 @@ export default function WatchPlayer({
                 <div
                     className={cn(
                         'pointer-events-none absolute inset-x-0 flex justify-center px-6 transition-[bottom] duration-300',
-                        visible ? 'bottom-24 sm:bottom-28' : 'bottom-5 sm:bottom-8',
+                        visible
+                            ? 'bottom-24 sm:bottom-28'
+                            : 'bottom-5 sm:bottom-8',
                     )}
                 >
                     <p

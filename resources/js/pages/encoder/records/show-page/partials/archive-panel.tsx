@@ -85,7 +85,7 @@ export default function ArchivePanel({
                     </button>
                 ))}
             </nav>
-            <div className="@container min-h-0 flex-1 overflow-y-auto p-5">
+            <div className="@container min-h-0 flex-1 overflow-y-auto p-6">
                 {section === 'descriptive' && <ArchiveDescriptive {...props} />}
                 {section === 'location' && (
                     <ArchiveLocation

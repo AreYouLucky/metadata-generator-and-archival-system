@@ -39,7 +39,7 @@ export default function UploadStatusBar({
 
     return (
         <footer
-            className="flex min-h-11 shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border bg-card px-3 py-2 text-xs text-muted-foreground"
+            className="flex min-h-11 shrink-0 flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-pine-800 px-6 py-4 text-sm text-pine-200 ring-1 ring-white/10"
             aria-live="polite"
         >
             {pending && progress ? (
@@ -62,7 +62,7 @@ export default function UploadStatusBar({
                         aria-label="Upload progress"
                     >
                         <div
-                            className="h-full bg-brand transition-[width]"
+                            className="h-full bg-butter-300 transition-[width]"
                             style={{ width: `${fraction * 100}%` }}
                         />
                     </div>

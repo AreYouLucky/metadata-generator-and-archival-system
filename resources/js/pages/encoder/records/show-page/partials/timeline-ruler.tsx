@@ -66,8 +66,8 @@ export default function TimelineRuler({
                         <div
                             className={
                                 major
-                                    ? 'h-3 w-px bg-neutral-500'
-                                    : 'h-1.5 w-px bg-neutral-700'
+                                    ? 'h-3 w-px bg-pine-300'
+                                    : 'h-1.5 w-px bg-pine-500'
                             }
                         />
                         {major && (

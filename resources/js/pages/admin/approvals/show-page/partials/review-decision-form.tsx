@@ -78,6 +78,7 @@ export default function ReviewDecisionForm({ recordId }: Props) {
                                   ? 'destructive'
                                   : 'outline'
                         }
+                        className="rounded-full"
                         disabled={review.isPending}
                         onClick={() => decide(action)}
                     >

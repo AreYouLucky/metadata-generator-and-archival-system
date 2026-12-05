@@ -118,7 +118,7 @@ export default function ExportPanel({
                 </Button>
             }
         >
-            <div className="@container flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
+            <div className="@container flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6">
                 <div className="grid gap-3 @md:grid-cols-2">
                     <div className="grid gap-1.5">
                         <Label htmlFor="export-format" className="text-xs">

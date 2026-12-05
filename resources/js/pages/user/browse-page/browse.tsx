@@ -3,8 +3,6 @@ import { Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import SimplePagination from '@/components/all/simple-pagination';
 import RecordGrid from '@/components/user/record-grid';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { formatNumber } from '@/lib/utilities';
 import { browse } from '@/routes/catalogue';
 import type {
@@ -95,25 +93,32 @@ export default function Browse({
     return (
         <>
             <Head title="Browse" />
-            <div className="grid gap-6">
-                <div className="grid gap-4">
-                    <div className="flex flex-wrap items-end justify-between gap-3">
-                        <div>
-                            <h1 className="text-2xl font-semibold tracking-tight">
-                                Browse
+            <div className="grid gap-12">
+                <div className="grid gap-8">
+                    <div className="flex flex-wrap items-end justify-between gap-8 border-b border-white/15 pb-10">
+                        <div className="grid gap-4">
+                            <h1 className="font-display text-6xl leading-[0.85] font-black uppercase sm:text-7xl">
+                                Browse{' '}
+                                <span className="text-butter-gradient">
+                                    the archive.
+                                </span>
                             </h1>
-                            <p className="text-sm text-muted-foreground">
-                                {formatNumber(records.total)}{' '}
+                            <p className="text-base text-pine-100/80">
+                                <span className="font-semibold text-white tabular-nums">
+                                    {formatNumber(records.total)}
+                                </span>{' '}
                                 {records.total === 1 ? 'video' : 'videos'}
-                                {filtered ? ' match' : ''}
+                                {filtered
+                                    ? ' match your filters'
+                                    : ' published'}
                             </p>
                         </div>
-                        <div className="relative w-full max-w-sm">
+                        <div className="relative w-full max-w-md">
                             <Search
-                                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                                className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-butter-200"
                                 aria-hidden
                             />
-                            <Input
+                            <input
                                 type="search"
                                 value={search}
                                 maxLength={100}
@@ -122,7 +127,7 @@ export default function Browse({
                                 }
                                 placeholder="Title, description, keyword…"
                                 aria-label="Search the catalogue"
-                                className="pl-8"
+                                className="h-12 w-full rounded-full border border-white/15 bg-white/6 pr-4 pl-11 text-sm text-white transition placeholder:text-pine-200/60 hover:border-white/25 focus:border-butter-200/60 focus:bg-white/10 focus:outline-none"
                             />
                         </div>
                     </div>
@@ -135,8 +140,11 @@ export default function Browse({
                     />
                 </div>
 
-                <div className="grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
-                    <aside className="grid content-start gap-4">
+                <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] xl:gap-16">
+                    <aside className="grid content-start gap-6 self-start rounded-2xl border border-white/10 bg-pine-950/40 p-6 lg:sticky lg:top-28">
+                        <h2 className="font-display text-2xl leading-none font-extrabold uppercase">
+                            Filter
+                        </h2>
                         <BrowseFilters
                             filters={filters}
                             facets={facets}
@@ -144,18 +152,19 @@ export default function Browse({
                             onChange={visit}
                         />
                         {filtered && (
-                            <Button
-                                variant="outline"
+                            <button
+                                type="button"
                                 onClick={() => {
                                     setSearch('');
                                     router.get(browse.url());
                                 }}
+                                className="h-11 rounded-full border border-white/25 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-pine-950 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                             >
                                 Clear filters
-                            </Button>
+                            </button>
                         )}
                     </aside>
-                    <div className="grid content-start gap-6">
+                    <div className="grid content-start gap-12">
                         <RecordGrid
                             records={records.data}
                             empty={

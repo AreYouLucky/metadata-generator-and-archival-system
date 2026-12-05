@@ -3,7 +3,7 @@ import { AlertTriangle, MessageSquareWarning } from 'lucide-react';
 import { formatTimeAgo } from '@/lib/utilities';
 import { show } from '@/routes/records';
 import type { DashboardAttentionItem } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 const REASONS = {
     failed: {
@@ -14,7 +14,7 @@ const REASONS = {
     changes_requested: {
         label: 'Changes requested',
         icon: MessageSquareWarning,
-        tone: 'bg-yellow-100 text-yellow-800',
+        tone: 'bg-butter-200 text-pine-900',
     },
 } as const;
 
@@ -34,17 +34,17 @@ export default function AttentionList({
                     All clear. Nothing has failed and no changes were requested.
                 </p>
             ) : (
-                <ul className="divide-y">
+                <ul className="divide-y divide-pine-950/10">
                     {items.map((item) => {
                         const reason = REASONS[item.reason];
 
                         return (
                             <li
                                 key={item.id}
-                                className="flex items-start gap-3 py-2"
+                                className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
                             >
                                 <span
-                                    className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-md ${reason.tone}`}
+                                    className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg ${reason.tone}`}
                                 >
                                     <reason.icon
                                         className="size-4"
@@ -54,7 +54,7 @@ export default function AttentionList({
                                 <div className="min-w-0">
                                     <Link
                                         href={show(item.id)}
-                                        className="line-clamp-1 text-sm font-medium hover:underline"
+                                        className="line-clamp-1 text-sm font-semibold decoration-pine-700/50 underline-offset-4 hover:underline"
                                     >
                                         {item.title}
                                     </Link>

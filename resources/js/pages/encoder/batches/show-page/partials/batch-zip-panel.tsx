@@ -42,17 +42,20 @@ export default function BatchZipPanel({ batch, includedCount }: Props) {
     return (
         <section
             aria-labelledby="batch-zip"
-            className="grid gap-3 rounded-xl border p-4"
+            className="theme-butter grid gap-6 rounded-2xl border border-pine-950/10 bg-white p-6 text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)] sm:p-7"
         >
-            <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand-muted text-brand">
-                    <FileArchive className="size-4" aria-hidden />
+            <div className="flex items-start gap-4">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-butter-200 text-pine-900">
+                    <FileArchive className="size-5" aria-hidden />
                 </span>
-                <div className="grid gap-0.5">
-                    <h2 id="batch-zip" className="font-medium">
+                <div className="grid gap-2">
+                    <h2
+                        id="batch-zip"
+                        className="font-display text-2xl leading-none font-extrabold uppercase"
+                    >
                         Download as ZIP
                     </h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-pine-700">
                         Metadata and transcripts of {includedCount} of{' '}
                         {batch.total} records. Classified, embargoed or
                         restricted records and release forms are left out; the
@@ -74,14 +77,14 @@ export default function BatchZipPanel({ batch, includedCount }: Props) {
             </div>
 
             {batch.zip_status === 'failed' && (
-                <p className="text-sm text-red-600 dark:text-red-400">
+                <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
                     The last ZIP could not be built. Try again.
                 </p>
             )}
 
             <div className="flex flex-wrap items-center gap-2">
                 {batch.zip_status === 'ready' && !building && (
-                    <Button asChild>
+                    <Button className="rounded-full" asChild>
                         <a href={download.url(batch.id)}>
                             <Download aria-hidden />
                             Download ZIP
@@ -89,6 +92,7 @@ export default function BatchZipPanel({ batch, includedCount }: Props) {
                     </Button>
                 )}
                 <Button
+                    className="rounded-full"
                     variant={
                         batch.zip_status === 'ready' ? 'outline' : 'default'
                     }
@@ -103,7 +107,7 @@ export default function BatchZipPanel({ batch, includedCount }: Props) {
                           : 'Build ZIP'}
                 </Button>
                 {batch.zip_status === 'ready' && batch.zip_built_at && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-xs text-pine-600">
                         Built {formatDateTime(batch.zip_built_at)}
                     </span>
                 )}

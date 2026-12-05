@@ -46,7 +46,7 @@ export default function DeleteAgencyButton({ id, name, inUse }: Props) {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="size-8 text-destructive"
+                    className="size-9 rounded-full text-red-600 hover:bg-red-50 hover:text-red-700 disabled:text-pine-950/25"
                     disabled={inUse}
                     title={
                         inUse

@@ -7,6 +7,8 @@ type Props = {
     checked: boolean;
     onChange: (checked: boolean) => void;
     disabled?: boolean;
+    /** Show the one-line explanation under the label (default on). */
+    hint?: boolean;
 };
 
 /**
@@ -18,6 +20,7 @@ export default function SpeakerOption({
     checked,
     onChange,
     disabled = false,
+    hint = true,
 }: Props) {
     return (
         <div className="flex items-start gap-2">
@@ -32,10 +35,12 @@ export default function SpeakerOption({
                 className="grid gap-0.5 font-normal"
             >
                 Identify speakers
-                <span className="text-xs text-muted-foreground">
-                    Labels who speaks each line (S1, S2…) so you can name them.
-                    Adds a few minutes for long recordings.
-                </span>
+                {hint && (
+                    <span className="text-xs text-muted-foreground">
+                        Labels who speaks each line (S1, S2…) so you can name
+                        them. Adds a few minutes for long recordings.
+                    </span>
+                )}
             </Label>
         </div>
     );

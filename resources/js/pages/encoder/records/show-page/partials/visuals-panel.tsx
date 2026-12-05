@@ -45,7 +45,7 @@ export default function VisualsPanel({
 
     return (
         <EditorPanel title="Visuals" heading={heading}>
-            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-4">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6">
                 <VisualsThumbnail
                     recordId={recordId}
                     thumbnail={visuals.thumbnail}
@@ -53,7 +53,7 @@ export default function VisualsPanel({
                 />
 
                 {failed && (
-                    <p className="rounded-md bg-red-500/10 p-3 text-xs text-red-700">
+                    <p className="rounded-md bg-red-500/10 p-3 text-xs text-red-300">
                         {failed.label}: {failed.message ?? 'failed'}
                     </p>
                 )}

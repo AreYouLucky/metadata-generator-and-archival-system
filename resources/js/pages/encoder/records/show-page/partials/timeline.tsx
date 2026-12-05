@@ -199,7 +199,7 @@ export default function Timeline({
     return (
         <section
             aria-label="Timeline"
-            className="flex min-h-60 shrink-0 flex-col border-t border-border bg-card xl:h-[calc((100svh-1rem)*0.3)] xl:min-h-60"
+            className="flex min-h-60 shrink-0 flex-col overflow-hidden rounded-xl bg-pine-900 ring-1 ring-white/10 xl:h-[calc((100svh-1rem)*0.3)] xl:min-h-60"
         >
             <header className="flex h-9 shrink-0 items-center justify-between gap-3 border-b border-border px-3">
                 <div className="flex min-w-0 items-center gap-3">

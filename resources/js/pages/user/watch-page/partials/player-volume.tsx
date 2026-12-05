@@ -26,7 +26,7 @@ export default function PlayerVolume({
                 onClick={onToggleMute}
                 aria-label={level === 0 ? 'Unmute (m)' : 'Mute (m)'}
                 title={level === 0 ? 'Unmute (m)' : 'Mute (m)'}
-                className="inline-flex size-9 items-center justify-center rounded-full text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:outline-none"
+                className="inline-flex size-9 items-center justify-center rounded-full text-white transition hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-butter-200 focus-visible:outline-none"
             >
                 <Icon className="size-5" />
             </button>
@@ -42,7 +42,7 @@ export default function PlayerVolume({
                     }
                     aria-label="Volume"
                     aria-valuetext={`${Math.round(level * 100)}%`}
-                    className="mx-2 h-1 w-20 cursor-pointer accent-sky-500"
+                    className="mx-2 h-1 w-20 cursor-pointer accent-butter-300"
                 />
             </div>
         </div>

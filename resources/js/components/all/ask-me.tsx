@@ -75,11 +75,11 @@ export default function AskMe() {
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
                 title="Ask me about the archive"
-                className="pointer-events-auto flex items-center gap-2 rounded-full bg-brand py-2.5 pr-4 pl-2 text-sm font-semibold text-brand-foreground shadow-lg shadow-sky-900/15 transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+                className="pointer-events-auto flex items-center rounded-full border-2 border-white bg-pine-800 py-2 pr-4 pl-1 text-sm font-semibold text-white shadow-lg shadow-black/30 transition hover:bg-pine-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
                 <AskMeMascot
                     waving={!open}
-                    className="-my-8 -ml-2 size-20 -translate-y-4 drop-shadow-md"
+                    className="-my-8 -mr-3 -ml-3 size-20 -translate-y-4 drop-shadow-md"
                 />
                 {open ? 'Close' : 'Ask me'}
             </button>

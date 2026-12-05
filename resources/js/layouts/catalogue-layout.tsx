@@ -1,22 +1,26 @@
 import type { ReactNode } from 'react';
 import AskMe from '@/components/all/ask-me';
+import FilmGrain from '@/components/all/film-grain';
+import CatalogueFooter from '@/layouts/catalogue/partials/catalogue-footer';
 import CatalogueHeader from '@/layouts/catalogue/partials/catalogue-header';
 
 /**
- * The public catalogue (pages/user/*), for guests and `user` accounts: its
- * own header instead of the staff sidebar.
+ * The catalogue (pages/user/*), for every signed-in account: the pine
+ * screening-room look of the landing page, with its own header instead of
+ * the staff sidebar.
  */
 export default function CatalogueLayout({ children }: { children: ReactNode }) {
     return (
-        <div className="flex min-h-svh flex-col text-foreground">
+        <div
+            data-page-theme="pine"
+            className="theme-pine flex min-h-svh flex-col bg-pine-900 bg-radial-[at_80%_0%] from-pine-800 via-pine-900 to-pine-900 text-white"
+        >
+            <FilmGrain />
             <CatalogueHeader />
-            <main className="w-full flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10 2xl:px-14">
+            <main className="w-full flex-1 px-5 py-10 sm:px-10 lg:px-14 lg:py-14 2xl:px-20">
                 {children}
             </main>
-            <footer className="border-t px-4 py-6 text-center text-xs text-muted-foreground sm:px-6 lg:px-10 2xl:px-14">
-                Published records are shared under the licence shown on each
-                video.
-            </footer>
+            <CatalogueFooter />
             <AskMe />
         </div>
     );

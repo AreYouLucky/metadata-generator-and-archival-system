@@ -12,6 +12,12 @@
  */
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Inside a pine (dark green) page, but not a light butter surface nested in
+ * it: shared components use this to stay readable on the dark greens.
+ */
+@custom-variant pine (&:is(.theme-pine *):not(.theme-butter *));
+
 /* Welcome page folds stack as sticky full-screen panels only where they fit. */
 @custom-variant fold (@media (min-width: 64rem) and (min-height: 45rem));
 /* The same reel screens when they are on the short side: frames tighten up. */
@@ -22,6 +28,33 @@
         'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
+
+    /* Condensed cinema-marquee face for the pine pages' headlines. */
+    --font-display:
+        'Big Shoulders Display', 'Instrument Sans', ui-sans-serif, system-ui,
+        sans-serif;
+
+    /*
+     * The pine palette (welcome and account pages): deep forest greens,
+     * light butter yellow and white. See `.theme-pine` / `.theme-butter`.
+     */
+    --color-pine-50: #eef5f0;
+    --color-pine-100: #d6e7dc;
+    --color-pine-200: #b3d1be;
+    --color-pine-300: #8bb59c;
+    --color-pine-400: #5f9477;
+    --color-pine-500: #3f7a5c;
+    --color-pine-600: #2b6148;
+    --color-pine-700: #1d4b37;
+    --color-pine-800: #143a2a;
+    --color-pine-900: #0d2d20;
+    --color-pine-950: #071c14;
+
+    --color-butter-50: #fffdf6;
+    --color-butter-100: #faf5e2;
+    --color-butter-200: #f1e8c4;
+    --color-butter-300: #e6d8a2;
+    --color-butter-400: #d8c680;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -278,8 +311,8 @@
      */
     body {
         @apply text-foreground;
-        background: var(--background) url('/brand/site-background.svg')
-            center / cover no-repeat fixed;
+        background: var(--background) url('/brand/site-background.svg') center /
+            cover no-repeat fixed;
     }
 
     /*
@@ -377,19 +410,101 @@
 }
 
 /*
- * The staff sidebar is painted in the brand colour with white text. Scoped to the sidebar
+ * Pine theme: the welcome, account and catalogue pages (dark green, butter yellow,
+ * white). `.theme-pine` re-points the shadcn tokens at the dark greens, so
+ * buttons, inputs and borders inside follow; `.theme-butter` does the same for
+ * light butter surfaces nested inside it (the sign-in ticket). The utilities
+ * read the --color-* theme variables, so those are what change here. The
+ * body of a pine page gets the tokens too, so dropdowns and dialogs that
+ * portal to <body> (outside the page's wrapper) stay dark.
+ */
+.theme-pine,
+body:has([data-page-theme='pine']) {
+    color-scheme: dark;
+    --color-background: #0d2d20;
+    --color-foreground: #ffffff;
+    --color-card: #143a2a;
+    --color-card-foreground: #ffffff;
+    --color-popover: #143a2a;
+    --color-popover-foreground: #ffffff;
+    --color-primary: #ffffff;
+    --color-primary-foreground: #071c14;
+    --color-secondary: #1d4b37;
+    --color-secondary-foreground: #ffffff;
+    --color-muted: #143a2a;
+    --color-muted-foreground: #b3d1be;
+    --color-accent: #1d4b37;
+    --color-accent-foreground: #ffffff;
+    --color-border: rgb(255 255 255 / 0.12);
+    --color-input: rgb(255 255 255 / 0.22);
+    --color-ring: #e6d8a2;
+    --color-brand: #ffffff;
+    --color-brand-foreground: #071c14;
+    --color-brand-muted: #1d4b37;
+    --color-tertiary: #f1e8c4;
+    --color-tertiary-foreground: #071c14;
+    color: var(--color-foreground);
+}
+
+.theme-butter {
+    color-scheme: light;
+    --color-background: #fffdf6;
+    --color-foreground: #071c14;
+    --color-card: #ffffff;
+    --color-card-foreground: #071c14;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #071c14;
+    --color-primary: #0d2d20;
+    --color-primary-foreground: #faf5e2;
+    --color-secondary: #f1e8c4;
+    --color-secondary-foreground: #071c14;
+    --color-muted: #faf5e2;
+    --color-muted-foreground: #1d4b37;
+    --color-accent: #faf5e2;
+    --color-accent-foreground: #071c14;
+    --color-border: rgb(7 28 20 / 0.14);
+    --color-input: rgb(7 28 20 / 0.28);
+    --color-ring: #2b6148;
+    --color-brand: #1d4b37;
+    --color-brand-foreground: #faf5e2;
+    color: var(--color-foreground);
+}
+
+/* No mist flash around pine pages when the browser overscrolls. */
+html:has([data-page-theme='pine']),
+html:has([data-page-theme='pine']) body {
+    background: #0d2d20;
+}
+
+/* Butter-yellow gradient text: the emphasis inside white headlines. */
+@utility text-butter-gradient {
+    background-image: linear-gradient(100deg, #faf5e2, #ecdfac 55%, #dfcd8c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Fine film grain laid over the pine pages (see FilmGrain). */
+@utility bg-film-grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/*
+ * The staff sidebar: deep pine (pine-950) with white text and butter accents,
+ * the same on the light staff pages and the pine ones. Scoped to the sidebar
  * itself (desktop panel and mobile sheet) so the page header and other users
- * of the sidebar tokens keep the light theme. The utilities read the
+ * of the sidebar tokens keep their theme. The utilities read the
  * --color-sidebar-* theme variables (resolved once at :root), so those are
- * what has to change here, not --sidebar.
+ * what has to change here, not --sidebar. Fixed colours, not --color-brand,
+ * which is white on pine pages.
  */
 [data-slot='sidebar'] {
-    --color-sidebar: var(--color-brand);
+    --color-sidebar: #071c14;
     --color-sidebar-foreground: #ffffff;
     --color-sidebar-primary: #ffffff;
-    --color-sidebar-primary-foreground: var(--color-brand);
-    --color-sidebar-accent: rgb(255 255 255 / 0.18);
+    --color-sidebar-primary-foreground: #071c14;
+    --color-sidebar-accent: rgb(255 255 255 / 0.08);
     --color-sidebar-accent-foreground: #ffffff;
-    --color-sidebar-border: rgb(255 255 255 / 0.25);
-    --color-sidebar-ring: rgb(255 255 255 / 0.7);
+    --color-sidebar-border: rgb(255 255 255 / 0.1);
+    --color-sidebar-ring: #e6d8a2;
 }

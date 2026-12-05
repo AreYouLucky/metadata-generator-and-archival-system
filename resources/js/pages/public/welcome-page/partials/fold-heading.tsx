@@ -1,63 +1,66 @@
-import { cn } from "@/lib/utils";
-import Reveal from "./reveal";
+import { cn } from '@/lib/utils';
+import Reveal from './reveal';
 
 type Props = {
     title: string;
     description: string;
-    /** `dark` on the ink frame. */
-    tone?: "light" | "dark";
+    /** The part of `title` to pick out, e.g. its closing phrase. */
+    emphasis?: string;
+    /** How `emphasis` is marked: butter gradient text (for pine frames) by default. */
+    emphasisClassName?: string;
     /** `split` puts the description on the right, level with the title. */
-    layout?: "stacked" | "split";
+    layout?: 'stacked' | 'split';
     className?: string;
 };
 
 /**
- * The heading every section frame opens with: the same tracked eyebrow as
- * the hero, a title and a short description.
+ * The heading every section frame opens with: a tall condensed title and a
+ * short description. Both take the frame's text colour, so the same heading
+ * works on pine, butter and white frames; `emphasis` marks one phrase of the
+ * title (butter on pine, a highlighter stroke on white).
  */
 export default function FoldHeading({
     title,
     description,
-    tone = "light",
-    layout = "stacked",
+    emphasis,
+    emphasisClassName = 'text-butter-gradient',
+    layout = 'stacked',
     className,
 }: Props) {
-    const isDark = tone === "dark";
+    const descriptionClass =
+        'leading-relaxed text-pretty text-current/75 sm:text-lg';
+    const emphasisStart = emphasis ? title.indexOf(emphasis) : -1;
 
     return (
         <Reveal
             className={cn(
-                "relative",
-                layout === "split"
-                    ? "grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-16"
-                    : "max-w-2xl",
+                'relative',
+                layout === 'split'
+                    ? 'grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end lg:gap-20'
+                    : 'max-w-2xl',
                 className,
             )}
         >
-            <div className="space-y-3 sm:space-y-4">
-                <h2 className="text-3xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-4xl xl:text-[2.75rem] fold-short:text-4xl">
-                    {title}
+            <div className="space-y-5">
+                <h2 className="font-display text-5xl leading-[0.92] font-extrabold tracking-tight text-balance sm:text-6xl xl:text-7xl fold-short:text-5xl">
+                    {emphasis && emphasisStart >= 0 ? (
+                        <>
+                            {title.slice(0, emphasisStart)}
+                            <span className={emphasisClassName}>
+                                {emphasis}
+                            </span>
+                            {title.slice(emphasisStart + emphasis.length)}
+                        </>
+                    ) : (
+                        title
+                    )}
                 </h2>
-                {layout === "stacked" && (
-                    <p
-                        className={cn(
-                            "text-base leading-relaxed text-pretty sm:text-lg",
-                            isDark ? "text-white/70" : "text-muted-foreground",
-                        )}
-                    >
-                        {description}
-                    </p>
+                {layout === 'stacked' && (
+                    <p className={descriptionClass}>{description}</p>
                 )}
             </div>
-            {layout === "split" && (
-                <p
-                    className={cn(
-                        "leading-relaxed text-pretty",
-                        isDark ? "text-white/70" : "text-muted-foreground",
-                    )}
-                >
-                    {description}
-                </p>
+            {layout === 'split' && (
+                <p className={cn(descriptionClass, 'lg:pb-2')}>{description}</p>
             )}
         </Reveal>
     );

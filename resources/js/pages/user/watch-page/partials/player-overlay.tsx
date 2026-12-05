@@ -40,7 +40,7 @@ export default function PlayerOverlay({
                 onClick={onPlay}
                 aria-label={ended ? 'Replay' : 'Play'}
                 className={cn(
-                    'pointer-events-auto grid size-16 place-items-center rounded-full bg-sky-600 text-white shadow-xl ring-4 ring-white/20 transition hover:scale-105 hover:bg-sky-500 focus-visible:ring-sky-300 focus-visible:outline-none sm:size-20',
+                    'pointer-events-auto grid size-16 place-items-center rounded-full bg-white text-pine-950 shadow-xl ring-4 ring-white/20 transition hover:scale-105 hover:bg-pine-50 focus-visible:ring-butter-300 focus-visible:outline-none sm:size-20',
                 )}
             >
                 <Icon

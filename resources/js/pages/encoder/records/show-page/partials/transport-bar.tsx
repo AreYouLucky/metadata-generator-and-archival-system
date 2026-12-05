@@ -46,10 +46,10 @@ export default function TransportBar({
     };
 
     return (
-        <div className="flex h-12 shrink-0 items-center gap-1 border-t border-border bg-card px-2">
+        <div className="flex h-12 shrink-0 items-center gap-1 border-t border-white/10 bg-pine-950/60 px-2">
             <span className="flex w-36 items-center gap-2">
                 <TimecodeToggle />
-                <span className="font-mono text-xs text-brand tabular-nums">
+                <span className="font-mono text-xs text-butter-200 tabular-nums">
                     {formatTime(currentTime)}
                 </span>
             </span>

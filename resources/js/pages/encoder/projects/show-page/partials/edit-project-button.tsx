@@ -19,7 +19,10 @@ export default function EditProjectButton({ project }: Props) {
     return (
         <ProjectFormDialog
             trigger={
-                <Button variant="outline">
+                <Button
+                    variant="outline"
+                    className="h-11 rounded-full border-white/25 bg-transparent px-5 font-semibold hover:border-white hover:bg-white hover:text-pine-950"
+                >
                     <Pencil aria-hidden />
                     Edit
                 </Button>

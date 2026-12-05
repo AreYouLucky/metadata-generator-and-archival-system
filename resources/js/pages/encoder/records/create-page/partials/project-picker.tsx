@@ -62,7 +62,7 @@ export default function ProjectPicker({
 
     if (project) {
         return (
-            <div className="grid gap-3">
+            <div className="grid gap-4">
                 <div className="grid gap-2">
                     <Label>Project</Label>
                     <div className="flex items-start justify-between gap-2 rounded-md bg-brand/15 p-2 ring-1 ring-brand/40">
@@ -252,9 +252,6 @@ export default function ProjectPicker({
                     ))
                 )}
             </ul>
-            <p className="text-[11px] text-muted-foreground">
-                Every video is filed under a project (event).
-            </p>
         </div>
     );
 }

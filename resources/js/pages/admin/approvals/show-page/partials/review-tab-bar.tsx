@@ -33,7 +33,7 @@ export default function ReviewTabBar({ active, counts, onChange }: Props) {
         <div
             role="tablist"
             aria-label="Record"
-            className="flex gap-1 overflow-x-auto border-b"
+            className="flex gap-2 overflow-x-auto pb-1"
         >
             {TABS.map((tab) => (
                 <button
@@ -43,15 +43,22 @@ export default function ReviewTabBar({ active, counts, onChange }: Props) {
                     aria-selected={active === tab.value}
                     onClick={() => onChange(tab.value)}
                     className={cn(
-                        '-mb-px shrink-0 border-b-2 px-3 py-2 text-sm transition',
+                        'inline-flex shrink-0 items-center rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
                         active === tab.value
-                            ? 'border-brand font-medium text-foreground'
-                            : 'border-transparent text-muted-foreground hover:text-foreground',
+                            ? 'border-white bg-white text-pine-950'
+                            : 'border-white/15 text-pine-50 hover:border-white/35 hover:bg-white/10',
                     )}
                 >
                     {tab.label}
                     {counts[tab.value] !== undefined && (
-                        <span className="ml-1.5 text-xs text-muted-foreground">
+                        <span
+                            className={cn(
+                                'ml-2 text-xs tabular-nums',
+                                active === tab.value
+                                    ? 'text-pine-600'
+                                    : 'text-butter-200',
+                            )}
+                        >
                             {counts[tab.value]}
                         </span>
                     )}

@@ -38,6 +38,25 @@ class ApprovalControllerTest extends TestCase
                 ->where('records.data.0.creator', $older->creator->name));
     }
 
+    public function test_the_queue_links_each_record_to_its_thumbnail_when_it_has_one(): void
+    {
+        $withThumbnail = Record::factory()->submitted()->create([
+            'thumbnail_path' => 'thumbnails/sample.jpg',
+            'submitted_at' => now()->subDay(),
+        ]);
+        Record::factory()->submitted()->create(['submitted_at' => now()]);
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('admin.approvals.index'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('records.data.0.id', $withThumbnail->id)
+                ->where('records.data.0.thumbnail', fn (string $url): bool => str_starts_with(
+                    $url,
+                    route('records.thumbnail', $withThumbnail),
+                ))
+                ->where('records.data.1.thumbnail', null));
+    }
+
     public function test_encoders_cannot_open_the_queue_or_decide(): void
     {
         $record = Record::factory()->submitted()->create();

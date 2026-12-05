@@ -32,15 +32,17 @@ export default function FilterSelect({
     anyLabel = 'Any',
 }: Props) {
     return (
-        <div className="grid gap-1.5">
-            <Label htmlFor={id}>{label}</Label>
+        <div className="grid gap-2">
+            <Label htmlFor={id} className="text-xs font-medium text-pine-100">
+                {label}
+            </Label>
             <Select
                 value={value ?? ANY}
                 onValueChange={(next) => onChange(next === ANY ? null : next)}
             >
                 <SelectTrigger
                     id={id}
-                    className={`w-full ${SELECT_FILL_TRUNCATE}`}
+                    className={`w-full rounded-xl border-white/15 bg-white/5 hover:border-white/25 data-[size=default]:h-11 ${SELECT_FILL_TRUNCATE}`}
                 >
                     <SelectValue />
                 </SelectTrigger>

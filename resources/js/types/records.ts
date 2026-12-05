@@ -51,6 +51,8 @@ export type PresetName =
 export type RecordListItem = {
     id: string;
     title: string;
+    /** The chosen or default thumbnail, served behind the record policy. */
+    thumbnail: string | null;
     processing_status: ProcessingStatus;
     review_status: ReviewStatus;
     accession_number: string | null;
@@ -112,12 +114,6 @@ export type WorkspaceRecord = {
     /** May stop the pipeline (shown while queued or processing). */
     can_cancel: boolean;
     can_delete: boolean;
-};
-
-/** Which providers the AI service sends audio to (null: the service is down). */
-export type AiProviders = {
-    transcription: 'local' | 'openai' | 'assemblyai' | null;
-    diarization: 'pyannote' | 'assemblyai' | null;
 };
 
 /** Processing choices made on upload (records.pipeline_options). */

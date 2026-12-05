@@ -44,7 +44,10 @@ export default function DeleteProjectButton({ project }: Props) {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline" className="text-destructive">
+                <Button
+                    variant="outline"
+                    className="h-11 rounded-full border-red-300/30 bg-transparent px-5 font-semibold text-red-200 hover:border-red-300 hover:bg-red-400/15 hover:text-red-100"
+                >
                     <Trash2 aria-hidden />
                     Delete
                 </Button>

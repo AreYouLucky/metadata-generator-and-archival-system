@@ -74,7 +74,7 @@ export default function ClipRow({ recordId, clip }: Props) {
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="size-7 text-red-700 hover:text-red-800"
+                            className="size-7 text-red-300 hover:text-red-200"
                             disabled={remove.isPending}
                             onClick={() =>
                                 remove.mutate(clip.id, {
@@ -101,7 +101,7 @@ export default function ClipRow({ recordId, clip }: Props) {
                     {clip.status === 'queued' ? 'Waiting…' : 'Cutting…'}
                 </p>
             ) : clip.status === 'failed' ? (
-                <p className="flex items-start gap-1.5 text-xs text-red-700">
+                <p className="flex items-start gap-1.5 text-xs text-red-300">
                     <AlertTriangle
                         className="mt-0.5 size-3 shrink-0"
                         aria-hidden

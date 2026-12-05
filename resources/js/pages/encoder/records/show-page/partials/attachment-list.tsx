@@ -85,7 +85,7 @@ export default function AttachmentList({
                                 <Button
                                     variant="ghost"
                                     size="icon"
-                                    className="size-7 text-red-700"
+                                    className="size-7 text-red-300"
                                     aria-label={`Delete ${attachment.original_filename}`}
                                     onClick={() => {
                                         if (

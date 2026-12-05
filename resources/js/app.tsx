@@ -86,7 +86,8 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#0ea5e9',
+        // butter-300: the soft yellow accent (shows on the pine pages and the light ones).
+        color: '#e6d8a2',
     },
 });
 

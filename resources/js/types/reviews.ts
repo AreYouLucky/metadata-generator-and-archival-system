@@ -4,6 +4,9 @@ import type { ProcessingStatus, ReviewStatus } from '@/types/records';
 export type PendingReviewItem = {
     id: string;
     title: string;
+    thumbnail: string | null;
+    /** Running time of the master, in seconds. */
+    duration: number | null;
     project: string | null;
     series: string | null;
     /** Only filled in for admins. */
@@ -43,6 +46,7 @@ export type ReviewDecision = 'approve' | 'request_changes' | 'reject';
 export type ApprovalQueueItem = {
     id: string;
     title: string;
+    thumbnail: string | null;
     accession_number: string | null;
     project: string | null;
     series: string | null;

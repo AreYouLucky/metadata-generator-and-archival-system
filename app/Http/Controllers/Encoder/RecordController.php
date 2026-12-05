@@ -25,7 +25,6 @@ use App\Models\RecordMetadata;
 use App\Models\RecordStage;
 use App\Models\User;
 use App\Models\VideoAuditLog;
-use App\Services\AiService\AiProviders;
 use App\Services\Batches\BatchProgress;
 use App\Services\Records\ArchivePresenter;
 use App\Services\Records\AudioExports;
@@ -36,6 +35,7 @@ use App\Services\Records\ProcessingCanceller;
 use App\Services\Records\ProcessingRetry;
 use App\Services\Records\RecordContent;
 use App\Services\Records\RecordIngestService;
+use App\Services\Records\RecordThumbnails;
 use App\Services\Records\ReviewHistory;
 use App\Services\Records\VisualsPresenter;
 use App\Services\Usage\ProcessingLimit;
@@ -56,14 +56,14 @@ class RecordController extends Controller
     /**
      * Record history: an encoder's own records; every record for admins.
      */
-    public function index(IndexRecordsRequest $request): Response
+    public function index(IndexRecordsRequest $request, RecordThumbnails $thumbnails): Response
     {
         /** @var User $user */
         $user = $request->user();
         $filters = $request->validated();
 
         $records = Record::query()
-            ->select(['id', 'created_by', 'batch_id', 'project_id', 'project_series_id', 'title', 'accession_number', 'security_classification', 'processing_status', 'review_status', 'created_at'])
+            ->select(['id', 'created_by', 'batch_id', 'project_id', 'project_series_id', 'title', 'accession_number', 'security_classification', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
             ->when(! $user->isAdmin(), fn (Builder $query) => $query->where('created_by', $user->id))
             // Title or accession number (PROJECT_SPEC §13, Phase 3).
             ->when($filters['q'] ?? null, function (Builder $query, string $search): void {
@@ -96,6 +96,7 @@ class RecordController extends Controller
             ->through(fn (Record $record): array => [
                 'id' => $record->id,
                 'title' => $record->title,
+                'thumbnail' => $thumbnails->present($record)['url'] ?? null,
                 'accession_number' => $record->accession_number,
                 'classification' => $record->security_classification->value,
                 'embargo_until' => $record->rights?->isEmbargoed() ? $record->rights->embargo_until?->toDateString() : null,
@@ -124,7 +125,7 @@ class RecordController extends Controller
         ]);
     }
 
-    public function create(CreateRecordRequest $request, ProcessingLimit $limit, AiProviders $providers): Response
+    public function create(CreateRecordRequest $request, ProcessingLimit $limit): Response
     {
         $project = $request->validated('project')
             ? Project::with(['series' => fn (HasMany $query) => $query->select(['id', 'project_id', 'title', 'date', 'end_date'])->orderBy('date')->orderBy('title')])
@@ -156,8 +157,6 @@ class RecordController extends Controller
                 'max_batch_size' => config('archive.max_batch_size'),
             ],
             'dailyLimit' => $request->user() instanceof User ? $limit->status($request->user()) : null,
-            // Which providers hear the audio, for the privacy notice (deferred: it may ask the AI service).
-            'providers' => Inertia::defer(fn (): array => $providers->current()),
         ]);
     }
 

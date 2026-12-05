@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { formatDate, formatNumber } from '@/lib/utilities';
 import type { DashboardActivityDay } from '@/types/dashboard';
-import DashboardCard from './dashboard-card';
+import DashboardCard from '@/components/all/dashboard-card';
 
 /**
  * Records added per day over the last 30 days: one series, bars anchored to
@@ -29,12 +29,12 @@ export default function ActivityChart({
             }
         >
             {max === 0 ? (
-                <p className="py-10 text-center text-sm text-muted-foreground">
+                <p className="py-12 text-center text-sm text-pine-600">
                     Nothing was added in the last 30 days.
                 </p>
             ) : (
                 <div
-                    className="flex h-36 items-end gap-0.5 border-b border-border"
+                    className="flex h-44 items-end gap-1 border-b border-pine-950/15"
                     onMouseLeave={() => setActive(null)}
                 >
                     {days.map((day, position) => (
@@ -50,8 +50,8 @@ export default function ActivityChart({
                             <span
                                 className={`block w-full rounded-t-[4px] transition-colors ${
                                     active === position
-                                        ? 'bg-brand'
-                                        : 'bg-brand/60 group-focus-visible:bg-brand'
+                                        ? 'bg-pine-900'
+                                        : 'bg-pine-500/70 group-focus-visible:bg-pine-900'
                                 }`}
                                 style={{
                                     height: `${day.count > 0 ? Math.max(4, (day.count / max) * 100) : 0}%`,
@@ -63,7 +63,7 @@ export default function ActivityChart({
             )}
 
             {days.length > 0 && (
-                <div className="flex justify-between text-xs text-muted-foreground">
+                <div className="flex justify-between text-xs text-pine-600">
                     <span>{formatDate(days[0].date)}</span>
                     <span>Today</span>
                 </div>

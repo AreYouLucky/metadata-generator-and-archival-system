@@ -46,12 +46,12 @@ export default function BinItemCard({
     return (
         <li
             className={cn(
-                'group relative flex gap-2 overflow-hidden rounded-md bg-muted p-1.5 ring-1',
+                'group relative flex gap-3 overflow-hidden rounded-lg bg-muted p-2 ring-1',
                 invalid
                     ? 'ring-red-500/60'
                     : selected
                       ? 'ring-brand'
-                      : 'ring-border hover:ring-white/25',
+                      : 'ring-border hover:ring-pine-950/25',
             )}
         >
             <button
@@ -99,7 +99,7 @@ export default function BinItemCard({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-6 shrink-0 self-start text-muted-foreground hover:text-white"
+                className="size-6 shrink-0 self-start text-muted-foreground hover:text-pine-950"
                 disabled={disabled}
                 onClick={onRemove}
                 aria-label={`Remove ${name}`}

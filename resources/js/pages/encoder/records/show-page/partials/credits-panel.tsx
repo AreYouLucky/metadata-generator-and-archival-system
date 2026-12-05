@@ -48,7 +48,7 @@ export default function CreditsPanel({
 
     return (
         <EditorPanel title="Credits" heading={heading}>
-            <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6">
                 {contributors.length === 0 ? (
                     <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
                         No credits yet.

@@ -283,8 +283,8 @@ the scheduler (`schedule:work`, part of `composer run dev`).
 
 After pulling Phase 4: run `php artisan migrate` (one new index) and `npm run build` (or keep
 `composer run dev` running). The public catalogue is at `/catalogue`; the landing page at `/`
-links to it. Set `ALLOW_PUBLIC_REGISTRATION=false` to hide sign-up, and
-`PUBLIC_CATALOGUE_REQUIRES_LOGIN=true` to keep guests out.
+links to it. It needs a signed-in, verified account; guests are sent to log in. Set
+`ALLOW_PUBLIC_REGISTRATION=false` to hide sign-up.
 
 1. As an encoder, open a finished record (rights are public by default; set **Archive → Rights**
    to Internal or Restricted to keep one off the site) and click **Submit** in the header. If AI

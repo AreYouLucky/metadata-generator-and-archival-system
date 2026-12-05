@@ -33,6 +33,17 @@ class CatalogueTest extends TestCase
 {
     use RefreshDatabase;
 
+    /** The catalogue is for signed-in accounts only, so each test browses as this viewer. */
+    private User $viewer;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->viewer = User::factory()->create();
+        $this->actingAs($this->viewer);
+    }
+
     /**
      * PROJECT_SPEC §13, Phase 4 "done when": submit → changes requested →
      * resubmit → approve → public under its project, series and date, plays
@@ -63,7 +74,7 @@ class CatalogueTest extends TestCase
         $this->actingAs($encoder)->postJson(route('records.submit', $record))->assertOk();
         $this->actingAs($admin)->postJson(route('admin.approvals.store', $record), ['action' => 'approve'])->assertOk();
 
-        auth()->logout();
+        $this->actingAs($this->viewer);
 
         $this->get(route('catalogue.browse', ['project' => $series->project_id, 'series' => $series->id, 'year' => 2026, 'month' => 7]))
             ->assertOk()
@@ -89,7 +100,7 @@ class CatalogueTest extends TestCase
         $this->assertSame(Storage::disk('media')->path($proxy->storage_location), $stream->baseResponse->getFile()->getPathname());
 
         $this->actingAs($admin)->postJson(route('admin.records.reopen', $record))->assertOk();
-        auth()->logout();
+        $this->actingAs($this->viewer);
 
         $this->get(route('catalogue.browse'))->assertInertia(fn (Assert $page) => $page->has('records.data', 0));
         $this->get(route('catalogue.watch', $record))->assertNotFound();
@@ -245,7 +256,7 @@ class CatalogueTest extends TestCase
         $this->actingAs(User::factory()->admin()->create())
             ->patchJson(route('records.update', $record), ['title' => 'New title'])
             ->assertOk();
-        auth()->logout();
+        $this->actingAs($this->viewer);
 
         $this->get(route('catalogue.browse'))->assertInertia(fn (Assert $page) => $page->where('records.data.0.title', 'New title'));
     }

@@ -1,6 +1,5 @@
-import { ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
-import EditorPanel from '@/components/encoder/editor-panel';
 import SpeakerOption from '@/components/encoder/speaker-option';
 import VisualAnalysisOptions from '@/components/encoder/visual-analysis-options';
 import type { VisualAnalysisValues } from '@/components/encoder/visual-analysis-options';
@@ -19,8 +18,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import type { AiProviders, PresetName, PresetRules } from '@/types/records';
-import PrivacyNotice from './privacy-notice';
+import type { PresetName, PresetRules } from '@/types/records';
 
 export type UploadOptionValues = {
     preset: PresetName;
@@ -44,13 +42,18 @@ type Props = {
     onBatchNameChange: (name: string) => void;
     /** A manifest's checksums apply to a single uploaded file only. */
     checksumsAvailable: boolean;
-    /** Some clips are web addresses (downloaded by the server). */
-    hasUrls: boolean;
-    /** Which providers hear the audio (deferred; undefined while loading). */
-    providers: AiProviders | undefined;
     disabled: boolean;
 };
 
+const SECTION = 'grid gap-5 py-7 first:pt-0 last:pb-0';
+const SECTION_TITLE =
+    'font-display text-lg leading-none font-extrabold text-pine-700 uppercase';
+
+/**
+ * The import settings on a white card: the project, the clip's title (or the
+ * batch name), what the metadata is for, and the analysis to run, in short
+ * sections split by rules. Checksums from a manifest fold away.
+ */
 export default function UploadOptions({
     children,
     presets,
@@ -61,62 +64,63 @@ export default function UploadOptions({
     batchName,
     onBatchNameChange,
     checksumsAvailable,
-    hasUrls,
-    providers,
     disabled,
 }: Props) {
     const set = (changes: Partial<UploadOptionValues>) =>
         onChange({ ...values, ...changes });
 
     return (
-        <EditorPanel
-            title="Inspector · Import settings"
-            icon={<SlidersHorizontal className="size-3.5" aria-hidden />}
-        >
-            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-3">
-                {children}
-                {batchName !== null && (
-                    <div className="grid gap-2">
-                        <Label htmlFor="batch-name">Batch name</Label>
-                        <Input
-                            id="batch-name"
-                            value={batchName}
-                            maxLength={120}
-                            disabled={disabled}
-                            placeholder="Defaults to the upload date"
-                            onChange={(event) =>
-                                onBatchNameChange(event.target.value)
-                            }
-                        />
-                        <p className="text-xs text-muted-foreground">
-                            Every clip becomes its own record, filed and
-                            processed with the settings below.
-                        </p>
-                    </div>
-                )}
-                {title !== null && (
-                    <div className="grid gap-2">
-                        <Label htmlFor="title">
-                            {batchName !== null
-                                ? 'Working title of the chosen clip'
-                                : 'Working title'}
-                        </Label>
-                        <Input
-                            id="title"
-                            value={title}
-                            maxLength={250}
-                            disabled={disabled}
-                            placeholder="Defaults to the file name or the site's title"
-                            onChange={(event) =>
-                                onTitleChange(event.target.value)
-                            }
-                        />
-                    </div>
+        <div className="grid gap-7 p-6 sm:p-8">
+            <h2 className="font-display text-3xl leading-none font-black uppercase">
+                Settings
+            </h2>
+
+            <div className="grid divide-y divide-pine-950/10">
+                <section className={SECTION}>{children}</section>
+
+                {(batchName !== null || title !== null) && (
+                    <section className={SECTION}>
+                        {batchName !== null && (
+                            <div className="grid gap-2">
+                                <Label htmlFor="batch-name">Batch name</Label>
+                                <Input
+                                    id="batch-name"
+                                    value={batchName}
+                                    maxLength={120}
+                                    disabled={disabled}
+                                    placeholder="Defaults to the upload date"
+                                    onChange={(event) =>
+                                        onBatchNameChange(event.target.value)
+                                    }
+                                />
+                            </div>
+                        )}
+                        {title !== null && (
+                            <div className="grid gap-2">
+                                <Label htmlFor="title">
+                                    {batchName !== null
+                                        ? 'Title of the chosen clip'
+                                        : 'Working title'}
+                                </Label>
+                                <Input
+                                    id="title"
+                                    value={title}
+                                    maxLength={250}
+                                    disabled={disabled}
+                                    placeholder="Defaults to the file name"
+                                    onChange={(event) =>
+                                        onTitleChange(event.target.value)
+                                    }
+                                />
+                            </div>
+                        )}
+                    </section>
                 )}
 
-                <div className="grid gap-2">
+                <section className={SECTION}>
+                    <h3 className={SECTION_TITLE}>Metadata</h3>
                     <div className="grid gap-2">
-                        <Label htmlFor="preset">Metadata for</Label>
+                        <Label htmlFor="preset">Written for</Label>
                         <Select
                             value={values.preset}
                             disabled={disabled}
@@ -124,7 +128,7 @@ export default function UploadOptions({
                                 set({ preset: preset as PresetName })
                             }
                         >
-                            <SelectTrigger id="preset">
+                            <SelectTrigger id="preset" className="w-full">
                                 <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -141,92 +145,93 @@ export default function UploadOptions({
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="custom-prompt">
-                            Instructions for the AI (optional)
+                            Instructions for the AI{' '}
+                            <span className="font-normal text-pine-500">
+                                (optional)
+                            </span>
                         </Label>
                         <Textarea
                             id="custom-prompt"
                             value={values.customPrompt}
                             maxLength={2000}
                             disabled={disabled}
-                            rows={2}
-                            placeholder="e.g. Mention the regional office. Write in Filipino."
+                            rows={3}
+                            placeholder="e.g. Write in Filipino."
                             onChange={(event) =>
                                 set({ customPrompt: event.target.value })
                             }
                         />
                     </div>
-                </div>
+                </section>
 
-                <SpeakerOption
-                    idPrefix="upload"
-                    checked={values.diarization}
-                    onChange={(diarization) => set({ diarization })}
-                    disabled={disabled}
-                />
-
-                <VisualAnalysisOptions
-                    idPrefix="upload"
-                    values={values}
-                    onChange={(visual) => set(visual)}
-                    disabled={disabled}
-                />
+                <section className={SECTION}>
+                    <h3 className={SECTION_TITLE}>Analysis</h3>
+                    <SpeakerOption
+                        idPrefix="upload"
+                        checked={values.diarization}
+                        onChange={(diarization) => set({ diarization })}
+                        disabled={disabled}
+                        hint={false}
+                    />
+                    <VisualAnalysisOptions
+                        idPrefix="upload"
+                        values={values}
+                        onChange={(visual) => set(visual)}
+                        disabled={disabled}
+                        hint={false}
+                    />
+                </section>
 
                 {checksumsAvailable && (
-                    <Collapsible>
-                        <CollapsibleTrigger className="group flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:underline focus-visible:outline-none">
-                            <ChevronDown
-                                className="size-4 transition-transform group-data-[state=open]:rotate-180"
-                                aria-hidden
-                            />
-                            Expected checksums from a source manifest
-                        </CollapsibleTrigger>
-                        <CollapsibleContent className="mt-3 grid gap-4">
-                            <p className="text-sm text-muted-foreground">
-                                If the file came with checksums, paste them: a
-                                mismatch after upload flags the record.
-                            </p>
-                            <div className="grid gap-2">
-                                <Label htmlFor="expected-sha256">SHA-256</Label>
-                                <Input
-                                    id="expected-sha256"
-                                    value={values.expectedSha256}
-                                    disabled={disabled}
-                                    spellCheck={false}
-                                    className="font-mono text-xs"
-                                    onChange={(event) =>
-                                        set({
-                                            expectedSha256:
-                                                event.target.value.trim(),
-                                        })
-                                    }
+                    <section className={SECTION}>
+                        <Collapsible>
+                            <CollapsibleTrigger className="group flex items-center gap-1 text-sm font-medium text-pine-600 hover:text-pine-950 focus-visible:underline focus-visible:outline-none">
+                                <ChevronDown
+                                    className="size-4 transition-transform group-data-[state=open]:rotate-180"
+                                    aria-hidden
                                 />
-                            </div>
-                            <div className="grid gap-2">
-                                <Label htmlFor="expected-md5">MD5</Label>
-                                <Input
-                                    id="expected-md5"
-                                    value={values.expectedMd5}
-                                    disabled={disabled}
-                                    spellCheck={false}
-                                    className="font-mono text-xs"
-                                    onChange={(event) =>
-                                        set({
-                                            expectedMd5:
-                                                event.target.value.trim(),
-                                        })
-                                    }
-                                />
-                            </div>
-                        </CollapsibleContent>
-                    </Collapsible>
+                                Checksums from a manifest
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="mt-4 grid gap-4">
+                                <div className="grid gap-2">
+                                    <Label htmlFor="expected-sha256">
+                                        SHA-256
+                                    </Label>
+                                    <Input
+                                        id="expected-sha256"
+                                        value={values.expectedSha256}
+                                        disabled={disabled}
+                                        spellCheck={false}
+                                        className="font-mono text-xs"
+                                        onChange={(event) =>
+                                            set({
+                                                expectedSha256:
+                                                    event.target.value.trim(),
+                                            })
+                                        }
+                                    />
+                                </div>
+                                <div className="grid gap-2">
+                                    <Label htmlFor="expected-md5">MD5</Label>
+                                    <Input
+                                        id="expected-md5"
+                                        value={values.expectedMd5}
+                                        disabled={disabled}
+                                        spellCheck={false}
+                                        className="font-mono text-xs"
+                                        onChange={(event) =>
+                                            set({
+                                                expectedMd5:
+                                                    event.target.value.trim(),
+                                            })
+                                        }
+                                    />
+                                </div>
+                            </CollapsibleContent>
+                        </Collapsible>
+                    </section>
                 )}
-                <PrivacyNotice
-                    providers={providers}
-                    hasUrls={hasUrls}
-                    diarization={values.diarization}
-                    visualAnalysis={values.visualAnalysis}
-                />
             </div>
-        </EditorPanel>
+        </div>
     );
 }

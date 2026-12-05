@@ -91,7 +91,7 @@ export default function MetadataPanel({
                 )
             }
         >
-            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-6">
                 {generating && (
                     <p
                         className="flex items-center gap-2 rounded-lg bg-brand-muted/60 p-3 text-sm"
@@ -171,7 +171,7 @@ export default function MetadataPanel({
                                             'text-xs tabular-nums',
                                             descriptionLength >
                                                 preset.description_max
-                                                ? 'text-red-600 dark:text-red-400'
+                                                ? 'text-red-300 dark:text-red-400'
                                                 : 'text-muted-foreground',
                                         )}
                                     >

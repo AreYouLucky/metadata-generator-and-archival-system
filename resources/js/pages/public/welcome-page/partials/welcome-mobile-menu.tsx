@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { dashboard, login, register } from '@/routes';
-import { home as catalogue } from '@/routes/catalogue';
 import { useWelcomeReelStore } from '@/stores/welcome-reel-store';
 import { FRAME_COUNT, WELCOME_SECTIONS, frameLabel } from './welcome-sections';
 
@@ -64,7 +63,7 @@ export default function WelcomeMobileMenu({ canRegister }: Props) {
                     variant="ghost"
                     size="icon"
                     aria-label="Open menu"
-                    className="text-foreground/80 hover:bg-foreground/5 hover:text-foreground lg:hidden"
+                    className="text-white/80 hover:bg-white/10 hover:text-white lg:hidden"
                 >
                     <Menu className="size-5" />
                 </Button>
@@ -72,14 +71,14 @@ export default function WelcomeMobileMenu({ canRegister }: Props) {
 
             <SheetContent
                 onCloseAutoFocus={scrollToPendingSection}
-                className="w-[min(20rem,85vw)] gap-0 border-l-white/10 bg-foreground text-white"
+                className="w-[min(20rem,85vw)] gap-0 border-l-white/10 bg-pine-950 text-white"
             >
                 <div className="border-b border-white/10 px-6 pt-6 pb-5">
-                    <SheetTitle className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
+                    <SheetTitle className="font-display text-2xl font-extrabold text-butter-200">
                         Sections
                     </SheetTitle>
-                    <SheetDescription className="mt-1 font-mono text-[11px] tracking-[0.2em] text-white/35">
-                        {FRAME_COUNT} FRAMES
+                    <SheetDescription className="mt-0.5 text-sm text-white/50">
+                        {FRAME_COUNT} frames on the reel
                     </SheetDescription>
                 </div>
 
@@ -102,16 +101,16 @@ export default function WelcomeMobileMenu({ canRegister }: Props) {
                                         className={cn(
                                             'flex items-center gap-4 rounded-lg px-3 py-3 text-base transition-colors',
                                             isActive
-                                                ? 'bg-white/10 text-white'
+                                                ? 'bg-white text-pine-950'
                                                 : 'text-white/70 hover:bg-white/5 hover:text-white',
                                         )}
                                     >
                                         <span
                                             className={cn(
-                                                'font-mono text-xs tabular-nums',
+                                                'font-display text-base font-extrabold tabular-nums',
                                                 isActive
-                                                    ? 'text-tertiary'
-                                                    : 'text-white/35',
+                                                    ? 'text-pine-700'
+                                                    : 'text-butter-200/50',
                                             )}
                                         >
                                             {frameLabel(frame)}
@@ -125,17 +124,10 @@ export default function WelcomeMobileMenu({ canRegister }: Props) {
                 </nav>
 
                 <div className="grid gap-2 border-t border-white/10 p-4">
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="justify-start text-white/80 hover:bg-white/10 hover:text-white"
-                    >
-                        <Link href={catalogue()}>Catalogue</Link>
-                    </Button>
                     {auth.user ? (
                         <Button
                             asChild
-                            className="bg-tertiary text-tertiary-foreground shadow-none hover:bg-tertiary/90"
+                            className="rounded-full bg-white font-semibold text-pine-950 shadow-none hover:bg-pine-50"
                         >
                             <Link href={dashboard()}>Dashboard</Link>
                         </Button>
@@ -144,14 +136,14 @@ export default function WelcomeMobileMenu({ canRegister }: Props) {
                             <Button
                                 asChild
                                 variant="outline"
-                                className="border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                                className="rounded-full border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
                             >
                                 <Link href={login()}>Log in</Link>
                             </Button>
                             {canRegister && (
                                 <Button
                                     asChild
-                                    className="bg-tertiary text-tertiary-foreground shadow-none hover:bg-tertiary/90"
+                                    className="rounded-full bg-white font-semibold text-pine-950 shadow-none hover:bg-pine-50"
                                 >
                                     <Link href={register()}>
                                         Create account
