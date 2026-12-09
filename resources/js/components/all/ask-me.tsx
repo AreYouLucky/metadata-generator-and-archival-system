@@ -42,7 +42,7 @@ export default function AskMe() {
                         }
                     }}
                     className={cn(
-                        'pointer-events-auto w-[min(27rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-sky-900/15',
+                        'theme-butter pointer-events-auto w-[min(27rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl shadow-pine-950/25 [--color-card:var(--color-paper)]',
                         user ? 'h-[min(42rem,calc(100dvh-7rem))]' : 'h-auto',
                     )}
                 >

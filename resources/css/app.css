@@ -56,6 +56,9 @@
     --color-butter-300: #e6d8a2;
     --color-butter-400: #d8c680;
 
+    /* Pale white: a softer surface than pure white (the Ask me window). */
+    --color-paper: #f6f5ef;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);

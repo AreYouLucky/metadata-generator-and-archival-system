@@ -1,29 +1,29 @@
-import { Link, router } from '@inertiajs/react';
-import { CalendarDays, ListPlus, Upload } from 'lucide-react';
+import { router } from '@inertiajs/react';
+import { ListPlus } from 'lucide-react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import ProjectFormDialog from '@/components/encoder/project-form-dialog';
 import { useCreateSeries } from '@/hooks/use-projects';
-import { formatDateRange, formatNumber, formatPlace } from '@/lib/utilities';
-import { create as newRecord } from '@/routes/records';
+import { formatNumber } from '@/lib/utilities';
 import type { ProjectDetail, ProjectSeriesItem } from '@/types/projects';
+import SeriesAccordionItem from './series-accordion-item';
 
 type Props = {
     project: ProjectDetail;
     series: ProjectSeriesItem[];
 };
 
-const CARD_BUTTON =
-    'inline-flex items-center gap-2 rounded-full border border-pine-950/20 font-semibold text-pine-900 transition hover:border-pine-900 hover:bg-pine-900 hover:text-white focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
-
 const OUTLINE_BUTTON =
     'inline-flex items-center gap-2 rounded-full border border-white/25 font-semibold text-white transition hover:border-white hover:bg-white hover:text-pine-950 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none';
 
 /**
- * The project's series (days, sessions or episode runs) as cards, each with
- * its dates, place, video count and an upload shortcut, plus "New series".
+ * The project's series (days, sessions or episode runs) as an accordion:
+ * each row shows its dates, place and video count, and opening it (one at a
+ * time) lists the videos filed under it. Plus "New series".
  */
 export default function ProjectSeriesSection({ project, series }: Props) {
     const createSeries = useCreateSeries(project.id);
+    const [openId, setOpenId] = useState<string | null>(null);
 
     return (
         <section aria-labelledby="series-heading" className="grid gap-6">
@@ -68,54 +68,18 @@ export default function ProjectSeriesSection({ project, series }: Props) {
                     episodes.
                 </p>
             ) : (
-                <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                    {series.map((item) => {
-                        const place = formatPlace(item.location, item.place);
-
-                        return (
-                            <li
-                                key={item.id}
-                                className="theme-butter grid content-between gap-5 rounded-2xl border border-pine-950/10 bg-white p-5 text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]"
-                            >
-                                <div className="grid gap-2">
-                                    <div className="flex items-start justify-between gap-3">
-                                        <p className="text-lg leading-snug font-semibold">
-                                            {item.title}
-                                        </p>
-                                        <span className="shrink-0 rounded-full bg-butter-200 px-2.5 py-0.5 text-xs font-medium text-pine-900 tabular-nums">
-                                            {formatNumber(item.records_count)}{' '}
-                                            {item.records_count === 1
-                                                ? 'video'
-                                                : 'videos'}
-                                        </span>
-                                    </div>
-                                    <p className="flex items-start gap-2 text-sm text-pine-700">
-                                        <CalendarDays
-                                            className="mt-0.5 size-4 shrink-0 text-pine-500"
-                                            aria-hidden
-                                        />
-                                        {formatDateRange(
-                                            item.date,
-                                            item.end_date,
-                                        )}
-                                        {place && ` · ${place}`}
-                                    </p>
-                                </div>
-                                <Link
-                                    href={newRecord({
-                                        query: {
-                                            project: project.id,
-                                            series: item.id,
-                                        },
-                                    })}
-                                    className={`${CARD_BUTTON} h-9 w-fit px-4 text-xs`}
-                                >
-                                    <Upload className="size-3.5" aria-hidden />
-                                    Upload to this series
-                                </Link>
-                            </li>
-                        );
-                    })}
+                <ul className="theme-butter divide-y divide-pine-950/10 overflow-hidden rounded-2xl border border-pine-950/10 bg-white text-pine-950 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.7)]">
+                    {series.map((item) => (
+                        <SeriesAccordionItem
+                            key={item.id}
+                            projectId={project.id}
+                            series={item}
+                            open={openId === item.id}
+                            onOpenChange={(open) =>
+                                setOpenId(open ? item.id : null)
+                            }
+                        />
+                    ))}
                 </ul>
             )}
         </section>

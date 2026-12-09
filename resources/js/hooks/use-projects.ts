@@ -1,17 +1,21 @@
 import {
     keepPreviousData,
+    useInfiniteQuery,
     useMutation,
     useQuery,
     useQueryClient,
 } from '@tanstack/react-query';
 import { http } from '@/lib/utilities';
 import { destroy, options, store, update } from '@/routes/projects';
+import { records as seriesRecords } from '@/routes/project-series';
 import { store as storeSeries } from '@/routes/projects/series';
+import type { Paginated } from '@/types/pagination';
 import type {
     ProjectDetail,
     ProjectFormValues,
     ProjectOption,
     SeriesOption,
+    SeriesRecordItem,
 } from '@/types/projects';
 
 const OPTIONS_KEY = ['projects', 'options'] as const;
@@ -65,6 +69,34 @@ export function useProjectOptions(search: string) {
             ).data.data,
         staleTime: 60_000,
         placeholderData: keepPreviousData,
+    });
+}
+
+export const seriesRecordsKey = (seriesId: string) =>
+    ['projects', 'series', seriesId, 'records'] as const;
+
+/**
+ * The videos filed under one series, newest first, ten at a time ("Show
+ * more" loads the next page). Loads only while `enabled` (the series is open).
+ */
+export function useSeriesRecords(seriesId: string, enabled: boolean) {
+    return useInfiniteQuery({
+        queryKey: seriesRecordsKey(seriesId),
+        queryFn: async ({ pageParam }) =>
+            (
+                await http.get<Paginated<SeriesRecordItem>>(
+                    seriesRecords.url(seriesId, {
+                        query: pageParam > 1 ? { page: pageParam } : {},
+                    }),
+                )
+            ).data,
+        initialPageParam: 1,
+        getNextPageParam: (page) =>
+            page.current_page < page.last_page
+                ? page.current_page + 1
+                : undefined,
+        enabled,
+        staleTime: 60_000,
     });
 }
 

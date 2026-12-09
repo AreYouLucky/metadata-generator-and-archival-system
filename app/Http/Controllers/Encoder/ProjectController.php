@@ -157,7 +157,11 @@ class ProjectController extends Controller
             'series' => $project->series()
                 ->select(['id', 'project_id', 'title', 'date', 'end_date', 'description', 'location', 'region_id', 'prov_id', 'city_id', 'brgy_id', 'agency_id'])
                 ->withPlace()
-                ->withCount('records')
+                // Counts what the accordion will list: an encoder's own records only.
+                ->withCount(['records' => fn (Builder $query) => $query->when(
+                    ! $user->isAdmin(),
+                    fn (Builder $query) => $query->where('created_by', $user->id),
+                )])
                 ->orderBy('date')
                 ->orderBy('title')
                 ->get()

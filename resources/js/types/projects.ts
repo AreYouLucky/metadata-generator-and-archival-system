@@ -64,6 +64,9 @@ export type ProjectRecordItem = {
     created_at: string | null;
 };
 
+/** A video inside one series (the project page's accordion). */
+export type SeriesRecordItem = Omit<ProjectRecordItem, 'series'>;
+
 /** Fields of the project and series forms (the thumbnail is projects only). */
 export type ProjectFormValues = LocationValue & {
     title: string;

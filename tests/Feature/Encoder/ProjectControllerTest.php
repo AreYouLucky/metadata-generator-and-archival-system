@@ -292,6 +292,59 @@ class ProjectControllerTest extends TestCase
                 ->where('records.data.1.thumbnail', null));
     }
 
+    public function test_an_open_series_lists_only_the_encoders_own_videos_newest_first_and_counts_the_same(): void
+    {
+        $encoder = User::factory()->encoder()->create();
+        $project = Project::factory()->create();
+        $series = ProjectSeries::factory()->for($project)->create();
+        $older = Record::factory()->for($encoder, 'creator')->for($project)->for($series)->create(['created_at' => now()->subDay()]);
+        $newer = Record::factory()->for($encoder, 'creator')->for($project)->for($series)->create(['created_at' => now()]);
+        Record::factory()->for($project)->for($series)->create();
+        Record::factory()->for($encoder, 'creator')->for($project)->create();
+
+        $this->actingAs($encoder)
+            ->getJson(route('project-series.records', $series))
+            ->assertOk()
+            ->assertJsonPath('total', 2)
+            ->assertJsonPath('data.0.id', $newer->id)
+            ->assertJsonPath('data.1.id', $older->id);
+
+        $this->actingAs($encoder)
+            ->get(route('projects.show', $project))
+            ->assertInertia(fn (Assert $page) => $page->where('series.0.records_count', 2));
+    }
+
+    public function test_an_admin_sees_every_video_in_a_series(): void
+    {
+        $series = ProjectSeries::factory()->create();
+        Record::factory()->count(2)->for($series->project)->for($series)->create();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->getJson(route('project-series.records', $series))
+            ->assertOk()
+            ->assertJsonPath('total', 2);
+    }
+
+    public function test_series_videos_are_refused_to_viewers_for_deleted_projects_and_for_a_bad_page(): void
+    {
+        $encoder = User::factory()->encoder()->create();
+        $series = ProjectSeries::factory()->create();
+
+        $this->actingAs(User::factory()->create())
+            ->getJson(route('project-series.records', $series))
+            ->assertForbidden();
+
+        $this->actingAs($encoder)
+            ->getJson(route('project-series.records', ['series' => $series, 'page' => 0]))
+            ->assertJsonValidationErrors(['page' => 'The page field must be at least 1.']);
+
+        $series->project->delete();
+
+        $this->actingAs($encoder)
+            ->getJson(route('project-series.records', $series))
+            ->assertForbidden();
+    }
+
     public function test_the_project_list_is_searchable_and_counts_series(): void
     {
         $fair = Project::factory()->create(['title' => 'Science Fair']);

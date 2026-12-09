@@ -174,6 +174,7 @@ Route::middleware(['auth', 'verified', 'role:encoder,admin', 'catalogue.refresh'
     Route::patch('projects/{project}', [ProjectController::class, 'update'])->middleware('throttle:30,1')->name('projects.update');
     Route::delete('projects/{project}', [ProjectController::class, 'destroy'])->middleware('throttle:30,1')->name('projects.destroy');
     Route::get('projects/{project}/thumbnail', [ProjectController::class, 'thumbnail'])->name('projects.thumbnail');
+    Route::get('project-series/{series}/records', [ProjectSeriesController::class, 'records'])->name('project-series.records');
     Route::patch('project-series/{series}', [ProjectSeriesController::class, 'update'])->middleware('throttle:30,1')->name('project-series.update');
     Route::post('projects/{project}/series', [ProjectSeriesController::class, 'store'])->middleware('throttle:30,1')->name('projects.series.store');
 });
