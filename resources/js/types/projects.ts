@@ -59,13 +59,16 @@ export type ProjectRecordItem = {
     /** The chosen or default thumbnail, served behind the record policy. */
     thumbnail: string | null;
     series: string | null;
+    series_id: string | null;
     processing_status: ProcessingStatus;
     review_status: ReviewStatus;
     created_at: string | null;
+    /** False for another encoder's processed video: it can be picked for a document but not opened. */
+    can_open: boolean;
 };
 
 /** A video inside one series (the project page's accordion). */
-export type SeriesRecordItem = Omit<ProjectRecordItem, 'series'>;
+export type SeriesRecordItem = Omit<ProjectRecordItem, 'series' | 'series_id'>;
 
 /** Fields of the project and series forms (the thumbnail is projects only). */
 export type ProjectFormValues = LocationValue & {

@@ -3,6 +3,7 @@ import { Upload } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 import { useSeriesRecords } from '@/hooks/use-projects';
 import { create as newRecord } from '@/routes/records';
+import type { VideoPicker } from '@/types/documents';
 import ProjectVideoRow from './project-video-row';
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
     seriesId: string;
     /** Only an open series loads its videos. */
     open: boolean;
+    picker: VideoPicker;
 };
 
 const CARD_BUTTON =
@@ -19,9 +21,17 @@ const CARD_BUTTON =
  * The videos inside one open series, ten at a time, with "Show more" and an
  * upload shortcut filed under this series.
  */
-export default function SeriesVideoList({ projectId, seriesId, open }: Props) {
+export default function SeriesVideoList({
+    projectId,
+    seriesId,
+    open,
+    picker,
+}: Props) {
     const query = useSeriesRecords(seriesId, open);
     const records = query.data?.pages.flatMap((page) => page.data) ?? [];
+    const { selection } = picker;
+    const locked =
+        selection.wholeProject || selection.seriesIds.includes(seriesId);
 
     return (
         <div className="border-t border-pine-950/10 bg-pine-50/40">
@@ -48,7 +58,18 @@ export default function SeriesVideoList({ projectId, seriesId, open }: Props) {
             ) : (
                 <ul className="divide-y divide-pine-950/10">
                     {records.map((record) => (
-                        <ProjectVideoRow key={record.id} record={record} />
+                        <ProjectVideoRow
+                            key={record.id}
+                            record={record}
+                            checked={
+                                locked ||
+                                selection.recordIds.includes(record.id)
+                            }
+                            locked={locked}
+                            onCheckedChange={(checked) =>
+                                picker.setRecord(record.id, checked)
+                            }
+                        />
                     ))}
                 </ul>
             )}

@@ -55,6 +55,13 @@ class Settings(BaseSettings):
     llm_block_seconds: float = 30.0
     llm_cache_ttl_seconds: int = 60 * 60 * 24 * 30
 
+    # Articles and minutes, written in one call from what the archive already has (no
+    # re-reading of the video). A little more reasoning than metadata: this is prose
+    # people publish. Transcripts are included while the whole brief stays under
+    # LLM_MAX_TRANSCRIPT_TOKENS; past that, a video is described by its metadata only.
+    llm_document_reasoning_effort: ReasoningEffort = "medium"
+    llm_document_max_output_tokens: int = 16000
+
     # Translation (Phase 2). The main model by default: Filipino and regional languages are
     # where a small model's subtitles read badly. Each batch is a few thousand tokens.
     llm_translation_model: str = "gpt-6.2-sol"

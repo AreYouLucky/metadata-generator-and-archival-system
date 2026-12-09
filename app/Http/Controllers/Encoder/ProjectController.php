@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Encoder;
 
+use App\Enums\ProcessingStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Encoder\IndexProjectsRequest;
 use App\Http\Requests\Encoder\StoreProjectRequest;
@@ -10,8 +11,10 @@ use App\Models\Project;
 use App\Models\ProjectSeries;
 use App\Models\Record;
 use App\Models\User;
+use App\Services\Documents\DocumentSources;
 use App\Services\Projects\ProjectThumbnailStore;
 use App\Services\Records\RecordThumbnails;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -126,8 +129,9 @@ class ProjectController extends Controller
     }
 
     /**
-     * A project, its series, and the records filed under it (an encoder sees
-     * only their own records, as everywhere else).
+     * A project, its series, and the records filed under it: an encoder sees
+     * their own records plus everyone's processed ones (which they can pick
+     * for an article or minutes, but not open); admins see all.
      */
     public function show(Request $request, Project $project, RecordThumbnails $thumbnails): Response
     {
@@ -137,8 +141,8 @@ class ProjectController extends Controller
         $user = $request->user();
 
         $records = $project->records()
-            ->select(['id', 'title', 'project_series_id', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
-            ->when(! $user->isAdmin(), fn (Builder $query) => $query->where('created_by', $user->id))
+            ->select(['id', 'created_by', 'title', 'project_series_id', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
+            ->visibleOnProjectPageTo($user)
             ->with('projectSeries:id,title')
             ->latest()
             ->paginate(self::PER_PAGE)
@@ -147,9 +151,11 @@ class ProjectController extends Controller
                 'title' => $record->title,
                 'thumbnail' => $thumbnails->present($record)['url'] ?? null,
                 'series' => $record->projectSeries?->title,
+                'series_id' => $record->project_series_id,
                 'processing_status' => $record->processing_status->value,
                 'review_status' => $record->review_status->value,
                 'created_at' => $record->created_at?->toIso8601String(),
+                'can_open' => $user->isAdmin() || $record->created_by === $user->id,
             ]);
 
         return Inertia::render('encoder/projects/show-page/show', [
@@ -157,11 +163,8 @@ class ProjectController extends Controller
             'series' => $project->series()
                 ->select(['id', 'project_id', 'title', 'date', 'end_date', 'description', 'location', 'region_id', 'prov_id', 'city_id', 'brgy_id', 'agency_id'])
                 ->withPlace()
-                // Counts what the accordion will list: an encoder's own records only.
-                ->withCount(['records' => fn (Builder $query) => $query->when(
-                    ! $user->isAdmin(),
-                    fn (Builder $query) => $query->where('created_by', $user->id),
-                )])
+                // Counts what the accordion will list.
+                ->withCount(['records' => self::visibleTo($user)])
                 ->orderBy('date')
                 ->orderBy('title')
                 ->get()
@@ -182,9 +185,21 @@ class ProjectController extends Controller
                 ])
                 ->all(),
             'records' => $records,
+            'processedCount' => $project->records()->where('processing_status', ProcessingStatus::Ready)->count(),
+            'maxDocumentVideos' => DocumentSources::MAX_VIDEOS,
             'canEdit' => $user->can('update', $project),
             'canDelete' => $user->can('delete', $project),
         ]);
+    }
+
+    /**
+     * Narrows a series' record count to what the accordion lists.
+     *
+     * @return Closure(Builder<Record>): void
+     */
+    private static function visibleTo(User $user): Closure
+    {
+        return fn (Builder $query) => Record::limitToProjectPageOf($query, $user);
     }
 
     private function withNames(Project $project): Project

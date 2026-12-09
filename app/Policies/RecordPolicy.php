@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\ProcessingStatus;
 use App\Enums\ReviewStatus;
 use App\Enums\UserRole;
 use App\Models\Record;
@@ -27,6 +28,17 @@ class RecordPolicy
         }
 
         return $user->isAdmin() || ($user->role === UserRole::Encoder && $record->created_by === $user->id);
+    }
+
+    /**
+     * Pick a video for an article or minutes, and see its thumbnail on the
+     * project page: any active encoder, for any video whose processing has
+     * finished (owner's decision), besides the records they may view.
+     */
+    public function preview(User $user, Record $record): bool
+    {
+        return $this->view($user, $record)
+            || ($user->is_active && $user->hasRole(UserRole::Encoder) && $record->processing_status === ProcessingStatus::Ready);
     }
 
     public function create(User $user): bool

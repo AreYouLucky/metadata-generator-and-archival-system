@@ -1,0 +1,8 @@
+{% if action == 'improve' %}Improve this passage: fix grammar, spelling and punctuation, make sentences clearer and smoother, and keep its meaning, tone and roughly its length.
+{% elif action == 'rewrite' %}Rewrite this passage in fresh wording with the same meaning, tone and roughly the same length.
+{% elif action == 'shorten' %}Make this passage shorter (about half the length) while keeping every essential fact. Paragraphs may be merged.
+{% else %}Rewrite this passage in a {{ tone }} tone{% if tone == 'formal' %} (official, precise, no contractions){% elif tone == 'neutral' %} (plain, objective news style){% elif tone == 'friendly' %} (warm and approachable, still respectful){% elif tone == 'persuasive' %} (convincing and purposeful, without exaggeration or invented claims){% endif %}, with the same facts and roughly the same length.
+{% endif %}
+
+Passage:
+{{ text }}

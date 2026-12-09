@@ -11,7 +11,6 @@ use App\Models\ProjectSeries;
 use App\Models\Record;
 use App\Models\User;
 use App\Services\Records\RecordThumbnails;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 
 class ProjectSeriesController extends Controller
@@ -43,8 +42,8 @@ class ProjectSeriesController extends Controller
         $user = $request->user();
 
         $records = $series->records()
-            ->select(['id', 'title', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
-            ->when(! $user->isAdmin(), fn (Builder $query) => $query->where('created_by', $user->id))
+            ->select(['id', 'created_by', 'title', 'processing_status', 'review_status', 'thumbnail_path', 'created_at'])
+            ->visibleOnProjectPageTo($user)
             ->latest()
             ->paginate(self::RECORDS_PER_PAGE)
             ->through(fn (Record $record): array => [
@@ -54,6 +53,7 @@ class ProjectSeriesController extends Controller
                 'processing_status' => $record->processing_status->value,
                 'review_status' => $record->review_status->value,
                 'created_at' => $record->created_at?->toIso8601String(),
+                'can_open' => $user->isAdmin() || $record->created_by === $user->id,
             ]);
 
         return response()->json($records);

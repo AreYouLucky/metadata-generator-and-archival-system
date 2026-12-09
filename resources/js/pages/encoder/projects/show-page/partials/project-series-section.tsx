@@ -5,12 +5,14 @@ import { toast } from 'sonner';
 import ProjectFormDialog from '@/components/encoder/project-form-dialog';
 import { useCreateSeries } from '@/hooks/use-projects';
 import { formatNumber } from '@/lib/utilities';
+import type { VideoPicker } from '@/types/documents';
 import type { ProjectDetail, ProjectSeriesItem } from '@/types/projects';
 import SeriesAccordionItem from './series-accordion-item';
 
 type Props = {
     project: ProjectDetail;
     series: ProjectSeriesItem[];
+    picker: VideoPicker;
 };
 
 const OUTLINE_BUTTON =
@@ -21,7 +23,11 @@ const OUTLINE_BUTTON =
  * each row shows its dates, place and video count, and opening it (one at a
  * time) lists the videos filed under it. Plus "New series".
  */
-export default function ProjectSeriesSection({ project, series }: Props) {
+export default function ProjectSeriesSection({
+    project,
+    series,
+    picker,
+}: Props) {
     const createSeries = useCreateSeries(project.id);
     const [openId, setOpenId] = useState<string | null>(null);
 
@@ -78,6 +84,7 @@ export default function ProjectSeriesSection({ project, series }: Props) {
                             onOpenChange={(open) =>
                                 setOpenId(open ? item.id : null)
                             }
+                            picker={picker}
                         />
                     ))}
                 </ul>

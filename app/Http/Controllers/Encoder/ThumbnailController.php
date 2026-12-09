@@ -57,7 +57,8 @@ class ThumbnailController extends Controller
      */
     public function show(Record $record): BinaryFileResponse
     {
-        Gate::authorize('view', $record);
+        // Other encoders' processed videos show on the project page too.
+        Gate::authorize('preview', $record);
 
         $disk = Storage::disk('media');
         abort_unless($record->thumbnail_path !== null && $disk->exists($record->thumbnail_path), 404);

@@ -155,6 +155,38 @@ class AiServiceClient
     }
 
     /**
+     * An article or minutes written from processed videos' transcripts and
+     * metadata, in one call (GenerateDocumentJob).
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{model?: string, title?: string, blocks?: list<array<string, mixed>>, usage?: list<array{kind: string, quantity: float, estimated_cost?: float|null}>}
+     *
+     * @throws ConnectionException
+     * @throws RequestException
+     */
+    public function generateDocument(array $payload): array
+    {
+        /** @var array{model?: string, title?: string, blocks?: list<array<string, mixed>>, usage?: list<array{kind: string, quantity: float, estimated_cost?: float|null}>} */
+        return $this->send('POST', '/generate/document', $payload, timeoutSeconds: 300)->throw()->json();
+    }
+
+    /**
+     * A highlighted passage of a document improved, rewritten, shortened or
+     * given another tone (RewritePassageJob).
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{model?: string, text?: string, usage?: list<array{kind: string, quantity: float, estimated_cost?: float|null}>}
+     *
+     * @throws ConnectionException
+     * @throws RequestException
+     */
+    public function rewritePassage(array $payload): array
+    {
+        /** @var array{model?: string, text?: string, usage?: list<array{kind: string, quantity: float, estimated_cost?: float|null}>} */
+        return $this->send('POST', '/generate/rewrite', $payload, timeoutSeconds: 90)->throw()->json();
+    }
+
+    /**
      * One step of the chat tool loop (Phase 7): the model asks for tool calls
      * or answers. The AI service never reads the database; the tools run here.
      *

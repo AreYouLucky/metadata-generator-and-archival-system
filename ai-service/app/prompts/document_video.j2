@@ -1,0 +1,36 @@
+Video {{ number }} of {{ total }}: {{ video.title }}
+{% if video.date %}Date: {{ video.date }}
+{% endif -%}
+{% if video.series %}Session (series): {{ video.series }}
+{% endif -%}
+{% if video.location %}Place: {{ video.location }}
+{% endif -%}
+{% if video.speakers %}Named speakers: {{ video.speakers | join('; ') }}
+{% endif -%}
+{% if video.summary %}
+Summary:
+{{ video.summary }}
+{% endif -%}
+{% if chapters %}
+Chapters:
+{{ chapters | join('\n') }}
+{% endif -%}
+{% if quotes %}
+Quotes:
+{{ quotes | join('\n') }}
+{% endif -%}
+{% if video.keywords %}
+Keywords: {{ video.keywords | join('; ') }}
+{% endif -%}
+{% if video.subjects %}Subjects: {{ video.subjects | join('; ') }}
+{% endif -%}
+{% if frames %}
+Photos (key frames you may use):
+{{ frames | join('\n') }}
+{% endif -%}
+{% if transcript %}
+Transcript:
+{{ transcript | join('\n') }}
+{% elif video.transcript %}
+(Transcript left out to keep the request short: write about this video from its summary, chapters and quotes.)
+{% endif %}

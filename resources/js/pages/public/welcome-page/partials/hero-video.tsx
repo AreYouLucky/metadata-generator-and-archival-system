@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**
  * Looping, muted sample clip (Pexels free licence) at `public/videos/`.
@@ -46,28 +46,35 @@ function formatTimecode(totalSeconds: number): string {
 /**
  * The hero player: the looping clip with its own captions, timecode and
  * progress, all driven by the video's current time.
+ *
+ * The clip only starts downloading once the page has finished loading, so its
+ * couple of megabytes never compete with the scripts, styles and fonts on the
+ * first visit; the poster (the same frame) shows until then. Under reduced
+ * motion it stays on the poster and the clip is never fetched.
  */
 export default function HeroVideo() {
-    const videoRef = useRef<HTMLVideoElement>(null);
     const [hasFailed, setHasFailed] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [currentTime, setCurrentTime] = useState(0);
     const [duration, setDuration] = useState(0);
+    const [shouldLoad, setShouldLoad] = useState(false);
 
     useEffect(() => {
-        const video = videoRef.current;
-
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            video?.pause();
+            return;
         }
 
-        // The server-rendered video can start (or fail) before React
-        // attaches its listeners, so read the state it is already in.
-        if (video?.error) {
-            setHasFailed(true);
-        } else if (video && !video.paused) {
-            setIsPlaying(true);
+        if (document.readyState === 'complete') {
+            setShouldLoad(true);
+
+            return;
         }
+
+        const startLoading = () => setShouldLoad(true);
+
+        window.addEventListener('load', startLoading, { once: true });
+
+        return () => window.removeEventListener('load', startLoading);
     }, []);
 
     const caption =
@@ -78,14 +85,13 @@ export default function HeroVideo() {
         <>
             {!hasFailed && (
                 <video
-                    ref={videoRef}
-                    src={VIDEO_SRC}
+                    src={shouldLoad ? VIDEO_SRC : undefined}
                     poster={POSTER_SRC}
                     autoPlay
                     muted
                     loop
                     playsInline
-                    preload="auto"
+                    preload="none"
                     tabIndex={-1}
                     onPlaying={() => setIsPlaying(true)}
                     onLoadedMetadata={(event) =>

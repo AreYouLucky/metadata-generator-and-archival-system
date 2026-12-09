@@ -32,6 +32,11 @@ export default defineConfig({
         }),
     ]),
     server: {
+        // app.tsx resolves pages itself (to load each page's layout with it),
+        // so the Inertia plugin no longer pre-transforms them: warm them here.
+        warmup: {
+            clientFiles: ['./resources/js/pages/**/*.tsx'],
+        },
         watch: {
             ignored: [
                 '**/.agents/**',

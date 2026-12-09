@@ -19,6 +19,11 @@ use App\Http\Controllers\Encoder\ClipController;
 use App\Http\Controllers\Encoder\ConfirmSuggestionsController;
 use App\Http\Controllers\Encoder\ContributorController;
 use App\Http\Controllers\Encoder\DescriptiveSuggestionController;
+use App\Http\Controllers\Encoder\DocumentController;
+use App\Http\Controllers\Encoder\DocumentExportController;
+use App\Http\Controllers\Encoder\DocumentFrameImageController;
+use App\Http\Controllers\Encoder\DocumentImageController;
+use App\Http\Controllers\Encoder\DocumentRewriteController;
 use App\Http\Controllers\Encoder\ExportSchemaController;
 use App\Http\Controllers\Encoder\FixityController;
 use App\Http\Controllers\Encoder\KeywordController;
@@ -177,4 +182,22 @@ Route::middleware(['auth', 'verified', 'role:encoder,admin', 'catalogue.refresh'
     Route::get('project-series/{series}/records', [ProjectSeriesController::class, 'records'])->name('project-series.records');
     Route::patch('project-series/{series}', [ProjectSeriesController::class, 'update'])->middleware('throttle:30,1')->name('project-series.update');
     Route::post('projects/{project}/series', [ProjectSeriesController::class, 'store'])->middleware('throttle:30,1')->name('projects.series.store');
+
+    // Articles and minutes written by the AI from processed videos (one call each,
+    // hence the AI limit), then edited in the browser and downloaded as DOCX or PDF.
+    Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
+    Route::post('documents', [DocumentController::class, 'store'])->middleware('throttle:ai')->name('documents.store');
+    Route::get('documents/{document}', [DocumentController::class, 'show'])->name('documents.show');
+    Route::patch('documents/{document}', [DocumentController::class, 'update'])->middleware('throttle:120,1')->name('documents.update');
+    Route::delete('documents/{document}', [DocumentController::class, 'destroy'])->middleware('throttle:30,1')->name('documents.destroy');
+    Route::post('documents/{document}/retry', [DocumentController::class, 'retry'])->middleware('throttle:ai')->name('documents.retry');
+    Route::post('documents/{document}/images', [DocumentImageController::class, 'store'])->middleware('throttle:60,1')->name('documents.images.store');
+    Route::get('documents/{document}/images/{image}', [DocumentImageController::class, 'show'])->scopeBindings()->name('documents.images.show');
+    Route::get('documents/{document}/frames/{frame}', DocumentFrameImageController::class)->name('documents.frames.show');
+    Route::post('documents/{document}/exports/{format}', [DocumentExportController::class, 'store'])->middleware('throttle:20,1')->name('documents.exports.store');
+    Route::get('documents/{document}/exports/{format}', [DocumentExportController::class, 'show'])->middleware('throttle:120,1')->name('documents.exports.show');
+    Route::get('documents/{document}/exports/{format}/download', [DocumentExportController::class, 'download'])->name('documents.exports.download');
+    // The editor's AI menu on highlighted text (improve, rewrite, shorten, change tone).
+    Route::post('documents/{document}/rewrites', [DocumentRewriteController::class, 'store'])->middleware('throttle:ai')->name('documents.rewrites.store');
+    Route::get('documents/{document}/rewrites/{rewrite}', [DocumentRewriteController::class, 'show'])->middleware('throttle:120,1')->name('documents.rewrites.show');
 });

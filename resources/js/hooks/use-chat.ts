@@ -1,5 +1,4 @@
-import { usePage } from '@inertiajs/react';
-import { useEcho } from '@laravel/echo-react';
+import { useEcho } from '@/lib/echo';
 import {
     useInfiniteQuery,
     useMutation,
@@ -172,11 +171,4 @@ export function useChatUpdates(userId: number) {
         () => void queryClient.invalidateQueries({ queryKey: chatKey }),
         [userId],
     );
-}
-
-/** The signed-in account, or null for a guest. */
-export function useChatUser(): { id: number; role: string } | null {
-    const user = usePage().props.auth.user;
-
-    return user ? { id: user.id, role: user.role } : null;
 }

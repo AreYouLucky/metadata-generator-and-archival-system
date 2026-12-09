@@ -2,6 +2,27 @@
 
 https://claude.ai/artifact/PbdfWN27oYKpk5pEL6wCKv
 
+## Run it
+
+Docker runs Redis and the Python AI service; Laravel runs on the host.
+
+```bash
+# Start Redis + the AI service (NVIDIA GPU, the default)
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+
+# Without a GPU
+docker compose up -d
+
+# After changing anything in ai-service/ (rebuilds the image with the new code)
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+
+# Then start Laravel, the queue worker, Reverb, the scheduler and Vite
+composer run dev
+```
+
+Stop the containers with `docker compose stop`; follow the AI logs with
+`docker compose logs -f ai-api ai-worker`. First-time setup is under [First-time setup](#first-time-setup).
+
 A web app for building a video archive. Encoders upload videos; the system transcribes them,
 analyses them with AI, and produces editable metadata (titles, descriptions, tags, chapters,
 quotes) plus a full archival record with checksums. An admin approves each record, and approved

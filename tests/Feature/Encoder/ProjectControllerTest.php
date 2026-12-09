@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Encoder;
 
+use App\Enums\ProcessingStatus;
 use App\Models\Barangay;
 use App\Models\City;
 use App\Models\ProductionAgency;
@@ -269,6 +270,46 @@ class ProjectControllerTest extends TestCase
                 ->has('series', 1)
                 ->has('records.data', 1)
                 ->where('records.data.0.id', $own->id));
+    }
+
+    public function test_a_project_page_also_lists_other_encoders_processed_videos_which_only_their_owners_open(): void
+    {
+        $encoder = User::factory()->encoder()->create();
+        $project = Project::factory()->create();
+        $series = ProjectSeries::factory()->for($project)->create();
+        $own = Record::factory()->for($encoder, 'creator')->for($project)->create(['created_at' => now()]);
+        $othersProcessed = Record::factory()->for($project)->for($series)->create(['processing_status' => ProcessingStatus::Ready, 'created_at' => now()->subDay()]);
+        Record::factory()->for($project)->for($series)->create(['processing_status' => ProcessingStatus::Processing]);
+
+        $this->actingAs($encoder)
+            ->get(route('projects.show', $project))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('records.data', 2)
+                ->where('records.data.0.id', $own->id)
+                ->where('records.data.0.can_open', true)
+                ->where('records.data.1.id', $othersProcessed->id)
+                ->where('records.data.1.can_open', false)
+                ->where('series.0.records_count', 1)
+                ->where('processedCount', 1)
+                ->where('maxDocumentVideos', 20));
+
+        $this->getJson(route('project-series.records', $series))
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('data.0.can_open', false);
+        $this->get(route('records.show', $othersProcessed))->assertForbidden();
+    }
+
+    public function test_another_encoders_thumbnail_shows_once_the_video_is_processed(): void
+    {
+        Storage::fake('media');
+        Storage::disk('media')->put('thumbnails/sample.jpg', 'jpeg');
+        $processed = Record::factory()->create(['processing_status' => ProcessingStatus::Ready, 'thumbnail_path' => 'thumbnails/sample.jpg']);
+        $processing = Record::factory()->create(['processing_status' => ProcessingStatus::Processing, 'thumbnail_path' => 'thumbnails/sample.jpg']);
+
+        $this->actingAs(User::factory()->encoder()->create())
+            ->get(route('records.thumbnail', $processed))
+            ->assertOk();
+        $this->get(route('records.thumbnail', $processing))->assertForbidden();
     }
 
     public function test_a_project_page_links_each_record_to_its_thumbnail_when_it_has_one(): void

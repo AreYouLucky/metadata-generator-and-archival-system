@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { useEcho } from '@laravel/echo-react';
+import { useEcho } from '@/lib/echo';
 import type {
     PipelineStageName,
     RecordArchiveUpdatedEvent,

@@ -1,4 +1,4 @@
-import { useConnectionStatus } from '@laravel/echo-react';
+import { useConnectionStatus } from '@/lib/echo';
 import { Radio, Send, Workflow } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';

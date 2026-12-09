@@ -1,12 +1,18 @@
 import { Link } from '@inertiajs/react';
 import { LogIn } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { useChatUser } from '@/hooks/use-chat';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Spinner } from '@/components/ui/spinner';
+import { useChatUser } from '@/hooks/use-chat-user';
 import { cn } from '@/lib/utils';
 import { login } from '@/routes';
 import { useAskMeStore } from '@/stores/ask-me-store';
 import AskMeMascot from './ask-me-mascot';
-import ChatPanel from './partials/chat-panel';
+
+/**
+ * The chat window's code (and the WebSocket client it listens on) loads the
+ * first time someone signed in opens it, not with every page.
+ */
+const ChatPanel = lazy(() => import('./partials/chat-panel'));
 
 /**
  * "Ask me": a floating button at the bottom right of every page that opens
@@ -47,11 +53,19 @@ export default function AskMe() {
                     )}
                 >
                     {user ? (
-                        <ChatPanel
-                            userId={user.id}
-                            active={open}
-                            onClose={() => setOpen(false)}
-                        />
+                        <Suspense
+                            fallback={
+                                <div className="flex h-full items-center justify-center">
+                                    <Spinner className="size-6 text-muted-foreground" />
+                                </div>
+                            }
+                        >
+                            <ChatPanel
+                                userId={user.id}
+                                active={open}
+                                onClose={() => setOpen(false)}
+                            />
+                        </Suspense>
                     ) : (
                         <div className="flex flex-col items-center justify-center gap-4 p-6 text-center text-sm text-foreground/80">
                             <AskMeMascot className="size-36" />

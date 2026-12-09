@@ -1,4 +1,4 @@
-import { useEcho } from '@laravel/echo-react';
+import { useEcho } from '@/lib/echo';
 import { useCallback, useRef, useState } from 'react';
 import type { PingTarget, SystemPingEvent } from '@/types/system';
 

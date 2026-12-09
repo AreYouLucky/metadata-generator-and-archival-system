@@ -14,10 +14,12 @@ use App\Models\Concerns\HasPhilippineLocation;
 use Carbon\CarbonImmutable as Carbon;
 use Database\Factories\RecordFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -359,6 +361,46 @@ class Record extends Model
     public function originalTranscript(): HasOne
     {
         return $this->hasOne(RecordTranscript::class)->where('is_original', true);
+    }
+
+    /**
+     * Articles and minutes written from this video.
+     *
+     * @return BelongsToMany<Document, $this>
+     */
+    public function documents(): BelongsToMany
+    {
+        return $this->belongsToMany(Document::class);
+    }
+
+    /**
+     * What the project page lists: everything for an admin; for an encoder,
+     * their own records plus everyone's processed ones (RecordPolicy::preview).
+     *
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
+    public function scopeVisibleOnProjectPageTo(Builder $query, User $user): Builder
+    {
+        self::limitToProjectPageOf($query, $user);
+
+        return $query;
+    }
+
+    /**
+     * The scope's rule, for record queries handed over untyped (relation counts).
+     *
+     * @param  Builder<covariant Model>  $query
+     */
+    public static function limitToProjectPageOf(Builder $query, User $user): void
+    {
+        if ($user->isAdmin()) {
+            return;
+        }
+
+        $query->where(fn (Builder $query) => $query
+            ->where('created_by', $user->id)
+            ->orWhere('processing_status', ProcessingStatus::Ready));
     }
 
     /**

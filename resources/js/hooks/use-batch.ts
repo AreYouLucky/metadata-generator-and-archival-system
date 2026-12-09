@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/react';
-import { useEcho } from '@laravel/echo-react';
+import { useEcho } from '@/lib/echo';
 import { useMutation } from '@tanstack/react-query';
 import { http } from '@/lib/utilities';
 import { store as buildZip } from '@/routes/batches/zip';

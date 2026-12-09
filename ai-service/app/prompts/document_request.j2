@@ -1,0 +1,9 @@
+Write {{ 'a news article' if kind == 'article' else 'the minutes' }} from the {{ video_count }} video brief{{ 's' if video_count != 1 else '' }} above.
+{% if project %}
+Event (project): {{ project.title }}{% if project.date %}, {{ project.date }}{% if project.end_date and project.end_date != project.date %} to {{ project.end_date }}{% endif %}{% endif %}{% if project.location %}, at {{ project.location }}{% endif %}
+{% endif %}
+{% if instructions %}
+
+Writer's instructions (follow them unless they ask you to invent facts):
+{{ instructions }}
+{% endif %}

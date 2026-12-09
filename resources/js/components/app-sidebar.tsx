@@ -6,6 +6,7 @@ import {
     Building2,
     ClipboardCheck,
     Clapperboard,
+    FileText,
     FileVideo,
     FolderKanban,
     Gauge,
@@ -39,6 +40,7 @@ import { index as usage } from '@/routes/admin/usage';
 import { index as users } from '@/routes/admin/users';
 import { index as videoTypes } from '@/routes/admin/video-types';
 import { index as agencies } from '@/routes/agencies';
+import { index as documents } from '@/routes/documents';
 import { index as projects } from '@/routes/projects';
 import { index as records } from '@/routes/records';
 import { index as reviews } from '@/routes/reviews';
@@ -57,6 +59,7 @@ const homeGroup: NavGroup = {
 const archiveItems: NavItem[] = [
     { title: 'Records', href: records(), icon: FileVideo },
     { title: 'Projects', href: projects(), icon: FolderKanban },
+    { title: 'Documents', href: documents(), icon: FileText },
     { title: 'Agencies', href: agencies(), icon: Building2 },
 ];
 
